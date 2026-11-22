@@ -1,21 +1,21 @@
 {
-  "asOf": "Nov 13, 2026",
+  "asOf": "Nov 20, 2026",
   "curveLabel": "Time-weighted · Since inception, Oct 2025",
   "returns": [
     {
       "k": "Return · YTD 2026",
-      "v": -13.71,
+      "v": -22.49,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Trailing 12M",
-      "v": -8.02,
+      "v": -5.78,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Last 7 Days",
-      "v": 4.5,
-      "m": "A recovery week in which nothing was traded"
+      "v": -10.17,
+      "m": "The deepest drawdown of the record"
     }
   ],
   "reports": [
@@ -4063,7 +4063,6 @@
       "weekLabel": "Week of Nov 9 – Nov 13, 2026",
       "grade": "B",
       "weekRet": 4.5,
-      "now": true,
       "dials": [
         {
           "key": "Dial 1 · Position size",
@@ -4126,11 +4125,79 @@
         "Write calls on the uncovered names - premium is the one line with a measured edge.",
         "Leave a little dry powder at the close; 2% is the floor, not a target."
       ]
+    },
+    {
+      "w": "Nov 20",
+      "weekLabel": "Week of Nov 16 – Nov 20, 2026",
+      "grade": "F",
+      "weekRet": -10.17,
+      "now": true,
+      "dials": [
+        {
+          "key": "Dial 1 · Position size",
+          "state": "warn",
+          "value": "SPCX 32.9%",
+          "rule": "In the 25-35% watch band · PLTR 31.3% alongside it · 64.2% of the book in two names · both fell and the weights held, which is what concentration does in both directions"
+        },
+        {
+          "key": "Dial 2 · Cash buffer",
+          "state": "warn",
+          "value": "0.2%",
+          "rule": "Under the 2% floor · a ninth straight week outside the band · off margin, stock at 99.6% of NAV · the balance has not moved a cent in three weeks"
+        },
+        {
+          "key": "Dial 3 · Event sleeve",
+          "state": "pass",
+          "value": "quiet · nothing bought",
+          "rule": "Graded on what the sleeve returned · no contracts bought and none open · a second straight week with no position at all"
+        }
+      ],
+      "note": "The second worst week in the record, and the account is now further from its high-water mark than it has ever been. The book lost 10.17%, finishing at 25,358 against 28,230 the Friday before, with 4.78% of the fall coming on Friday alone. Measured from the peak of October last year the drawdown is 30.2%, past the 28.7% set a fortnight ago. Over four weeks the account is down 19.6%, from 31,558 on Oct 23 to 25,358 now, and three of the four worst weeks in the record have happened inside that month. Nothing was spared. PLTR fell 11.9% and is 19.8% under its carry, the deepest hole any live position has been in since OWL. CRGY fell the same 11.9% and sits 17.9% under. PR lost 8.3%, BHF 7.0%, XOM 5.4%, SPCX 4.9%. SPCX is now the largest name at 32.9% with PLTR at 31.3%, which is 64.2% of the book in two positions that fell together — the weights barely moved because everything moved at once, and that is what concentration does in both directions. The book is now completely uncovered. The CRGY 16 and the PR 30 expired worthless on Friday, so their premium is kept in full, and there is no call written anywhere against the position book for the first time in months. The premium involved was pennies, which is the argument this card has been making for weeks, but the coverage is now zero rather than token. Those two expiries were the only fills of the week. No share was bought or sold, no call written, no event contract touched — a second consecutive quiet week. Last week that restraint was the right answer to a bounce; this week the same restraint meant riding the whole fall down. The difference between the two is not discipline, it is that there was nothing to act with: cash has sat at 0.2% of net asset value and has not moved a cent in three weeks, a ninth consecutive week outside the 2-20% band. A book with no reserve cannot trim into strength or buy into weakness; it can only hold on and report what happened to it. That is this card.",
+      "score": 34.7,
+      "writtenYield": 0.0,
+      "earnedYield": 0.0,
+      "components": [
+        {
+          "k": "Performance",
+          "pts": 0.0,
+          "max": 40,
+          "score": 0
+        },
+        {
+          "k": "Wheel execution",
+          "pts": 10.0,
+          "max": 25,
+          "score": 40
+        },
+        {
+          "k": "Risk craft",
+          "pts": 17.0,
+          "max": 20,
+          "score": 85
+        },
+        {
+          "k": "Liquidity",
+          "pts": 6.0,
+          "max": 10,
+          "score": 60
+        }
+      ],
+      "wins": [],
+      "watch": [
+        "Book down 10.17% on the week.",
+        "The engine sat idle: no premium written all week.",
+        "SPCX at 32.9% of net asset value, inside the 25-35% watch band.",
+        "Cash at 0.2%, under the 2% floor - nothing to deploy."
+      ],
+      "next": [
+        "Write calls on the uncovered names - premium is the one line with a measured edge.",
+        "Leave a little dry powder at the close; 2% is the floor, not a target."
+      ]
     }
   ],
   "career": {
     "sinceLabel": "Oct 2025",
-    "asOfLabel": "Nov 13, 2026",
+    "asOfLabel": "Nov 20, 2026",
     "headline": [
       {
         "k": "Closed trades",
@@ -4212,45 +4279,45 @@
   },
   "positions": [
     {
-      "t": "PLTR",
-      "s": "dir",
-      "w": 32.59,
-      "r": -8.99
-    },
-    {
       "t": "SPCX",
       "s": "dir",
-      "w": 31.74,
-      "r": -4.43
+      "w": 32.89,
+      "r": -9.13
+    },
+    {
+      "t": "PLTR",
+      "s": "dir",
+      "w": 31.28,
+      "r": -19.84
     },
     {
       "t": "XOM",
       "s": "dir",
-      "w": 12.15,
-      "r": -4.22
-    },
-    {
-      "t": "CRGY",
-      "s": "wheel",
-      "w": 8.6,
-      "r": -6.78
+      "w": 12.53,
+      "r": -9.35
     },
     {
       "t": "PR",
-      "s": "wheel",
+      "s": "dir",
       "w": 8.26,
-      "r": -1.6
+      "r": -9.72
+    },
+    {
+      "t": "CRGY",
+      "s": "dir",
+      "w": 8.26,
+      "r": -17.89
     },
     {
       "t": "BHF",
       "s": "dir",
-      "w": 6.29,
-      "r": -10.16
+      "w": 6.38,
+      "r": -16.42
     },
     {
       "t": "Cash",
       "s": "cash",
-      "w": 0.19,
+      "w": 0.2,
       "r": null
     }
   ],
@@ -4689,7 +4756,12 @@
       -0.143789,
       -0.1372161,
       -0.1339273,
-      -0.1399438
+      -0.1399438,
+      -0.1639236,
+      -0.1640284,
+      -0.1705141,
+      -0.1886807,
+      -0.2274261
     ],
     "dates": [
       "20251016",
@@ -4973,7 +5045,12 @@
       "20261110",
       "20261111",
       "20261112",
-      "20261113"
+      "20261113",
+      "20261116",
+      "20261117",
+      "20261118",
+      "20261119",
+      "20261120"
     ]
   },
   "record": {
@@ -5022,8 +5099,8 @@
       },
       {
         "k": "Deepest drawdown",
-        "v": "-28.66%",
-        "m": "Oct 31, 2025 to Nov 5, 2026"
+        "v": "-30.21%",
+        "m": "Oct 31, 2025 to Nov 20, 2026"
       },
       {
         "k": "Longest red run",
@@ -5037,24 +5114,24 @@
       },
       {
         "k": "Still below the peak",
-        "v": "-22.30%",
+        "v": "-30.21%",
         "m": "Distance from the high-water mark"
       }
     ],
     "discipline": [
       {
         "k": "Weeks over the 20% cap",
-        "v": "32 / 56",
+        "v": "32 / 57",
         "m": "Single-name concentration"
       },
       {
         "k": "Weeks carrying margin",
-        "v": "22 / 56",
+        "v": "22 / 57",
         "m": "Stock value above net asset value"
       },
       {
         "k": "Weeks fully inside every limit",
-        "v": "3 / 56",
+        "v": "3 / 57",
         "m": "Cap held and reserve intact"
       }
     ],
