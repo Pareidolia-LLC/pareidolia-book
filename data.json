@@ -1,21 +1,21 @@
 {
-  "asOf": "Nov 20, 2026",
+  "asOf": "Nov 27, 2026",
   "curveLabel": "Time-weighted · Since inception, Oct 2025",
   "returns": [
     {
       "k": "Return · YTD 2026",
-      "v": -22.49,
+      "v": -16.22,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Trailing 12M",
-      "v": -5.78,
+      "v": -6.65,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Last 7 Days",
-      "v": -10.17,
-      "m": "The deepest drawdown of the record"
+      "v": 8.09,
+      "m": "One name carried the whole recovery"
     }
   ],
   "reports": [
@@ -4131,7 +4131,6 @@
       "weekLabel": "Week of Nov 16 – Nov 20, 2026",
       "grade": "F",
       "weekRet": -10.17,
-      "now": true,
       "dials": [
         {
           "key": "Dial 1 · Position size",
@@ -4193,11 +4192,79 @@
         "Write calls on the uncovered names - premium is the one line with a measured edge.",
         "Leave a little dry powder at the close; 2% is the floor, not a target."
       ]
+    },
+    {
+      "w": "Nov 27",
+      "weekLabel": "Week of Nov 23 – Nov 27, 2026",
+      "grade": "A−",
+      "weekRet": 8.09,
+      "now": true,
+      "dials": [
+        {
+          "key": "Dial 1 · Position size",
+          "state": "warn",
+          "value": "PLTR 34.6%",
+          "rule": "In the 25-35% watch band · four tenths of a point from the 35% line · up 3.3 points in a week on price alone · SPCX 31.5% alongside it, 66.1% in the pair"
+        },
+        {
+          "key": "Dial 2 · Cash buffer",
+          "state": "warn",
+          "value": "0.2%",
+          "rule": "Under the 2% floor · a tenth straight week outside the band · off margin, stock at 99.6% of NAV · the premium written was the only cash raised"
+        },
+        {
+          "key": "Dial 3 · Event sleeve",
+          "state": "pass",
+          "value": "quiet · nothing bought",
+          "rule": "Graded on what the sleeve returned · no contracts bought and none open · a third straight week with no position at all"
+        }
+      ],
+      "note": "The fourth best week in the record, and one name did essentially all of it. The book gained 8.09% across four sessions — Thursday was closed and Friday was a half day — finishing at 27,409 against 25,358. PLTR rose 18.3% and that is the week: SPCX added 2.4%, CRGY 2.0%, PR 1.8%, BHF 1.6%, XOM 0.9%. Strip PLTR out and the book was up about two per cent. The drawdown closes at 24.6% from the October 2025 peak, against 30.2% a week ago, which is a real repair and worth saying. It is also the same mechanism that produced the hole: PLTR is now 34.6% of net asset value, four tenths of a point from the 35% line, and it got there without a share being bought. Concentration rose 3.3 points in a week purely on price. With SPCX at 31.5% the two of them are 66.1% of the book, and the lesson of the last month is that a pair that size moves the account in both directions whether or not anyone decides anything. The engine came back on, and better than it has been. Three calls were written — two CRGY December 12.5s at 0.06 and one PR December 25 at a cent — and the strikes are the improvement: 12.5 against a 10.78 share and 25 against 21.54 are strikes that can actually be reached and actually be assigned, which the 16s and 30s of October never were. They are the first genuine covered calls on this book in two months. What has not changed is the execution. All three went out as market orders, the PR contract filled at one cent, and the commission on one of the CRGY fills was larger than the premium on the other. Thirteen dollars of premium, gross, on a 27,000 dollar book. A limit at the midpoint is the whole fix and it has been named on four cards now. Cash finished at 0.23% of net asset value, a tenth consecutive week outside the 2-20% band, and the premium written was the only cash the book raised all week. The sleeve stayed dark for a third week. A strong week, honestly earned by a position that was already there — but nothing was trimmed into it, and the book that goes into December is more concentrated than the one that came out of the drawdown.",
+      "score": 82.1,
+      "writtenYield": 0.05,
+      "earnedYield": 0.0,
+      "components": [
+        {
+          "k": "Performance",
+          "pts": 40.0,
+          "max": 40,
+          "score": 100
+        },
+        {
+          "k": "Wheel execution",
+          "pts": 15.0,
+          "max": 25,
+          "score": 60
+        },
+        {
+          "k": "Risk craft",
+          "pts": 17.0,
+          "max": 20,
+          "score": 85
+        },
+        {
+          "k": "Liquidity",
+          "pts": 6.0,
+          "max": 10,
+          "score": 60
+        }
+      ],
+      "wins": [
+        "Book up 8.09% on the week.",
+        "Calls written or rolled on 3 contracts · CRGY, PR."
+      ],
+      "watch": [
+        "PLTR at 34.6% of net asset value, inside the 25-35% watch band.",
+        "Cash at 0.2%, under the 2% floor - nothing to deploy."
+      ],
+      "next": [
+        "Leave a little dry powder at the close; 2% is the floor, not a target."
+      ]
     }
   ],
   "career": {
     "sinceLabel": "Oct 2025",
-    "asOfLabel": "Nov 20, 2026",
+    "asOfLabel": "Nov 27, 2026",
     "headline": [
       {
         "k": "Closed trades",
@@ -4231,8 +4298,8 @@
       },
       {
         "k": "Written yield",
-        "v": "103.3%",
-        "m": "Premium charged, 308 writes, each against that day's book"
+        "v": "103.4%",
+        "m": "Premium charged, 311 writes, each against that day's book"
       },
       {
         "k": "Earned yield",
@@ -4279,45 +4346,45 @@
   },
   "positions": [
     {
-      "t": "SPCX",
-      "s": "dir",
-      "w": 32.89,
-      "r": -9.13
-    },
-    {
       "t": "PLTR",
       "s": "dir",
-      "w": 31.28,
-      "r": -19.84
+      "w": 34.6,
+      "r": -5.16
+    },
+    {
+      "t": "SPCX",
+      "s": "dir",
+      "w": 31.48,
+      "r": -6.97
     },
     {
       "t": "XOM",
       "s": "dir",
-      "w": 12.53,
-      "r": -9.35
-    },
-    {
-      "t": "PR",
-      "s": "dir",
-      "w": 8.26,
-      "r": -9.72
+      "w": 11.82,
+      "r": -8.53
     },
     {
       "t": "CRGY",
-      "s": "dir",
-      "w": 8.26,
-      "r": -17.89
+      "s": "wheel",
+      "w": 7.87,
+      "r": -16.26
+    },
+    {
+      "t": "PR",
+      "s": "wheel",
+      "w": 7.87,
+      "r": -8.06
     },
     {
       "t": "BHF",
       "s": "dir",
-      "w": 6.38,
-      "r": -16.42
+      "w": 6.06,
+      "r": -15.09
     },
     {
       "t": "Cash",
       "s": "cash",
-      "w": 0.2,
+      "w": 0.23,
       "r": null
     }
   ],
@@ -4761,7 +4828,11 @@
       -0.1640284,
       -0.1705141,
       -0.1886807,
-      -0.2274261
+      -0.2274261,
+      -0.1933282,
+      -0.2029634,
+      -0.19414,
+      -0.1649404
     ],
     "dates": [
       "20251016",
@@ -5050,7 +5121,11 @@
       "20261117",
       "20261118",
       "20261119",
-      "20261120"
+      "20261120",
+      "20261123",
+      "20261124",
+      "20261125",
+      "20261127"
     ]
   },
   "record": {
@@ -5114,24 +5189,24 @@
       },
       {
         "k": "Still below the peak",
-        "v": "-30.21%",
+        "v": "-24.56%",
         "m": "Distance from the high-water mark"
       }
     ],
     "discipline": [
       {
         "k": "Weeks over the 20% cap",
-        "v": "32 / 57",
+        "v": "32 / 58",
         "m": "Single-name concentration"
       },
       {
         "k": "Weeks carrying margin",
-        "v": "22 / 57",
+        "v": "22 / 58",
         "m": "Stock value above net asset value"
       },
       {
         "k": "Weeks fully inside every limit",
-        "v": "3 / 57",
+        "v": "3 / 58",
         "m": "Cap held and reserve intact"
       }
     ],
