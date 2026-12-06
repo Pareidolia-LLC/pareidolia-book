@@ -70,77 +70,23 @@ Adding another means another `.cbtn` plus either a JSON-backed view or a static 
 | 04 | Data Analytics for Risk Management (Apr 27, 2023) | archive paper in `build.py` | nothing, verbatim |
 | 05 | Insurance Operations Final (May 5, 2023) | archive paper in `build.py` | nothing, verbatim |
 | 06 | Market Overview (Aug 31, 2023) | archive brief in `build.py` | nothing, verbatim |
-| 07 | S&P Roulette (Jul 6, 2024) | `roulette.json` (static S&P 1500 snapshot) | nothing, replace the snapshot |
-| 08 | Systematized Capital Management (Aug 25, 2024) | static memo in `build.py` | nothing, edit the markup |
-| 09 | A Case for Forecast Events (Apr 2026) | static memo in `build.py` | nothing, edit the markup |
-| 10 | Xbox Takeover (Jul 2026) | static memo in `build.py` | nothing, edit the markup |
-| 11 | Futuresight Index (Aug 24, 2026) | `futuresight.json` (locked roster) + `futuresight_prices.json` | `python futuresight_fetch.py --range 2y` |
-| 12 | Value Scanner (Aug 24, 2026) | `valuescan.json` | `python valuescan_sync.py` |
-| 13 | Quality Growth (Aug 25, 2026) | `growthscan.json` | `python growthscan_sync.py` |
 
-Concept 07 is a **random-draw benchmark**, not a screen: `roulette.json` is a static
-snapshot of 1,506 S&P 1500 constituents (ticker, name, GICS sector index, tier index)
-lifted from the S&P Roulette artifact. Nothing is priced or fetched, and the page carries
-no dollar stake - draws are shown as equal weights only.
+The Lab holds the 2022-23 working papers and nothing else. Seven later concepts -
+S&P Roulette, Systematized Capital Management, A Case for Forecast Events, Xbox
+Takeover, the Futuresight Index, the Value Scanner and Quality Growth - were cut on
+Dec 6, 2026 as half-built filler. The cut took their nav keycaps, their bodies, four
+JS renderers and the four embedded datasets with them, which is most of why the page
+went from 831 KB to 344 KB. `roulette.json`, `futuresight*.json`, `valuescan.json`,
+`growthscan.json` and the two sync scripts are still on disk and still committed;
+nothing reads them. The markup is in git history if any of it is wanted back.
 
-Concepts 12 and 13 are **screens that live outside this repo** — `../../value-scanner/`
-and `../../growth-scanner/`. Each sync script reads the scanner's own `data.json`,
-trims it to the fields the page draws, writes the file above, and drops a dated copy
-in `history/`. Nothing else in the repo reaches outside it, so a fresh clone still
-builds: the synced JSON is committed, and a missing file only makes that one concept
-render empty with a warning from `build.py`.
-
-Concepts 01 to 06 are the **archive**: five working papers and a market brief written in 2022
-and 2023, moved over from the Pareidolia Lab artifact. They are reproduced word for word as
-submitted, including the author's own positions and figures as of each date, and are never edited
-after the fact. Only a framing note, a dateline and the standard disclaimer sit around each one.
-
-Concepts 08 to 10 are **brief static memos**, each rebuilt from one of Laskoskie's decks:
-Systematized Capital Management, A Case for Forecast Events and Xbox Takeover. My Trading Journey is The Story tab's About Me section. Memo content lives directly in the
-markup in `build.py` and nothing refreshes them. Each keeps the site's rules: dollar-free for the
-book itself, and the verbatim concept disclaimer.
-
-Refreshing the three screens and the tracker, from `book/`:
-
-```bash
-python ../../value-scanner/scan.py --no-open   && python valuescan_sync.py
-python ../../growth-scanner/scan.py --no-open  && python growthscan_sync.py
-python futuresight_fetch.py --range 2y
-python build.py
-```
-
-Then the two generated blocks, in this order - `record_stats.py` reads the career buckets,
-so it runs second:
-
-```bash
-python career_stats.py --write ../data/trades_*.json
-python record_stats.py --write ../data/trades_*.json
-python grade_model.py  --write ../data/trades_*.json
-```
-
-`grade_model.py` rescores **every** card each run, so a change to the rubric is
-applied to the whole history at once rather than leaving two scales on one strip.
-It rewrites the grade, the score, the components and the three lists, and moves
-the position-size and cash dials onto the current bands; the hand-written
-assessment note is never touched.
-
-Concept 13 publishes the scanner's **compounder** profile. To put the pre-profit
-cohort on the page instead, run the scanner with `--profile emerging` before
-syncing — the sync records which profile it captured and the page labels itself
-from that field, so the two cannot disagree.
-
-**The rule that governs all of these: no backtest, ever.** A roster or a screen
-assembled today, with today's knowledge of what already happened, produces a
-historical curve that measures hindsight rather than skill. Concept 11 is tracked
-forward from a locked open at fixed weights. Concepts 12 and 13 are dated screens —
-each run is a snapshot of what the filter returned on that date, kept in `history/`,
-never stitched into a performance record.
+Numbering is unchanged, so 01-06 still mean what they always meant.
 
 ## Weekly auto-refresh (cloud routine)
 
 Intended cadence: **Fridays 5:00 PM America/Chicago** (cron `0 23 * * 5` in UTC when CDT; `0 23` = 5 PM CDT). A cloud agent runs this prompt — **requires the brokerage MCP attached as a connector**:
 
-> Refresh the Pareidolia book. 1) Pull the brokerage account: get_account_positions, get_account_summary, get_account_balances, get_pa_performance_all_periods. **Before using any of it, run the settlement check below** — if it fails, re-pull after the close and use the second pull. **The page is dated the last trading day of the week, never the pull day, and only trading days go into the curve** — a pull taken on a Saturday or Sunday carries a weekend revaluation mark, and writing it into the series moves every tile off the Friday close. Take the week's sessions from the 7D block and stop at Friday. 2) Recompute for `trading-system/book/data.json`: headline TWR returns (YTD, trailing-12M, last-7-days) — from Oct 16, 2026 trailing-12M is a true trailing year, not since inception, and `build.py` refuses to build if the tile disagrees with the curve; the YTD `curve` (cps + dates arrays); each stock position's weight = market_value / net_liquidation (as %) and return = unrealized_pnl / (avg_price × shares) (as %), tagged `wheel` if it has short calls else `dir`; the report-card dials — Position size (the 25% / 35% bands), Cash buffer (the 2-20% band), Event sleeve (what it returned). Write the `note`; the grade, score, components and the three lists are not hand-written, `grade_model.py` computes them. 3) Career record: pull get_account_trades for YEAR_TO_DATE plus every completed quarter back to inception (Oct 2025), overwrite the dumps at `trading-system/data/trades_*.json`, then run `python career_stats.py --write <files>` — it merges the figures into `data.json` itself. Read what it reports as moved, and revise `insights` by hand if the numbers no longer match the prose (keep them dollar-free). 4) Run the three generators in order, passing the dumps **oldest pull first** so a stale dump cannot win the dedupe: `career_stats.py --write`, then `record_stats.py --write`, then `grade_model.py --write`. Extend `../data/nav_series.json` with the week's sessions first, or the yield figures silently drop them. 5) `python build.py`. 6) `git add -A && git commit -m "book: weekly refresh" && git push`.
+> Refresh the Pareidolia book. 1) Pull the brokerage account: get_account_positions, get_account_summary, get_account_balances, get_pa_performance_all_periods. **Before using any of it, run the settlement check below** — if it fails, re-pull after the close and use the second pull. **The page is dated the last trading day of the week, never the pull day, and only trading days go into the curve** — a pull taken on a Saturday or Sunday carries a weekend revaluation mark, and writing it into the series moves every tile off the Friday close. Take the week's sessions from the 7D block and stop at Friday. 2) Recompute for `trading-system/book/data.json`: headline TWR returns (YTD, trailing-12M, last-7-days) — from Oct 16, 2026 trailing-12M is a true trailing year, not since inception, and `build.py` refuses to build if the tile disagrees with the curve; the YTD `curve` (cps + dates arrays); each stock position's weight = market_value / net_liquidation (as %) and return = unrealized_pnl / (avg_price × shares) (as %), tagged `wheel` if it has short calls else `dir`; the report-card dials — Position size (the 25% / 35% bands), Cash buffer (the 2-20% band), Event sleeve (what it returned). Write the `note`; the grade, score, components and the three lists are not hand-written, `grade_model.py` computes them. 3) Career record: pull get_account_trades for YEAR_TO_DATE plus every completed quarter back to inception (Oct 2025), overwrite the dumps at `trading-system/data/trades_*.json`, then run `python career_stats.py --write <files>` — it merges the figures into `data.json` itself. Read what it reports as moved, and revise `insights` by hand if the numbers no longer match the prose (keep them dollar-free). 4) Run the four generators in order, passing the dumps **oldest pull first** so a stale dump cannot win the dedupe: `career_stats.py --write`, then `record_stats.py --write`, then `grade_model.py --write`, then `rule_cost.py --write`. Add the week's Friday **SPY close** to `curve.bench` while you are in `data.json` — the build warns if you forget, and the benchmark line stops short of the page if you ignore it. Extend `../data/nav_series.json` with the week's sessions first, or the yield figures silently drop them. 5) `python build.py`. 6) `git add -A && git commit -m "book: weekly refresh" && git push`.
 
 ## Settlement check — run this before writing any figures
 
@@ -176,6 +122,30 @@ python career_stats.py --write ../data/trades_ytd_2026.json ../data/trades_q4_20
 ```
 
 `--write` merges the generated figures into `data.json` — headline tiles, bucket win/pf/closes, and the `sinceLabel`/`asOfLabel`. It deliberately leaves `insights` and the bucket prose alone, because those are hand-written; it prints the freshly generated insights beneath so you can see whether the hand-written ones still hold. It also prints every figure that moved since the last run — read that list, it is the fastest signal of what the week actually changed.
+
+## The engine blocks — `rule_cost.py`
+
+`rulecost` and `yieldctr` on The Record are generated, not written:
+
+```bash
+python rule_cost.py --write ../data/trades_q4_2025.json ... ../data/trades_tail_YYYYMMDD.json
+```
+
+Run it **after** `career_stats.py`, because `yieldctr` just totals the lifetime
+written/earned pair that script produces. Dumps go oldest pull first, same as everywhere.
+
+`rulecost` prices one habit: calls sent as market orders into wide spreads instead of
+limits at the midpoint. It compares **within each name**, and that choice matters. Pooling
+every limit fill against every market fill puts the gap near twice as wide, but only
+because the limit tickets cluster in ASTS and SRPT, whose contracts cost several times a
+SERV or a BBAI — a pooled ratio measures which names got a limit, not what the limit was
+worth. Comparing each name against its own limit fills removes that, and the five names
+that used both order types still cover most of the contracts ever written at market.
+Strike, expiry and the volatility of the day still differ inside a name, so the page calls
+it an estimate and prints the method underneath. **Do not quote the pooled number.**
+
+Every figure is dimensionless — a share of tickets, a ratio of fills, a share of premium
+written — so the block stays inside the dollar-free rule.
 
 ### The ledger and the report card share one date
 
@@ -352,6 +322,13 @@ Friday contract settles Friday night, not Sunday or Monday.
 
 ## Dial wording - one shape for every card
 
+**Only the first dial is drawn as a gauge.** Position size keeps it; the rest render as
+one-line facts beneath, because cash and the sleeve had printed the same answer for weeks
+and the weighted score already carries each of them as a component. All three still live in
+`dials` and `grade_model.py` still parses all three — the change is presentation only, so
+do not drop a dial from the data to tidy the card.
+
+
 Every dial on every card, live or reconstructed, reads the same way:
 
 ```
@@ -426,8 +403,12 @@ the loss denominator was near zero, not that the name was flawless.
 
 - `asOf` (str), `curveLabel` (str)
 - `returns`: `[{k,v,m}]` — v is a percentage number (e.g. -6.55)
-- `reports`: `[{w, weekLabel, grade, weekRet, writtenYield, earnedYield, dials:[{key,state,value,rule}], note, now?, recon?}]` — the two yields are percentages of NAV, generated, reported not scored (see above); `earnedYield` may be negative — full weekly report cards, oldest→newest; state ∈ `pass|warn|fail`. Both the clickable grade-history strip and the card view render from this. Each refresh, **append** the new week's full card and move `now:true` to it; keep prior weeks. `recon:true` marks a week rebuilt after the fact rather than graded live — it renders dashed in the strip, carries a badge on the card, and appends the reconstruction caveat. **A card may omit the event-sleeve dial entirely**: the sleeve is only graded in weeks where forecast/event trades were actually made, so quiet weeks get no free pass for it. The card defaults to the `now` entry; clicking a chip shows that week.
+- `reports`: `[{w, weekLabel, grade, weekRet, writtenYield, earnedYield, dials:[{key,state,value,rule}], note, now?, recon?}]` — the two yields are percentages of NAV, generated, reported not scored (see above); `earnedYield` may be negative — full weekly report cards, oldest→newest; state ∈ `pass|warn|fail`. Both the grade strip and the card view render from this. **The strip holds the last four weeks only** — fifty-nine chips was an archive wearing a navigator's clothes. The heat map below it is the full-history index: clicking a cell calls `window.__pickWeek(i)` directly, and a week older than the strip window is prepended so the selection stays visible. The card also feeds the grade plate that now opens The Book, above the return tiles. Each refresh, **append** the new week's full card and move `now:true` to it; keep prior weeks. `recon:true` marks a week rebuilt after the fact rather than graded live — it renders dashed in the strip, carries a badge on the card, and appends the reconstruction caveat. **A card may omit the event-sleeve dial entirely**: the sleeve is only graded in weeks where forecast/event trades were actually made, so quiet weeks get no free pass for it. The card defaults to the `now` entry; clicking a chip shows that week.
 - `career`: cumulative closed-trade record shown on The Record tab under the weekly card. **Dollar-free by design — rates, ratios, counts only.** `sinceLabel`/`asOfLabel` (strs); `headline`: `[{k,v,m}]` stat tiles (v is a preformatted string; the last two are **Written yield** and **Earned yield**, the lifetime pair, and are dropped together if `../data/nav_series.json` is missing); `buckets`: `[{name,tag,tone,win,pf,closes,note}]` — tone ∈ `up|warn|down` colors the card; `insights`: `[str]` — the "Between the Report Cards" observations. Script-owned except `insights` and the bucket `note`s: regenerate with `python career_stats.py --write <trade dumps>` each refresh (see above).
 - `record`: the Best & Worst tab. `accolades`/`failures`/`discipline`: `[{k,v,m}]` stat tiles (v is preformatted; a leading `+`/`−` colours it). `wins`/`losses`: `[{t,d,s,v}]` single closing executions as a share of that day's NAV. `names`/`events`: `[{t,closes,win,pf,g,l}]` where `g`/`l` are shares of all realized gains/losses; `pf` null or >50 renders as an em dash. `notes`: `[str]`.
 - `positions`: `[{t,s,w,r}]` — s ∈ `wheel|dir|cash`; w,r are percentages; r=null hides it from the ledger
+- `theses`: `{note, rows:{TICKER:{role,case,carry,exit}}}` — the case for each position on The Book, rendered in `positions` order; a ticker with no entry is simply skipped, and the section hides itself if none match. **Hand-written.** `carry` is prose, not a computed field, so it goes stale unless the refresh touches it; `exit` is the point of the block — a name with no stated trigger has nothing holding its size.
+- `rulecost`: `{title,lede,tiles:[{k,v,m}],caveat}` — generated by `rule_cost.py`, see above. Do not hand-edit; the caveat is generated too and names the sample.
+- `yieldctr`: `{title,written,earned,kept,note}` — generated by `rule_cost.py` off the career headline pair.
+- `curve.bench`: `{"YYYYMMDD": close}` — SPY weekly closes, one per week's last session, drawn against the book's own line and rebased per timeline view. A **map, not a parallel array**, precisely so extending the curve cannot knock it out of step. Append the week's Friday close each refresh; `build.py` warns when the curve runs past the last benchmark date. The line is hidden on the day-granularity views (1M and shorter), where a weekly series would be a flat lie.
 - `curve`: `{cps:[fractions], dates:["YYYYMMDD"]}` — parallel arrays

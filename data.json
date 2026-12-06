@@ -4473,16 +4473,16 @@
       "eyebrow": "Book Summary",
       "h": "Current posture",
       "p": [
-        "Six names, two of them covered, and a forecast sleeve across three roots. The premium engine restarted this week after a fortnight idle, but on the two smallest holdings and at token prices — one cent on PR, five and twelve on CRGY — for 0.06% of net asset value written. PLTR at 34.4% of net asset value and SPCX at 30.4% are 64.7% of the book between them and neither carries a call; PLTR sits six tenths of a point below the 35% line. A second concentration sits underneath the first: XOM, CRGY and PR are 28.4% across three names and all three are energy. Cash closed at 0.2%, a fifth straight week outside the 2-20% band. Gross exposure is 0.99× and the book is not borrowing."
+        "Six names, two of them covered, and a forecast sleeve that has not held a position in four weeks. PLTR at 34.94% of net asset value is six hundredths of a point from the 35% line — the closest this book has come to a size breach, and it got there by rising rather than by buying. With SPCX at 30.9%, the pair is 65.9% of the account and neither name carries a call. A second concentration sits underneath the first: XOM, CRGY and PR are 27.4% across three names and all three are energy. Cash closed at 0.32%, an eleventh straight week outside the 2-20% band. The book is not borrowing."
       ]
     },
     {
       "eyebrow": "Concept of operations",
       "ul": [
-        "Covered-call premium on liquid small-cap momentum names — the engine, restarted this week on two of six names.",
-        "Cash is materiel, not an idle balance — at 0.2%, there is none to deploy.",
-        "Outright holds taken selectively, sized small, each carrying a thesis before sizing: entry, target and exit.",
-        "A forecast-contract sleeve, running for data ahead of a systematic strategy under construction."
+        "Covered-call premium on liquid small-cap momentum names — the engine, running on the two smallest holdings and nothing else.",
+        "Cash is materiel, not an idle balance — at 0.32%, there is none to deploy.",
+        "Outright holds taken selectively, each carrying a thesis before sizing: entry, carry and the thing that would end it.",
+        "A forecast-contract sleeve, graded on what it returns and reviewed at year end."
       ]
     }
   ],
@@ -4556,54 +4556,17 @@
         "h": "Reading faces in the noise",
         "p": [
           "Pareidolia is the mind's tendency to see meaningful patterns — faces — in random noise. The idea started as a university capstone and was rebuilt for markets: read the world like an operator, keep the fundamentals in hand, and accept looking like a mad hatter today if the long arc proves the read.",
-          "No house view and no consensus to hide behind. We form the read ourselves, size it deliberately, and let a written framework — not the mood of the tape — hold the book."
+          "No house view and no consensus to hide behind. We form the read ourselves, size it deliberately, and let a written framework — not the mood of the tape — hold the book.",
+          "It was built from the ground up, on partner capital and no outside scaffolding. The intent was never to stay small — it is to compound a durable, inspectable process into something far larger, one disciplined decision at a time."
         ]
       },
       {
-        "eyebrow": "The intent",
-        "h": "Bootstrapped, by design",
+        "eyebrow": "Who runs it",
+        "h": "Thomas Laskoskie",
         "p": [
-          "Pareidolia was built from the ground up, on partner capital and no outside scaffolding. The intent was never to stay small — it is to compound a durable, inspectable process into something far larger, one disciplined decision at a time."
-        ]
-      },
-      {
-        "eyebrow": "About me",
-        "h": "My trading journey",
-        "p": [
-          "A BBA in Finance from the University of Houston, class of 2023. Investing since January 2020, trading since January 2024.",
-          "It started strictly in securities — stocks, nothing else. I got bored and frustrated with that alone, and confused by the financial dogma handed down as fact, so trading was the logical next step."
-        ]
-      },
-      {
-        "eyebrow": "How it evolved",
-        "p": [
-          "It mutated out of light margin use. It started with buying weekly out-of-the-money calls and evolved with every trade made and lost. The toolkit now: cash-secured puts, covered calls, straddles and strangles, and LEAPS calls."
-        ],
-        "ul": [
-          "<b>Quirks.</b> Brokers getting in the way, Reg T margin calls, wash sales, and getting scalped on illiquid names.",
-          "<b>Risk.</b> Tail events and illiquidity. Scaling up can set off several accidental wash sales, and opinions have to stay adaptive. The largest single-trade loss is withheld here, like every dollar figure on this site."
-        ]
-      },
-      {
-        "eyebrow": "Resources",
-        "p": [
-          "<b>Books.</b> <i>One Up on Wall Street</i>, Peter Lynch · <i>Zero to One</i>, Peter Thiel · <i>Security Analysis</i> (7th edition), Graham and Dodd · <i>Stay the Course</i>, John Bogle · <i>Value: The Four Cornerstones of Corporate Finance</i>.",
-          "<b>Podcasts.</b> Options Insider Radio Network · Wealth Building with Options · All-In · Founders · Prof G Markets, a bit political, and the bias shows."
-        ]
-      },
-      {
-        "eyebrow": "What’s next",
-        "ul": [
-          "Irregular uploads, possibly on psychology and philosophy.",
-          "Scaling up Pareidolia.",
-          "Expect an update before or in Q1."
-        ]
-      },
-      {
-        "eyebrow": "Contact",
-        "p": [
-          "<a href=\"https://x.com/Pareidolian_\" target=\"_blank\" rel=\"noopener\">@Pareidolian_ on X</a>",
-          "Better not to go at it alone. To reach me directly, my LinkedIn is under my name: Thomas Laskoskie."
+          "A BBA in Finance from the University of Houston, class of 2023. Investing since January 2020, trading since January 2024. It started strictly in securities — stocks, nothing else. I got bored and frustrated with that alone, and confused by the financial dogma handed down as fact, so trading was the logical next step.",
+          "It mutated out of light margin use — weekly out-of-the-money calls at first, then everything learned from each trade made and lost. The toolkit now: cash-secured puts, covered calls, straddles and strangles, and LEAPS calls. Read along the way: Lynch, Thiel, Graham and Dodd, Bogle.",
+          "Better not to go at it alone. <a href=\"https://x.com/Pareidolian_\" target=\"_blank\" rel=\"noopener\">@Pareidolian_ on X</a>, or LinkedIn under my name."
         ]
       }
     ]
@@ -5204,7 +5167,70 @@
       "20261202",
       "20261203",
       "20261204"
-    ]
+    ],
+    "bench": {
+      "20251017": 664.39,
+      "20251024": 677.25,
+      "20251031": 682.06,
+      "20251107": 670.97,
+      "20251114": 671.93,
+      "20251121": 659.03,
+      "20251128": 683.39,
+      "20251205": 685.69,
+      "20251212": 681.76,
+      "20251219": 680.59,
+      "20251226": 690.31,
+      "20260102": 683.17,
+      "20260109": 694.07,
+      "20260116": 691.66,
+      "20260126": 689.23,
+      "20260130": 691.97,
+      "20260206": 690.62,
+      "20260213": 681.75,
+      "20260223": 689.43,
+      "20260227": 685.99,
+      "20260306": 672.38,
+      "20260313": 662.29,
+      "20260320": 648.57,
+      "20260327": 634.09,
+      "20260403": 655.83,
+      "20260410": 679.46,
+      "20260417": 710.14,
+      "20260424": 713.94,
+      "20260501": 720.65,
+      "20260508": 737.62,
+      "20260515": 739.17,
+      "20260522": 745.64,
+      "20260601": 756.48,
+      "20260605": 737.55,
+      "20260612": 741.75,
+      "20260619": 746.74,
+      "20260626": 728.99,
+      "20260703": 744.78,
+      "20260710": 754.95,
+      "20260717": 743.29,
+      "20260724": 738.93,
+      "20260731": 747.03,
+      "20260807": 773.26,
+      "20260814": 776.34,
+      "20260821": 765.72,
+      "20260828": 769.35,
+      "20260904": 770.19,
+      "20260914": 764.29,
+      "20260918": 761.69,
+      "20260925": 771.35,
+      "20261002": 769.64,
+      "20261009": 778.57,
+      "20261016": 763.25,
+      "20261023": 759.97,
+      "20261030": 755.72,
+      "20261106": 735.29,
+      "20261113": 754.37,
+      "20261120": 689.81,
+      "20261127": 728.32,
+      "20261204": 728.08
+    },
+    "benchLabel": "SPY, weekly closes"
   },
   "record": {
     "accolades": [
@@ -5609,5 +5635,80 @@
       }
     ],
     "note": "One year. The book opened on Oct 16, 2025 on partner capital, with no outside scaffolding and nobody else to carry the loss, and it closes its first year down 5.70% time-weighted. The single largest fact of that year happened in its first six weeks: a drawdown of 25.9% between Oct 31 and Nov 20 of 2025, including a week that took 10.5% out of the book on its own. The second largest fact is the eleven months spent climbing most of the way back. A book down a quarter in its seventh week had every opportunity to compound the error, and did not. Survival is not a grade, but it is the precondition for having one.\n\nThe grade is a C−, and the five axes say where it came from. The engine works and it is the only line in this book that does: covered-call premium took a 3.55 profit factor across 200 closes, and wheel execution was the highest-scoring axis of the year at 67 out of 100. The shares underneath it ran a 0.24 profit factor across 54 closes. That is the year in one comparison — the money was made writing premium and given back on the stock the premium was written against. The payoff ratio of 0.56 says the same thing from the other side: the average loser ran nearly twice the average winner, against a hit rate just under 60%. Picking was never the problem.\n\nRisk craft averaged 53 and liquidity 45, and those two are the real indictment. The per-name cap was breached in 32 of 52 weeks and the book carried borrowed money in 22 of them. Three weeks in the entire year sat fully inside every limit. The cash line was breached in both directions and, in the last month, in both directions inside four weeks. The limits were written down at the start and were binding on paper for most of the year.\n\nThe forecast sleeve closed 1,955 contracts at a 0.92 profit factor — eighty-nine per cent of every closed trade in the record, for a slightly negative result, most of it in roots the engine's own rules ban. It is reviewed at year end, and this is year end. The honest reading is that it has been consistently, trivially positive since August and consistently in breach of its own size and root discipline over the same stretch, and that a sleeve producing +1.11% of net asset value across seven booked weeks while accounting for nine closed trades in ten is a great deal of motion for very little contribution. It has bought the banned root in every week since it reopened.\n\nThe spread is the summary a letter cannot give: three A weeks, ten B, eighteen C, fifteen D and six F. Twenty-nine weeks finished green against twenty-three red, which is a book that was right more often than it was wrong and finished behind anyway — the signature of a sizing problem rather than a selection one, stated in the first insight on this page every week for a year.\n\nYear two opens badly. Nine losing names were closed on Oct 6, the standing criticism of this record finally acted on, and within nine days the book was refilled at larger size into a falling tape with fresh partner capital, no stops recorded and the engine switched off. The card for that week is a D−. The question for the next twelve months is not whether the premium line works — a 3.55 profit factor across two hundred closes has settled that — but whether it ever gets run on positions sized to survive being wrong. Everything else in this record is commentary on that one sentence."
+  },
+  "theses": {
+    "note": "Each position's case, its carry, and the thing that would end it. Written before the size, not after the move. Where a name has no exit trigger stated, it has no business being this large.",
+    "rows": {
+      "PLTR": {
+        "role": "Outright · software and defense",
+        "case": "The book's largest position and its only real growth bet — held outright, no call written against it, because the upside is the reason it is owned.",
+        "carry": "3.9% under carry",
+        "exit": "Trim on size, not on view: anything over 30% of net asset value gets sold back to 30%, whether it got there by buying or by rising."
+      },
+      "SPCX": {
+        "role": "Outright · satellite communications",
+        "case": "Held for the launch and orbital-communications build-out. Sized as a conviction hold and never collateralized.",
+        "carry": "8.3% under carry",
+        "exit": "Same 30% size rule as PLTR. On thesis, a funding or launch-cadence break is the exit, not a drawdown."
+      },
+      "XOM": {
+        "role": "Outright · integrated energy",
+        "case": "The ballast. Pays a dividend, carries the lowest beta in the book, and is the one position held for income rather than appreciation.",
+        "carry": "8.3% under carry",
+        "exit": "Held unless the dividend is cut. Not a trading line."
+      },
+      "PR": {
+        "role": "Wheel · Permian oil and gas",
+        "case": "A wheel name: owned to write calls against. The shares are collateral and the premium is the return.",
+        "carry": "7.6% under carry",
+        "exit": "Called away at the strike and re-entered on the next cash-secured put, or sold outright if premium stops clearing the spread."
+      },
+      "CRGY": {
+        "role": "Wheel · Eagle Ford oil and gas",
+        "case": "The second wheel name and the worst position in the book. Writing against it is the only way the carry gets repaired.",
+        "carry": "18.3% under carry",
+        "exit": "Written against every cycle until assignment. If the premium will not cover the gap, the position is a cut, not a wheel."
+      },
+      "BHF": {
+        "role": "Outright · life insurance and annuities",
+        "case": "A credit-and-insurance holding from the stated target set. Small, uncovered, and the least liquid name on the book.",
+        "carry": "10.4% under carry",
+        "exit": "Held on the book-value case. Exit on a reserve charge or a ratings action."
+      }
+    }
+  },
+  "rulecost": {
+    "title": "What one habit has cost",
+    "lede": "The weekly cards have named the same execution fault on five separate weeks: calls sent as market orders into wide spreads instead of limits at the midpoint. This is what it adds up to.",
+    "tiles": [
+      {
+        "k": "Writes sent at market",
+        "v": "88%",
+        "m": "275 of 311 option writes since inception"
+      },
+      {
+        "k": "Market fill vs limit, same name",
+        "v": "64%",
+        "m": "Premium per contract, each name measured against its own limit fills"
+      },
+      {
+        "k": "Premium left on the table",
+        "v": "−33.6%",
+        "m": "Of all premium written, had those names filled at their own limit average"
+      },
+      {
+        "k": "Fills at two cents or less",
+        "v": "17",
+        "m": "16 of them market orders"
+      }
+    ],
+    "caveat": "Measured within each name rather than across the book: ASTS, BBAI, OWL, PR, SRPT used both order types, and those names cover 306 of the 448 contracts ever written at market. Comparing pooled averages instead would put the gap near twice this, but that figure mostly reflects which names got a limit, not what the limit was worth. Strike, expiry and the volatility of the day still differ inside each name, so this is a well-founded estimate rather than a measurement."
+  },
+  "yieldctr": {
+    "title": "What the engine has charged, and what it kept",
+    "written": 103.4,
+    "earned": 31.2,
+    "kept": 30.2,
+    "note": "Each contract measured against net asset value on the day it was sold, then summed — the only way to add a year of premium into one figure without printing a dollar. The gap between charged and kept is management: mostly rolls, since a call counts as newly written every time it is rewritten while only the net is ever earned. A name called away hands its option leg back at zero here and books the gain on the shares instead, which is the wheel working, not the engine failing."
   }
 }

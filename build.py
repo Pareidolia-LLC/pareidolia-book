@@ -508,75 +508,55 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   .lab-cites ol{margin:12px 0 0; padding-left:20px; font-family:var(--serif); font-size:13px; line-height:1.6; color:var(--faint)}
   .lab-cites li{margin-bottom:6px; overflow-wrap:anywhere}
 
-  /* ---------- concept 08: systematized capital management ---------- */
-  .scm-flow{display:block; width:100%; max-width:640px; height:auto; margin:10px 0 6px}
+  /* ---------- the lead grade: the differentiated thing, at the top ---------- */
+  .leadplate{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:22px;
+    align-items:center; background:var(--panel); border:2px solid var(--line);
+    border-left:5px solid var(--accent); padding:18px 22px; margin:0 0 6px}
+  .leadplate .lg{font-family:var(--display); font-size:60px; line-height:.86;
+    padding:10px 20px 8px; color:#0A101C;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%)}
+  .leadplate .lk{font-family:var(--mono); font-size:9px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--muted)}
+  .leadplate .lh{font-family:var(--display); font-size:21px; line-height:1.15;
+    color:var(--bone); text-shadow:2px 2px 0 var(--outline); margin:5px 0 7px}
+  .leadplate .lr{font-family:var(--serif); font-size:13.5px; line-height:1.55; color:var(--faint)}
+  .leadplate .lr b{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
+    font-variant-numeric:tabular-nums; color:var(--ink)}
+  .leadplate .lgo{appearance:none; cursor:pointer; background:none; border:1px solid var(--line);
+    font-family:var(--mono); font-size:9px; letter-spacing:.17em; text-transform:uppercase;
+    color:var(--muted); padding:9px 13px; white-space:nowrap}
+  .leadplate .lgo:hover{border-color:var(--accent); color:var(--ink)}
 
-  /* ---------- concept 07: s&p roulette ---------- */
-  .rl-felt{display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:28px; align-items:start; margin:22px 0 26px}
-  .rl-wheelbox{display:flex; flex-direction:column; align-items:center; gap:14px; min-width:0}
-  canvas#rlWheel{display:block; width:100%; max-width:400px; aspect-ratio:1; height:auto}
-  .rl-verdict{width:100%; max-width:400px; background:var(--panel-2); border:2px solid var(--line); border-top:3px solid var(--accent);
-    padding:14px 16px; min-height:98px; display:flex; flex-direction:column; justify-content:center; gap:3px}
-  .rl-vt{font-family:var(--display); font-size:34px; line-height:1; letter-spacing:.03em; color:var(--bone); text-shadow:3px 3px 0 var(--outline)}
-  .rl-vn{font-family:var(--serif); font-size:15px; line-height:1.35; color:var(--muted)}
-  .rl-vm{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:7px}
-  .rl-verdict.idle .rl-vt{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--faint); text-shadow:none}
-  .rl-rail{display:flex; flex-direction:column; gap:20px; min-width:0}
-  .rl-block{display:flex; flex-direction:column; gap:10px; min-width:0}
-  .rl-label{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 12px;
-    font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--faint)}
-  .rl-label span{color:var(--muted); font-weight:400; letter-spacing:.06em; text-transform:none}
-  .rl-actions{display:flex; gap:8px; flex-wrap:wrap}
-  .rl-actions.after{margin-top:12px}
-  .rl-btn{appearance:none; cursor:pointer; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.16em;
-    text-transform:uppercase; padding:11px 18px; border:2px solid var(--accent); background:none; color:var(--accent); transition:.14s}
-  .rl-btn:hover:not(:disabled){background:var(--accent-soft)}
-  .rl-btn.solid{background:var(--accent); color:#0A101C; padding-right:30px; clip-path:polygon(0 0,100% 0,calc(100% - 11px) 100%,0 100%)}
-  .rl-btn.solid:hover:not(:disabled){background:var(--gold-lift)}
-  .rl-btn.quiet{border-color:var(--line); color:var(--muted)}
-  .rl-btn.quiet:hover:not(:disabled){border-color:var(--faint); color:var(--ink); background:none}
-  .rl-btn:disabled{opacity:.42; cursor:not-allowed}
-  .rl-seg{margin-top:0}
-  .rl-odds{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1px; background:var(--line); border:2px solid var(--line)}
-  .rl-odd{appearance:none; cursor:pointer; font:inherit; background:var(--panel); border:0; padding:9px 11px; text-align:left;
-    color:var(--ink); display:flex; flex-direction:column; gap:4px; transition:.14s}
-  .rl-odd:hover{background:var(--panel-2)}
-  .rl-odd[aria-pressed="false"]{opacity:.36}
-  .rl-on{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; line-height:1.25}
-  .rl-op{font-family:var(--mono); font-size:9.5px; color:var(--faint); font-variant-numeric:tabular-nums; padding-left:15px}
-  .rl-dot{display:inline-block; width:8px; height:8px; flex:none; background:var(--c,var(--faint))}
-  .rl-stake{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-  .rl-fl{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint)}
-  .rl-num{font-family:var(--mono); font-size:12px; background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:7px 10px; width:90px}
-  .rl-num:focus{outline:none; border-color:var(--accent)}
-  .rl-tag{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--muted); white-space:nowrap}
-  .chip.rl-lg{color:var(--up); border-color:rgba(60,199,126,.45)}
-  .chip.rl-md{color:var(--accent); border-color:rgba(201,162,39,.45)}
-  .chip.rl-sm{color:var(--compare); border-color:rgba(91,155,213,.45)}
-  .rl-slot{color:var(--faint); width:30px}
-  .rl-co{min-width:160px; line-height:1.3}
-  #rlBook tr.locked td{background:rgba(201,162,39,.12)}
-  #rlBook td:nth-child(2),#rlBook td:nth-child(4),#rlBook td:nth-child(6){white-space:nowrap}
-  .rl-rowbtns{display:flex; gap:5px; justify-content:flex-end}
-  .rl-mini{appearance:none; cursor:pointer; font-family:var(--mono); font-size:8.5px; font-weight:600; letter-spacing:.1em;
-    text-transform:uppercase; padding:4px 8px; border:1px solid var(--line); background:none; color:var(--faint)}
-  .rl-mini:hover,.rl-mini[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
-  .rl-mini[aria-pressed="true"]{background:var(--accent-soft)}
-  .rl-empty{padding:30px 16px; text-align:center; font-family:var(--serif); font-size:14px; color:var(--faint)}
-  .rl-mix{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; margin-top:24px}
-  .rl-bars{display:flex; flex-direction:column; gap:7px; margin-top:10px}
-  .rl-brow{display:grid; grid-template-columns:132px minmax(0,1fr) 96px; gap:10px; align-items:center}
-  .rl-bname{display:flex; align-items:center; gap:7px; min-width:0; font-family:var(--mono); font-size:10px; color:var(--muted)}
-  .rl-nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
-  .rl-track{position:relative; height:14px; background:var(--panel-2); overflow:hidden}
-  .rl-fill{position:absolute; top:0; bottom:0; left:0; background:var(--c)}
-  .rl-mark{position:absolute; top:0; bottom:0; width:2px; background:var(--bone); opacity:.7}
-  .rl-bval{font-family:var(--mono); font-size:10px; color:var(--faint); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
-  .rl-bval b{color:var(--ink); font-weight:600}
-  .rl-legend{display:flex; align-items:center; gap:7px; margin-top:10px; font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--faint)}
-  .rl-tick{display:inline-block; width:2px; height:11px; background:var(--bone); opacity:.7}
-  @media (max-width:760px){ .rl-felt{grid-template-columns:1fr; gap:22px} }
-  @media (max-width:520px){ .rl-brow{grid-template-columns:92px minmax(0,1fr) 78px; gap:8px} .rl-vt{font-size:28px} }
+  /* ---------- one dial carries the gauge; the rest are facts ---------- */
+  .dials.lead{grid-template-columns:minmax(0,1fr)}
+  .dmini{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-top:0}
+  .dmini > div{background:var(--panel); padding:11px 16px 12px}
+  .dmini .mk{font-family:var(--mono); font-size:8.5px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--muted)}
+  .dmini .mv{font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:.04em;
+    font-variant-numeric:tabular-nums; color:var(--ink); margin:4px 0 3px}
+  .dmini .mv i{display:inline-block; width:7px; height:7px; margin-right:7px; vertical-align:1px}
+  .dmini .mr{font-family:var(--serif); font-size:11.5px; line-height:1.5; color:var(--faint)}
+
+  /* ---------- the case for each position ---------- */
+  .theses{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:1px; background:var(--line); border:2px solid var(--line); margin-top:14px}
+  .th{background:var(--panel); padding:16px 18px 17px}
+  .th .tht{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .th .thk{font-family:var(--display); font-size:26px; line-height:1; color:var(--bone);
+    text-shadow:2px 2px 0 var(--outline); letter-spacing:.02em}
+  .th .thr{font-family:var(--mono); font-size:8.5px; letter-spacing:.15em;
+    text-transform:uppercase; color:var(--accent)}
+  .th .thc{font-family:var(--serif); font-size:13px; line-height:1.6; color:var(--muted); margin:11px 0 0}
+  .th dl{display:grid; grid-template-columns:62px minmax(0,1fr); gap:5px 11px; margin:12px 0 0}
+  .th dt{font-family:var(--mono); font-size:8.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--faint); padding-top:2px}
+  .th dd{margin:0; font-family:var(--serif); font-size:12.5px; line-height:1.5; color:var(--faint)}
+  .th dd.carry{font-family:var(--mono); font-size:11px; color:var(--down); font-variant-numeric:tabular-nums}
+
+  /* ---------- toggles above a folded table ---------- */
+  .ttog{display:flex; gap:7px; flex-wrap:wrap; margin:12px 0 0}
 
   /* ---------- status line ---------- */
   .statusbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20;
@@ -825,6 +805,22 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     .bar{grid-template-columns:52px 1fr 48px; gap:10px}
     .statusbar{gap:12px; font-size:8px}
   }
+  @media (max-width:640px){
+    /* eleven six-column tables do not fit a phone. Shrink the type, tighten the
+       gutters, and let each one scroll on its own with the first column pinned. */
+    table{font-size:10px}
+    thead th{padding:6px 7px; font-size:8px; letter-spacing:.12em}
+    td{padding:5px 7px}
+    .tablewrap{position:relative; -webkit-overflow-scrolling:touch}
+    .tablewrap table{min-width:480px}
+    .tablewrap td.tk,.tablewrap thead th:first-child{position:sticky; left:0;
+      background:var(--panel); box-shadow:1px 0 0 var(--line)}
+    .tablewrap thead th:first-child{background:var(--panel-2)}
+    .leadplate{grid-template-columns:auto minmax(0,1fr); gap:16px; padding:15px 16px}
+    .leadplate .lgo{grid-column:1 / -1; justify-self:start}
+    .leadplate .lg{font-size:46px}
+    .theses{grid-template-columns:1fr}
+  }
   @media (max-width:520px){
     .stats{grid-template-columns:1fr}
     .dials{grid-template-columns:1fr}
@@ -858,6 +854,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   </nav>
   <div class="stage" id="stage">
   <div class="panel active" id="panel-book">
+  <section aria-label="This week's grade"><div id="leadgrade"></div></section>
   <section aria-label="Headline returns"><div class="stats" id="stats"></div></section>
   <p class="asofline">Figures as of <b id="asof"></b></p>
   <section aria-label="Cumulative return">
@@ -888,6 +885,12 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Strategy</th><th class="r">Weight</th><th class="r">Position return</th></tr></thead><tbody id="ledger"></tbody></table></div>
   </section>
   </div>
+  <section aria-label="The case for each position" id="thesissec" hidden>
+    <p class="eyebrow">The Case</p>
+    <h2>Why each position is held, and what would end it</h2>
+    <p class="tag" style="margin-top:6px" id="thesisnote"></p>
+    <div class="theses" id="theses"></div>
+  </section>
   
   <section aria-label="Approach">
     <p class="eyebrow">Operations</p>
@@ -917,8 +920,8 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     <div class="dials" id="dials"></div>
     <div class="rclists" id="rclists"></div>
     <p class="rc-note" id="rcnote"></p>
-    <p class="hlabel">Prior after-actions — select a week to read the full report</p>
-    <p class="hnote">Dashed cards were rebuilt from the trade record after the fact; solid cards were graded live that week.</p>
+    <p class="hlabel">The last month — select a week to read the full report</p>
+    <p class="hnote">Dashed cards were rebuilt from the trade record after the fact; solid cards were graded live that week. Everything older is in the heat map below: select any cell to open that week's after-action here.</p>
     <div class="hist" id="hist"></div>
   </section>
   <section aria-label="Weekly returns as heat">
@@ -956,24 +959,30 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     <h2>How often the limits actually held</h2>
     <div class="stats" id="disc"></div>
   </section>
-  <div class="bookgrid">
-  <section aria-label="Best executions">
-    <p class="eyebrow">Best closes</p>
-    <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Date</th><th>Type</th><th class="r">Share of NAV</th></tr></thead><tbody id="twins"></tbody></table></div>
+  <section aria-label="Single executions, best and worst">
+    <p class="eyebrow">Single closes · measured against the book on the day</p>
+    <h2>The largest marks, either way</h2>
+    <div class="ttog" id="xtog" role="tablist" aria-label="Best or worst closes"></div>
+    <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Date</th><th>Type</th><th class="r">Share of NAV</th></tr></thead><tbody id="xtbl"></tbody></table></div>
   </section>
-  <section aria-label="Worst executions">
-    <p class="eyebrow">Worst closes</p>
-    <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Date</th><th>Type</th><th class="r">Share of NAV</th></tr></thead><tbody id="tlosses"></tbody></table></div>
-  </section>
-  </div>
   <section aria-label="Where money was made and lost">
-    <p class="eyebrow">By name · shares of the whole record</p>
+    <p class="eyebrow">Shares of the whole record</p>
     <h2>Where the money was made and lost</h2>
-    <div class="tablewrap"><table><thead><tr><th>Name</th><th class="r">Closes</th><th class="r">Win</th><th class="r">Profit factor</th><th class="r">Share of gains</th><th class="r">Share of losses</th></tr></thead><tbody id="nmtbl"></tbody></table></div>
+    <div class="ttog" id="ntog" role="tablist" aria-label="Securities or event contracts"></div>
+    <div class="tablewrap"><table><thead><tr><th id="nth0">Name</th><th class="r">Closes</th><th class="r">Win</th><th class="r">Profit factor</th><th class="r">Share of gains</th><th class="r">Share of losses</th></tr></thead><tbody id="ntbl"></tbody></table></div>
   </section>
-  <section aria-label="Event contracts by name">
-    <p class="eyebrow">Event sleeve · by contract</p>
-    <div class="tablewrap"><table><thead><tr><th>Contract</th><th class="r">Closes</th><th class="r">Win</th><th class="r">Profit factor</th><th class="r">Share of gains</th><th class="r">Share of losses</th></tr></thead><tbody id="evtbl"></tbody></table></div>
+  <section aria-label="What the engine charged and kept">
+    <p class="eyebrow">The Engine · lifetime</p>
+    <h2 id="yctitle"></h2>
+    <div class="stats" id="yieldctr"></div>
+    <p class="rc-note" id="ycnote"></p>
+  </section>
+  <section aria-label="The cost of one habit">
+    <p class="eyebrow">Rule Cost · cumulative</p>
+    <h2 id="rctitle"></h2>
+    <p class="tag" style="margin-top:6px" id="rclede"></p>
+    <div class="stats" id="rulecost"></div>
+    <p class="rc-note" id="rccaveat"></p>
   </section>
   <section aria-label="How to read this">
     <p class="eyebrow">How to read this</p>
@@ -988,13 +997,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       <button type="button" class="cbtn" data-c="analytics" role="tab">Concept 04<b>Data Analytics</b></button>
       <button type="button" class="cbtn" data-c="insops" role="tab">Concept 05<b>Insurance Operations</b></button>
       <button type="button" class="cbtn" data-c="market" role="tab">Concept 06<b>Market Overview</b></button>
-      <button type="button" class="cbtn" data-c="roulette" role="tab">Concept 07<b>S&amp;P Roulette</b></button>
-      <button type="button" class="cbtn" data-c="scm" role="tab">Concept 08<b>Capital Management</b></button>
-      <button type="button" class="cbtn" data-c="forecast" role="tab">Concept 09<b>Forecast Events</b></button>
-      <button type="button" class="cbtn" data-c="xbox" role="tab">Concept 10<b>Xbox Takeover</b></button>
-      <button type="button" class="cbtn" data-c="futuresight" role="tab">Concept 11<b>Futuresight Index</b></button>
-      <button type="button" class="cbtn" data-c="value" role="tab">Concept 12<b>Value Scanner</b></button>
-      <button type="button" class="cbtn" data-c="growth" role="tab">Concept 13<b>Quality Growth</b></button>
     </div></nav>
 
     <div class="concept active" id="con-riskmgmt">
@@ -1110,303 +1112,12 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. Reproduced word for word as submitted in August 2023, so its figures, forecasts and positions reflect that date rather than a current view. Act on it and the risk is yours, not mine.</p>
     </div><!-- /con-market -->
 
-    <div class="concept" id="con-roulette">
-      <div class="eyebrow">Concept 07 &middot; random-draw benchmark &middot; Jul 6, 2024</div>
-      <h2>S&amp;P Roulette</h2>
-      <p class="fs-kicker">A monkey with a dartboard, formalised.</p>
-      <p class="prose">Spin the wheel and draw a name out of the S&amp;P 1500. The wheel is carved by sector at the index's own weights, so every company in the drum has exactly the same chance of coming up. No skill, no thesis, no edge: just the null hypothesis with a nicer interface. It is the bar every other concept in the Lab has to clear.</p>
-      <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. A random draw is a benchmark, not a strategy, and a wheel has no view on any company it lands on; the constituent list is a static snapshot, so a name here may since have left the index, merged away or been renamed. Act on it and the risk is yours, not mine.</p>
 
-      <div class="rl-felt">
-        <div class="rl-wheelbox">
-          <canvas id="rlWheel" role="img" aria-label="Roulette wheel divided into eleven sector segments, each sized to that sector's share of the S&amp;P 1500."></canvas>
-          <div class="rl-verdict idle" id="rlVerdict" role="status" aria-live="polite">
-            <div class="rl-vt">No spin yet</div>
-            <div class="rl-vn">Press spin. The wheel picks, you live with it.</div>
-          </div>
-        </div>
-        <div class="rl-rail">
-          <div class="rl-actions">
-            <button type="button" class="rl-btn solid" id="rlSpin">Spin</button>
-            <button type="button" class="rl-btn" id="rlDeal">Deal <span id="rlDealN">10</span></button>
-            <button type="button" class="rl-btn quiet" id="rlClear">Clear table</button>
-          </div>
-          <div class="rl-block">
-            <div class="rl-label">Index <span>which drums are in play</span></div>
-            <div class="tlviews rl-seg" id="rlCaps" role="group" aria-label="Index tiers in play">
-              <button type="button" class="tlv active" data-cap="0" aria-pressed="true">S&amp;P 500</button><button type="button" class="tlv active" data-cap="1" aria-pressed="true">Midcap 400</button><button type="button" class="tlv active" data-cap="2" aria-pressed="true">Smallcap 600</button>
-            </div>
-          </div>
-          <div class="rl-block">
-            <div class="rl-label">Sectors <span>click to take one off the board</span></div>
-            <div class="rl-odds" id="rlOdds" role="group" aria-label="Sectors in play, with draw probability"></div>
-          </div>
-          <div class="rl-block">
-            <div class="rl-label">Book size <span>equal weight, split across the draw</span></div>
-            <div class="rl-stake">
-              <label class="rl-fl" for="rlSize">Positions</label>
-              <input type="number" class="rl-num" id="rlSize" value="10" min="1" max="30" step="1">
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <h3>The draw</h3>
-      <p class="fs-cover" id="rlMeta"></p>
-      <div class="tablewrap"><table><thead><tr>
-        <th></th><th>Ticker</th><th>Company</th><th>Sector</th><th>Tier</th><th class="r">Weight</th><th class="r"></th>
-      </tr></thead><tbody id="rlBook"></tbody></table>
-      <div class="rl-empty" id="rlEmpty">Table's clean. Spin once for a single name, or deal a full book.</div></div>
-      <div class="rl-actions after"><button type="button" class="rl-btn quiet" id="rlCopy">Copy tickers</button></div>
 
-      <div class="rl-mix">
-        <div>
-          <div class="rl-label">Sector mix <span>drawn vs. index</span></div>
-          <div class="rl-bars" id="rlBars"></div>
-          <div class="rl-legend"><i class="rl-tick"></i> index weight in the live universe</div>
-        </div>
-        <div>
-          <div class="rl-label">What the wheel just told you</div>
-          <p class="prose" id="rlRead" style="margin-top:10px"></p>
-        </div>
-      </div>
-      <p class="fs-cover">Constituents: a static snapshot of the S&amp;P 500, Midcap 400 and Smallcap 600 with GICS sector and tier. No prices, no fundamentals, no returns, and nothing fetched live.</p>
-    </div><!-- /con-roulette -->
 
-    <div class="concept" id="con-scm">
-      <div class="eyebrow">Concept 08 &middot; memo &middot; capital management framework &middot; Aug 25, 2024</div>
-      <h2>Systematized Capital Management</h2>
-      <p class="fs-kicker">And liquidity automation. How do we manage money? Income comes in, expenses go out, and what is left is invested. Systematized capital management puts that on rails: a fixed set of accounts with money moving between them on its own, so the decisions that need a person shrink to almost nothing.</p>
-      <h3>Personal capital management</h3>
-      <p class="prose">Managed by hand, money follows three things: the mental models you bring to it, your cost of living, and the situation you are in.</p>
-      <h3>Systematic capital management</h3>
-      <p class="prose">Automation simplifies input needs. Set the flows once and the system handles the routine moves.</p>
-      <h3>The system</h3>
-      <svg class="scm-flow" viewBox="0 0 640 320" role="img" aria-label="Systematized capital management: the Spending Account feeds Investments in a Roth and a Float or Buffer; the Float feeds Savings; Savings feeds Investments and flows back to the Spending Account."><defs><marker id="scmHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs><polygon points="20,20 210,20 210,77 115,98 20,77" style="fill:var(--panel-2);stroke:var(--line);stroke-width:2"/><text x="115" y="58" text-anchor="middle" style="fill:var(--bone);font:600 13px var(--mono);letter-spacing:.06em">SPENDING ACCOUNT</text><polygon points="430,20 620,20 620,77 525,98 430,77" style="fill:var(--panel-2);stroke:var(--line);stroke-width:2"/><text x="525" y="58" text-anchor="middle" style="fill:var(--bone);font:600 13px var(--mono);letter-spacing:.06em">INVESTMENTS | ROTH</text><polygon points="20,220 210,220 210,277 115,298 20,277" style="fill:var(--panel-2);stroke:var(--line);stroke-width:2"/><text x="115" y="258" text-anchor="middle" style="fill:var(--bone);font:600 13px var(--mono);letter-spacing:.06em">FLOAT / BUFFER</text><polygon points="430,220 620,220 620,277 525,298 430,277" style="fill:var(--panel-2);stroke:var(--line);stroke-width:2"/><text x="525" y="258" text-anchor="middle" style="fill:var(--bone);font:600 13px var(--mono);letter-spacing:.06em">SAVINGS</text><line x1="222" y1="52" x2="420" y2="52" style="stroke:var(--accent);stroke-width:3" marker-end="url(#scmHead)"/><line x1="115" y1="104" x2="115" y2="210" style="stroke:var(--accent);stroke-width:3" marker-end="url(#scmHead)"/><line x1="222" y1="252" x2="420" y2="252" style="stroke:var(--accent);stroke-width:3" marker-end="url(#scmHead)"/><line x1="525" y1="214" x2="525" y2="108" style="stroke:var(--accent);stroke-width:3" marker-end="url(#scmHead)"/><line x1="430" y1="232" x2="222" y2="96" style="stroke:var(--accent);stroke-width:3" marker-end="url(#scmHead)"/></svg>
-      <ul class="proselist">
-        <li><b>Spending Account</b> &rarr; Investments, held in a Roth.</li>
-        <li><b>Spending Account</b> &rarr; Float / Buffer.</li>
-        <li><b>Float / Buffer</b> &rarr; Savings.</li>
-        <li><b>Savings</b> &rarr; Investments.</li>
-        <li><b>Savings</b> &rarr; back to the Spending Account.</li>
-      </ul>
-      <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. This is a personal framework sketched in August 2024, not a plan fitted to anyone else&rsquo;s income, taxes or accounts. Act on it and the risk is yours, not mine.</p>
-    </div><!-- /con-scm -->
 
-    <div class="concept" id="con-forecast">
-      <div class="eyebrow">Concept 09 &middot; memo &middot; USD/JPY case study</div>
-      <h2>A Case for Forecast Events</h2>
-      <p class="fs-kicker">Replicate futures trading with forecast events. A forecast event is a Yes-or-No contract on a single number &mdash; will USD/JPY settle above 159.25 on Friday &mdash; and the Yes price is the market&rsquo;s probability, quoted in cents. A ladder of those strikes carries the same view as a futures position, with the most you can lose fixed at entry.</p>
-      <h3>The data</h3>
-      <p class="prose">Eighty-two daily sessions of USD/JPY to April 24, 2026: the intraday high-low, the open-close, and a regression of the close on the day&rsquo;s open, high and low.</p>
-      <div class="fc-eq">Close = 0.0064 &minus; 0.7070 &times; Open + 0.6903 &times; High + 1.0182 &times; Low</div>
-      <div class="stats"><div class="stat"><div class="k">Fit &middot; R&sup2;</div><div class="v">0.982</div><div class="m">82 sessions</div></div><div class="stat"><div class="k">Adjusted R&sup2;</div><div class="v">0.981</div><div class="m">Three inputs</div></div><div class="stat"><div class="k">Std error &middot; yen</div><div class="v">0.29</div><div class="m">Across the whole window</div></div></div>
-      <h3>Reading the ladder</h3>
-      <p class="prose">Visualizing gut feeling with data: the ForecastX ladders for April 23 and 24, set against where the pair actually closed.</p>
-      <div class="tablewrap"><table><thead><tr><th>Session</th><th>Contract</th><th class="r">Yes, cents</th><th class="r">Close</th><th class="r">Settled</th></tr></thead><tbody>
-        <tr><td class="tk">Apr 23, 2026</td><td>Above 159.00</td><td class="r">60</td><td class="r">159.73</td><td class="r"><span class="fc-won">Yes</span></td></tr>
-        <tr><td class="tk">Apr 24, 2026</td><td>Above 159.25</td><td class="r">85</td><td class="r">159.37</td><td class="r"><span class="fc-won">Yes</span></td></tr>
-      </tbody></table></div>
-      <h3>Live application</h3>
-      <ul class="proselist">
-        <li><b>Proxy product.</b> The ladder stands in for a futures contract, with the downside written on the ticket.</li>
-        <li><b>Gut feel against price action.</b> The regression gives a lean on a strike something to be checked against besides instinct.</li>
-        <li><b>Applied statistics.</b> A trade only exists where the ladder and the model disagree.</li>
-      </ul>
-      <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. The regression uses each session&rsquo;s own high and low, so it describes a finished day rather than forecasting the next one. Act on it and the risk is yours, not mine.</p>
-    </div><!-- /con-forecast -->
 
-    <div class="concept" id="con-xbox">
-      <div class="eyebrow">Concept 10 &middot; memo &middot; game theory design project &middot; July 2026</div>
-      <h2>Xbox Takeover</h2>
-      <p class="fs-kicker">A refined vision for the brand: publisher first, studios merged by DNA, and an action plan for the IP vault. Xbox should be a game publisher and curator that happens to sell consoles.</p>
-      <div class="stats"><div class="stat"><div class="k">Spent on ZeniMax + ABK</div><div class="v">$76.2B</div><div class="m">Two acquisitions, 2021 and 2023</div></div><div class="stat"><div class="k">Core first-party studios</div><div class="v">9</div><div class="m">Xbox Game Studios</div></div><div class="stat"><div class="k">Franchises owned</div><div class="v">93</div><div class="m">Every IP in the vault, A to Z</div></div><div class="stat"><div class="k">Roles cut</div><div class="v">3,200</div><div class="m">The July 2026 reset</div></div></div>
-      <h3>Why this pitch</h3>
-      <p class="prose">I grew up playing a variety of games, and I look at a business as an investor and independent trader &mdash; with an owner-operator&rsquo;s rationale. I got my first Xbox at ten. The thesis: a mismanaged brand that should be the home of gaming, built on Game Pass and a PC-native experience.</p>
-      <h3>The trigger: the July 2026 reset</h3>
-      <ul class="proselist">
-        <li><b>Cuts.</b> 3,200 roles eliminated at Xbox, roughly 4,800 company-wide.</li>
-        <li><b>Divestments.</b> Double Fine and Compulsion go independent with their IP. Ninja Theory and Undead Labs are sold, so Hellblade and State of Decay leave the vault.</li>
-        <li><b>Cancellations.</b> The Halo live-service Project Ekur is cancelled; Everwild and Perfect Dark were already dead. ZeniMax is narrowed to Fallout and The Elder Scrolls.</li>
-        <li><b>Platform elevation.</b> Minecraft and Candy Crush are treated as profit platforms, not games.</li>
-      </ul>
-      <h3>The strategy</h3>
-      <ul class="proselist">
-        <li><b>Make quality games people want to play.</b> The org already agrees: Minecraft and Candy Crush run alongside the console business. Content is core.</li>
-        <li><b>Put exclusivity back in gear.</b> Divest studios but retain equity. Hardware is a venue; recapture brand identity and keep the IP on Xbox.</li>
-        <li><b>Curation is king.</b> Xbox should be a quality brand that keeps customers inside its own ecosystem.</li>
-      </ul>
-      <h3>The $76B audit</h3>
-      <div class="tablewrap"><table><thead><tr><th>Year</th><th>Event</th><th>What it meant</th></tr></thead><tbody>
-        <tr><td class="tk">2021</td><td>ZeniMax / Bethesda, $7.5B</td><td>The Elder Scrolls, Fallout, Doom and Dishonored enter the vault</td></tr>
-        <tr><td class="tk">2023</td><td>Activision Blizzard King, $68.7B</td><td>Call of Duty, Warcraft, Diablo, Candy Crush</td></tr>
-        <tr><td class="tk">2024&ndash;25</td><td>The bill arrives</td><td>Tango, Arkane Austin, Alpha Dog and The Initiative closed; Perfect Dark and Everwild killed</td></tr>
-        <tr><td class="tk">2026</td><td>The reset</td><td>Four studios out, 3,200 roles cut, Arkane Lyon in limbo</td></tr>
-      </tbody></table></div>
-      <p class="prose" style="margin-top:14px"><b>The verdict.</b> A schizophrenic, underused war chest of assets: talent and IP sit idle while studios are shut down. Trim the fat and take risk. Every IP should be in use, or on the market.</p>
-      <h3>Merge by DNA</h3>
-      <p class="prose">Good, profitable experiences built by merging the best talent into genre houses &mdash; one studio group per genre, with several teams running projects inside each. Imagine a Halo by id Software.</p>
-      <div class="tablewrap"><table><thead><tr><th>House</th><th>Studios</th><th>Flagship IP</th></tr></thead><tbody>
-        <tr><td class="tk">Shooter</td><td>Halo Studios, The Coalition, id, the Call of Duty studios</td><td>Halo, Call of Duty, Doom, Gears of War, Wolfenstein</td></tr>
-        <tr><td class="tk">RPG</td><td>Bethesda Game Studios, Obsidian, inXile, Arkane</td><td>The Elder Scrolls, Fallout, Starfield, Fable, The Outer Worlds</td></tr>
-        <tr><td class="tk">Racing</td><td>Playground, Turn 10</td><td>Forza, Project Gotham Racing</td></tr>
-        <tr><td class="tk">Worlds &amp; Live</td><td>Mojang, Rare, Blizzard, King</td><td>Minecraft, Warcraft, Overwatch, Sea of Thieves, Candy Crush</td></tr>
-        <tr><td class="tk">Strategy</td><td>World&rsquo;s Edge and the classic RTS teams</td><td>Age of Empires, StarCraft, Warcraft RTS</td></tr>
-        <tr><td class="tk">Arcade &amp; Family</td><td>Revival specialists</td><td>Crash Bandicoot, Spyro, Banjo-Kazooie, Tony Hawk&rsquo;s Pro Skater</td></tr>
-        <tr><td class="tk">New IP Lab</td><td>Elsewhere Entertainment and the archive</td><td>One sitting IP reinvented every year</td></tr>
-      </tbody></table></div>
-      <h3>The vault: use, sell or license</h3>
-      <div class="tablewrap"><table><thead><tr><th>Path</th><th>Rule</th><th>Examples</th></tr></thead><tbody>
-        <tr><td class="tk">Use</td><td>Quarterly cadence: rotate vault IP into production so something ships from the vault every quarter</td><td>Perfect Dark revival, Banjo-Kazooie, StarCraft to the Strategy House, Crackdown as a Game Pass live title</td></tr>
-        <tr><td class="tk">Sell</td><td>No strategic fit: IP that will never anchor the brand becomes cash and goodwill in someone else&rsquo;s hands</td><td>Prototype, Singularity, the Sierra adventure catalog</td></tr>
-        <tr><td class="tk">License</td><td>Partners build, Xbox owns &mdash; the Toys for Bob model</td><td>Spyro and Crash to platformer specialists, Guitar Hero to a rhythm-game developer</td></tr>
-      </tbody></table></div>
-      <h3>Moving forward</h3>
-      <ul class="proselist">
-        <li><b>Own the publisher identity.</b> Rebrand around the catalog and the console, with the focus on being a games company.</li>
-        <li><b>Genre houses, no more silos.</b> Merge studios by DNA into verticals, with the best talent concentrated and every genre covered on purpose.</li>
-        <li><b>A vault that ships quarterly.</b> Use, sell or license every IP. One vault revival in production at all times, so nothing sits on the shelf for a decade again.</li>
-        <li><b>Build for volatility.</b> Studios and IP now enter and exit yearly. A modular brand system, with houses and franchises as sub-brands, flexes where a monolith breaks.</li>
-      </ul>
-      <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. This is an outside-in design exercise built from public reporting, not inside knowledge of Microsoft&rsquo;s plans, and it is not a view on Microsoft stock. Act on it and the risk is yours, not mine.</p>
-    </div><!-- /con-xbox -->
-
-    <div class="concept" id="con-futuresight">
-    <div class="eyebrow">Concept 11 &middot; opened Aug 2026 &middot; forward-tracked</div>
-    <h2>Futuresight Index</h2>
-    <p class="fs-kicker">Ideation is where a thesis gets written down, weighted, and then held to a public record before any of it is traded. Futuresight is the first concept in the series.</p>
-    <p class="prose">A thematic basket built from the technology that science fiction got specific about &mdash; autonomous weapons, machine intelligence, cyberware, brain interfaces, seabed mining, the data brokers, and the petrochemical layer underneath all of it. Every company is listed once, in the industry it plays into most, and tagged with the risk factor that actually moves its price.</p>
-    <p class="fs-note">Calling it what it is: this is speculation, and a basket built on sentiment is closer to gambling than investing. The bet is that the story gets more expensive, not that the cash flows show up. Roughly one name in five has no earnings underneath it. Tracked forward from the open on <b id="fsIncept"></b> at fixed weights, with no trading and no hindsight. There is deliberately no backtest here: the roster was picked in August 2026 knowing what had already happened, so a historical curve would measure hindsight rather than skill. Research I run for myself, not advice. I am not a licensed financial advisor. Act on it and the risk is yours, not mine.</p>
-    <div class="tlviews" id="fsviews" role="tablist" aria-label="Futuresight views"></div>
-
-    <div class="fsview active" id="fsv-concept">
-      <div class="fs-legend" id="fsLegend"></div>
-      <div class="tablewrap"><table><thead><tr><th>Industry</th><th>Names</th><th>Dominant factor</th><th class="r">Weight</th></tr></thead><tbody id="fsIndustries"></tbody></table></div>
-      <p class="fs-cover" id="fsCoverage"></p>
-    </div>
-
-    <div class="fsview" id="fsv-names">
-      <input type="search" class="fs-search" id="fsQ" placeholder="Search ticker, company, industry…" aria-label="Search the roster">
-      <div class="tablewrap"><table><thead><tr id="fsHead"><th><button type="button" class="fs-sort" data-k="ticker">Ticker</button></th><th><button type="button" class="fs-sort" data-k="name">Company</button></th><th><button type="button" class="fs-sort" data-k="industry">Industry</button></th><th><button type="button" class="fs-sort" data-k="factor">Factor</button></th><th class="r"><button type="button" class="fs-sort" data-k="weight">Weight</button></th><th class="r"><button type="button" class="fs-sort" data-k="ret">Return</button></th></tr></thead><tbody id="fsNames"></tbody></table></div>
-      <p class="fs-cover" id="fsNamesCount"></p>
-    </div>
-
-    <div class="fsview" id="fsv-track">
-      <div class="stats" id="fsStats"></div>
-      <div class="chart-card" style="margin-top:14px">
-        <div class="chart-head"><h2>Index vs benchmarks</h2><span class="sub" id="fsCurveSub"></span></div>
-        <canvas id="fscurve" role="img" aria-label="Futuresight index against SPY and QQQ since inception."></canvas>
-      </div>
-      <h3 style="margin-top:22px">Movers since inception</h3>
-      <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Company</th><th>Factor</th><th class="r">Weight</th><th class="r">Return</th></tr></thead><tbody id="fsMovers"></tbody></table></div>
-    </div>
-
-    <div class="fsview" id="fsv-factors">
-      <p class="prose">Seventeen industries collapse into eight factors. The matrix below is the honest reason that matters: it is computed on trailing daily history, because correlation measures how these move together rather than how well they were picked.</p>
-      <div class="fs-corrwrap" id="fsCorr"></div>
-      <h3 style="margin-top:22px">Factor groups since inception</h3>
-      <div class="tablewrap"><table><thead><tr><th>Factor</th><th>Names</th><th class="r">Weight</th><th class="r">Return</th></tr></thead><tbody id="fsFactors"></tbody></table></div>
-    </div>
-
-    </div><!-- /con-futuresight -->
-
-    <div class="concept" id="con-value">
-      <div class="eyebrow">Concept 12 &middot; deep value screen &middot; run <span id="vsRun"></span></div>
-      <h2>Value Scanner</h2>
-      <p class="fs-kicker">The opposite instinct to Futuresight. Futuresight buys a story; this buys a balance sheet nobody wants.</p>
-      <p class="prose">A screen of the entire US market for companies trading under 3&times; sales and under 1&times; book, ranked by cheapness against quality, with the value traps that fill a raw price-to-book list flagged rather than hidden. Everything comes from free data with no API key.</p>
-      <p class="fs-note">Same footing as the first concept: research I run for myself, not advice. I am not a licensed financial advisor. A screen is a starting list, not a conclusion &mdash; it says a company is statistically cheap, never that it is a good business or that the cheapness is wrong. Cheap usually means the market knows something. Act on it and the risk is yours, not mine.</p>
-      <div class="tlviews" id="vsviews" role="tablist" aria-label="Value scanner views"></div>
-
-      <div class="fsview active" id="vsv-screen">
-        <div class="stats" id="vsStats"></div>
-        <div class="dist" id="vsDist"></div>
-        <input type="search" class="fs-search" id="vsQ" placeholder="Search ticker, company, sector\u2026" aria-label="Search the screen">
-        <div class="tablewrap"><table><thead><tr id="vsHead">
-          <th class="r"><button type="button" class="fs-sort" data-k="score">Score</button></th>
-          <th><button type="button" class="fs-sort" data-k="ticker">Ticker</button></th>
-          <th><button type="button" class="fs-sort" data-k="name">Company</button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="pb">P/B</button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="ps">P/S</button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="fcfYield">FCF yld <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="roe">ROE <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="roic">ROIC <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="mcap">Mkt cap</button></th>
-          <th><button type="button" class="fs-sort" data-k="insider">Insiders</button></th>
-          <th>Flags</th>
-        </tr></thead><tbody id="vsRows"></tbody></table></div>
-        <p class="fs-cover" id="vsCount"></p>
-      </div>
-
-      <div class="fsview" id="vsv-method">
-        <h3>What it does</h3>
-        <p class="prose">One screener call filters the whole US market server-side on price-to-book, price-to-sales, market cap and volume, with a guard requiring positive book value per share &mdash; a company with negative equity also satisfies &quot;P/B under 1&quot;, and those are the first thing a naive screen fills up with. A second call re-runs the same filter with Altman Z above 1.8, and anything missing from that set gets flagged. Per-name fundamentals and Form 4 insider filings are then pulled for each survivor.</p>
-        <h3 style="margin-top:20px">Score</h3>
-        <p class="prose">Fixed scales, so a 70 this month means the same as a 70 next month. The weights below sum to more than a hundred on purpose: each name is scored only on the components it actually has data for, and those are rescaled to a hundred between them. For banks and insurers the Z-score, current-ratio, cash-flow and return-on-invested-capital components all drop out, because none of them mean anything against a balance sheet built that way.</p>
-        <div class="tablewrap"><table><thead><tr><th class="r">Weight</th><th>Component</th><th>0 points</th><th>100 points</th></tr></thead><tbody id="vsWeights"></tbody></table></div>
-        <h3 style="margin-top:20px">Flags</h3>
-        <div class="tablewrap"><table><thead><tr><th>Flag</th><th>Meaning</th></tr></thead><tbody id="vsFlagDoc"></tbody></table></div>
-        <h3 style="margin-top:20px">Insider column</h3>
-        <p class="prose">Form 4 filings over the trailing 180 days. Roughly 60% of a raw transaction list is stock awards, gifts and option exercises &mdash; compensation, not conviction &mdash; so only rows labelled Purchase count, and only rows labelled Sale count against them. <b>Heavy</b> means three or more insiders bought at least $50k between them, or purchases worth over 0.1% of market cap, and buying exceeded selling. This sits beside the score rather than inside it, so the score keeps meaning the same thing run to run.</p>
-        <h3 style="margin-top:20px">The currency trap</h3>
-        <p class="prose">Yahoo divides a USD market cap by local-currency revenue and book value for foreign issuers, so a Korean utility reporting in won screens at 0.2&times; book and a Chinese lender at 0.07&times; sales. Those names dominate a naive screen and every one is an exchange-rate artifact. They are detected and excluded by default.</p>
-        <h3 style="margin-top:20px">What this cannot tell you</h3>
-        <p class="prose">Book value is a balance-sheet number, not a liquidation value: goodwill and intangibles inflate it, so check what the book is actually made of. Sub-1&times; book is the normal resting state for banks and insurers, not a signal. Ratios are trailing twelve months while book value is most recent quarter, so a company that just cratered looks better here than it is. And the data is Yahoo\u2019s &mdash; a stale share count after a merger produces a market cap, and therefore a P/S, that is badly wrong. Sanity-check any individual name before acting on it.</p>
-      </div>
-    </div><!-- /con-value -->
-
-    <div class="concept" id="con-growth">
-      <div class="eyebrow">Concept 13 &middot; quality growth screen &middot; run <span id="gsRun"></span></div>
-      <h2>Quality Growth</h2>
-      <p class="fs-kicker">This one sits between Futuresight and the Value Scanner. Futuresight buys a story and the Value Scanner buys a balance sheet nobody wants; this one looks for a business that is already working and asks whether the market has noticed yet.</p>
-      <p class="prose">A screen for companies expanding operations accretively &mdash; where capital newly put to work earns more than the capital already there &mdash; scored across seven pillars covering growth, margins and returns, cash generation, balance sheet and liquidity, capital allocation, valuation, and how thinly the name is held and covered. That last one is the tilt: a good business every fund already owns and twenty analysts already model is a worse idea than the same business nobody is writing about.</p>
-      <p class="fs-note">Research I run for myself, not advice. I am not a licensed financial advisor. A screen ranks what is measurable in a filing, which is never the whole question &mdash; it cannot read a management team, a contract, or a competitor. Trailing fundamentals also cannot tell operating progress from a commodity cycle, which is why producers are flagged rather than quietly ranked. Act on it and the risk is yours, not mine.</p>
-      <div class="tlviews" id="gsviews" role="tablist" aria-label="Quality growth views"></div>
-
-      <div class="fsview active" id="gsv-screen">
-        <div class="stats" id="gsStats"></div>
-        <div class="dist" id="gsDist"></div>
-        <input type="search" class="fs-search" id="gsQ" placeholder="Search ticker, company, sector\u2026" aria-label="Search the screen">
-        <div class="tablewrap"><table><thead><tr id="gsHead">
-          <th class="r"><button type="button" class="fs-sort" data-k="score">Score</button></th>
-          <th><button type="button" class="fs-sort" data-k="ticker">Ticker</button></th>
-          <th><button type="button" class="fs-sort" data-k="name">Company</button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="revCagr3y">Rev 3y <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="roic">ROIC <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="incRoic">Inc ROIC <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="fcfMargin">FCF mgn <span class="u">%</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="netDebtEbitda">ND/EBITDA <span class="u">×</span></button></th>
-          <th class="r"><button type="button" class="fs-sort" data-k="evEbitda">EV/EBITDA <span class="u">×</span></button></th>
-          <th><button type="button" class="fs-sort" data-k="insider">Insiders</button></th>
-          <th>Flags</th>
-        </tr></thead><tbody id="gsRows"></tbody></table></div>
-        <p class="fs-cover" id="gsCount"></p>
-      </div>
-
-      <div class="fsview" id="gsv-pillars">
-        <p class="prose">Every name scored on each pillar out of 100, then weighted into the headline number. A component with no data is dropped and the remaining weights re-normalised, so a missing figure never quietly scores as a zero. Sort any column to see what the screen is actually rewarding.</p>
-        <div class="tablewrap"><table><thead><tr id="gsPilHead"></tr></thead><tbody id="gsPillars"></tbody></table></div>
-        <p class="fs-cover" id="gsPilNote"></p>
-      </div>
-
-      <div class="fsview" id="gsv-method">
-        <h3>The gate</h3>
-        <p class="prose">One screener call filters the whole US market server-side, so the gate costs a single request no matter how large the universe. The published profile wants a business already earning: revenue growing, return on equity above the threshold, free cash flow positive, interest covered several times over, debt under control, and a multiple that is not already heroic. A second profile inverts it for companies not yet profitable &mdash; fast growth at a high gross margin with a net-margin ceiling and a balance sheet that can fund the wait &mdash; because a screen that only ever finds finished companies never finds one early.</p>
-        <div class="tablewrap"><table><thead><tr><th>Gate</th><th>Threshold</th></tr></thead><tbody id="gsGate"></tbody></table></div>
-        <h3 style="margin-top:20px">Pillar weights</h3>
-        <div class="tablewrap"><table><thead><tr><th class="r">Weight</th><th>Pillar</th><th>What it measures</th></tr></thead><tbody id="gsWeights"></tbody></table></div>
-        <h3 style="margin-top:20px">Accretive expansion</h3>
-        <p class="prose">The question a growth screen usually dodges is whether the growth was worth buying. The measure here is incremental return on invested capital: the change in after-tax operating profit divided by the change in invested capital over three years. If new capital out-earns the existing base, the company is compounding rather than just getting larger, and the row is flagged. It is only computed when invested capital actually moved more than 5% &mdash; on a flat capital base the ratio is dividing noise by noise. Growth paid for by issuing stock shows up as dilution; growth paid for out of cash while the share count falls shows up as a buyback.</p>
-        <h3 style="margin-top:20px">Liquidity, and what a bank does to it</h3>
-        <p class="prose">The acid test alongside current and cash ratios, interest coverage and net debt to EBITDA. On the pre-profit profile, cash runway carries most of the balance-sheet weight, because for a company still burning it is the number that decides whether the thesis gets time to play out. The regulatory bank measures &mdash; LCR, NSFR, CET1 &mdash; are in no free data source, and corporate liquidity ratios mean nothing against a bank balance sheet anyway, so for banks and insurers those components are dropped and the rest re-weighted rather than reported wrong.</p>
-        <h3 style="margin-top:20px">Flags</h3>
-        <div class="tablewrap"><table><thead><tr><th>Flag</th><th>Meaning</th></tr></thead><tbody id="gsFlagDoc"></tbody></table></div>
-        <h3 style="margin-top:20px">The commodity problem</h3>
-        <p class="prose">Left alone, this screen fills with gold and silver miners. Their three-year growth, margin expansion and returns on capital are all genuinely excellent, and all of it is the metal price rather than operating progress. Trailing fundamentals cannot tell those apart, so producers carry a flag instead of being quietly ranked as compounders. Read a flagged name as a snapshot of where the cycle is, not as a trend.</p>
-        <h3 style="margin-top:20px">What this cannot tell you</h3>
-        <p class="prose">Return on invested capital here uses operating income after a flat statutory tax against reported invested capital &mdash; a proxy, not a modelled cost-of-capital comparison. Compound growth rates come from four annual filings, so the window is three years at most and shorter for anything recently listed. Institutional ownership above 100% is a real artifact of securities lending rather than a bug. And the underlying data is Yahoo\u2019s: it is occasionally wrong on individual names, so verify before acting on any of it.</p>
-      </div>
-    </div><!-- /con-growth -->
 
   </div>
   <div class="panel" id="panel-story">
@@ -1431,10 +1142,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
 (function(){
   "use strict";
   var DATA = __DATA_JSON__;
-  var FS = __FS_JSON__;
-  var VS = __VS_JSON__;
-  var GS = __GS_JSON__;
-  var RL = __RL_JSON__;
   var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   /* Charts are drawn on paper surfaces, which re-declare the palette for their
      own subtree; read the variables from there rather than from the night root
@@ -1526,14 +1233,29 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
           '<div class="wk">Earned yield <span class="wkret '+cls(rc.earnedYield)+'">'+
           fmt(rc.earnedYield)+'</span> of net asset value</div>')+
         (rc.recon?'<div class="rbadge">Reconstructed · not graded live</div>':'')+'</div>';
-      dl.innerHTML="";
-      rc.dials.forEach(function(d){
-        var lbl={pass:"Pass",warn:"Watch",fail:"Breach"}[d.state];
-        var el=document.createElement("div"); el.className="dial "+d.state;
-        el.innerHTML='<div class="dk">'+d.key+'</div><div><span class="state '+d.state+'">'+lbl+'</span></div>'+
-          '<div class="dv">'+d.value+'</div><div class="rule">'+d.rule+'</div>';
+      /* Position size keeps the gauge. Cash and the sleeve become one-line facts:
+         both have printed the same answer for weeks, and the weighted score
+         below already carries each of them as a component, so a second
+         full-size dial saying "still under the floor" is furniture. */
+      dl.innerHTML=""; dl.className="dials lead";
+      var DT={pass:"Pass",warn:"Watch",fail:"Breach"},
+          DC={pass:"var(--up)",warn:"var(--warn)",fail:"var(--down)"};
+      var lead=rc.dials[0], rest=rc.dials.slice(1);
+      if(lead){
+        var el=document.createElement("div"); el.className="dial "+lead.state;
+        el.innerHTML='<div class="dk">'+lead.key+'</div><div><span class="state '+lead.state+'">'+
+          DT[lead.state]+'</span></div><div class="dv">'+lead.value+'</div>'+
+          '<div class="rule">'+lead.rule+'</div>';
         dl.appendChild(el);
-      });
+      }
+      var mini=document.getElementById("dmini");
+      if(!mini){ mini=document.createElement("div"); mini.id="dmini"; mini.className="dmini";
+        dl.parentNode.insertBefore(mini,dl.nextSibling); }
+      mini.innerHTML=rest.map(function(d){
+        return '<div><div class="mk">'+d.key.replace(/^Dial \d+ · /,"")+'</div>'+
+          '<div class="mv"><i style="background:'+DC[d.state]+'"></i>'+d.value+'</div>'+
+          '<div class="mr">'+d.rule+'</div></div>';
+      }).join("");
       var sc=document.getElementById("rcscore");
       sc.innerHTML = rc.components ?
         '<div class="scorehead"><span class="sk">Score</span><span class="sv">'+rc.score.toFixed(1)+
@@ -1560,9 +1282,19 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
         'so it is stated as a bound rather than a figure. Where stock alone exceeded net asset value, the book was on margin '+
         'and the floor was breached beyond doubt.</div>':'');
     }
+    /* The strip holds the last month. Fifty-nine chips was an archive wearing a
+       navigator's clothes - nobody reads chip 23. The heat map below is the
+       full-history index and drives this card directly; when it opens a week
+       older than the window, that week is prepended so the selection is
+       always visible. */
+    var WINDOW=4;
     function chips(active){
       strip.innerHTML="";
-      reports.forEach(function(x,i){
+      var idx=[], from=Math.max(0,reports.length-WINDOW);
+      for(var k=from;k<reports.length;k++) idx.push(k);
+      if(idx.indexOf(active)<0) idx.unshift(active);
+      idx.forEach(function(i){
+        var x=reports[i];
         var b=document.createElement("button"); b.type="button"; b.className="gcard"+(i===active?" active":"");
         b.setAttribute("aria-label",x.weekLabel+", grade "+x.grade);
         b.className+=(x.recon?" recon":"");
@@ -1572,10 +1304,12 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
         b.addEventListener("click",function(){ pick(i); });
         strip.appendChild(b);
       });
+      return idx.indexOf(active);
     }
-    function pick(i,scroll){ card(reports[i]); chips(i);
-      var el=strip.children[i];
+    function pick(i,scroll){ var at=chips(i); card(reports[i]);
+      var el=strip.children[at];
       if(el&&scroll!==false) el.scrollIntoView({block:"nearest",inline:"center"}); }
+    window.__pickWeek=function(i){ if(reports[i]) pick(i); };
     var def=0; reports.forEach(function(x,i){ if(x.now) def=i; });
     pick(def);
   })();
@@ -1649,7 +1383,23 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
         tb.appendChild(tr);
       });
     }
-    trows("twins",R.wins); trows("tlosses",R.losses);
+    function tog(host,labels,pick){
+      var h=document.getElementById(host); if(!h) return;
+      labels.forEach(function(L,i){
+        var b=document.createElement("button"); b.type="button";
+        b.className="tlv"+(i===0?" active":""); b.textContent=L;
+        b.addEventListener("click",function(){
+          [].forEach.call(h.children,function(c){c.classList.remove("active");});
+          b.classList.add("active"); pick(i);
+        });
+        h.appendChild(b);
+      });
+      pick(0);
+    }
+    tog("xtog",["Best closes","Worst closes"],function(i){
+      var tb=document.getElementById("xtbl"); tb.innerHTML="";
+      trows("xtbl", i ? R.losses : R.wins);
+    });
     function nrows(id,arr){
       var tb=document.getElementById(id); if(!tb) return;
       arr.forEach(function(x){
@@ -1661,9 +1411,64 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
         tb.appendChild(tr);
       });
     }
-    nrows("nmtbl",R.names); nrows("evtbl",R.events);
+    tog("ntog",["Securities","Event contracts"],function(i){
+      var tb=document.getElementById("ntbl"); tb.innerHTML="";
+      document.getElementById("nth0").textContent=i?"Contract":"Name";
+      nrows("ntbl", i ? R.events : R.names);
+    });
     var ul=document.getElementById("recnotes");
     if(ul) R.notes.forEach(function(t){ var li=document.createElement("li"); li.textContent=t; ul.appendChild(li); });
+  })();
+
+  /* The engine's lifetime pair, and the cost of one habit. Both were buried in
+     prose on individual cards; neither is legible until it is totalled. */
+  (function(){
+    var Y=DATA.yieldctr; if(!Y) return;
+    document.getElementById("yctitle").textContent=Y.title;
+    var host=document.getElementById("yieldctr");
+    [["Premium charged",Y.written.toFixed(1)+"%","Of net asset value, each contract measured on the day it was sold"],
+     ["Premium kept",(Y.earned>=0?"+":"\u2212")+Math.abs(Y.earned).toFixed(1)+"%","What the option legs held once managed to their end"],
+     ["Share of it kept",Y.kept.toFixed(0)+"%","Earned against charged — the rest went back out in management"]
+    ].forEach(function(s){
+      var d=document.createElement("div"); d.className="stat";
+      d.innerHTML='<div class="k">'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="m">'+s[2]+'</div>';
+      host.appendChild(d);
+    });
+    document.getElementById("ycnote").innerHTML='<b>Method:</b> '+Y.note;
+  })();
+
+  (function(){
+    var C=DATA.rulecost; if(!C) return;
+    document.getElementById("rctitle").textContent=C.title;
+    document.getElementById("rclede").textContent=C.lede;
+    var host=document.getElementById("rulecost");
+    C.tiles.forEach(function(s){
+      var neg=s.v.charAt(0)==="\u2212";
+      var d=document.createElement("div"); d.className="stat";
+      d.innerHTML='<div class="k">'+s.k+'</div><div class="v'+(neg?" neg":"")+'">'+s.v+
+        '</div><div class="m">'+s.m+'</div>';
+      host.appendChild(d);
+    });
+    document.getElementById("rccaveat").innerHTML='<b>Caveat:</b> '+C.caveat;
+  })();
+
+  (function(){
+    var T=DATA.theses; if(!T||!T.rows) return;
+    var sec=document.getElementById("thesissec"), host=document.getElementById("theses");
+    document.getElementById("thesisnote").textContent=T.note;
+    var n=0;
+    DATA.positions.forEach(function(p){
+      var r=T.rows[p.t]; if(!r) return;
+      n++;
+      var el=document.createElement("div"); el.className="th";
+      el.innerHTML='<div class="tht"><span class="thk">'+p.t+'</span><span class="thr">'+r.role+'</span></div>'+
+        '<p class="thc">'+r.case+'</p>'+
+        '<dl><dt>Weight</dt><dd>'+p.w.toFixed(1)+'% of net asset value</dd>'+
+        '<dt>Carry</dt><dd class="carry">'+r.carry+'</dd>'+
+        '<dt>Exit</dt><dd>'+r.exit+'</dd></dl>';
+      host.appendChild(el);
+    });
+    if(n) sec.hidden=false;
   })();
 
   (function(){
@@ -1705,10 +1510,43 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     blocks(document.getElementById("story-blocks"), pg.story);
   })();
 
+  /* Lead with the grade. The return tiles are what every finance page opens
+     with; the grade is the thing nobody else publishes weekly, and it was
+     sitting below the fold on a second tab. */
+  (function(){
+    var host=document.getElementById("leadgrade"), R=DATA.reports;
+    if(!host||!R||!R.length) return;
+    var rc=null; R.forEach(function(x){ if(x.now) rc=x; });
+    if(!rc) rc=R[R.length-1];
+    var tc=rc.grade.charAt(0);
+    var c=(tc==="A")?"var(--up)":(tc==="B")?"var(--accent)":(tc==="C")?"var(--warn)":"var(--down)";
+    var lead=(rc.dials||[])[0];
+    host.className="leadplate";
+    host.innerHTML='<div class="lg" style="background:'+c+';box-shadow:0 0 30px -8px '+c+'">'+rc.grade+'</div>'+
+      '<div><div class="lk">'+rc.weekLabel+'</div>'+
+      '<div class="lh">'+(rc.score!=null?rc.score.toFixed(1)+' out of 100':'Graded')+'</div>'+
+      '<div class="lr">Return this week <b class="'+cls(rc.weekRet)+'">'+fmt(rc.weekRet)+'</b>'+
+      (lead?' · '+lead.key.replace(/^Dial \d+ · /,"")+' <b>'+lead.value+'</b>':'')+'</div></div>'+
+      '<button type="button" class="lgo">Read the after-action \u2192</button>';
+    host.querySelector(".lgo").addEventListener("click",function(){
+      var tab=document.querySelector('.tab[data-panel="record"]');
+      if(tab){ tab.click(); var s=document.getElementById("rchead");
+        if(s) s.scrollIntoView({block:"center",behavior:"smooth"}); }
+    });
+  })();
+
+  var ALLD0=DATA.curve.dates;
   var ALLC=DATA.curve.cps, ALLD=DATA.curve.dates, cv=document.getElementById("curve"), ctx=cv.getContext("2d");
   var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   var marksEl=document.getElementById("marks"), subEl=document.getElementById("curvesub");
+  /* The benchmark is stored as a map of dated closes, not a parallel array, so
+     a refresh that extends the curve cannot silently knock it out of step -
+     add the week's Friday SPY close under its date and it lines up again.
+     Dates with no close stay null and the line simply spans them. */
+  var BENCH=DATA.curve.bench||{};
+  var ALLB=ALLD0.map(function(ds){ return (BENCH[ds]==null)?null:BENCH[ds]; });
   var vals=[], D=[], yMin=0, yMax=0, hoverIdx=-1, curGran="month";
+  var bvals=[], showBench=false;
   var PADL=8,PADR=44,PADT=14,PADB=22, tip=document.getElementById("ctip");
   function ticks(){
     var o=[];
@@ -1745,6 +1583,19 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
           le=(al==="left")?tx:(al==="right")?tx-tw:tx-tw/2;
       if(le>=prevR+8){ ctx.textAlign=al; ctx.fillText(tk[ti].label, tx, H-5); prevR=le+tw; }
     }
+    /* The benchmark first, underneath, so the book's own line reads on top of
+       it. Weekly closes, so it is drawn only where the axis is monthly - at
+       day granularity a weekly series would be a flat lie. */
+    if(showBench){
+      var bl=Math.max(1,Math.floor(n*p)), started=false;
+      ctx.beginPath(); ctx.setLineDash([5,4]);
+      for(var bi=0;bi<bl;bi++){
+        if(bvals[bi]==null) continue;
+        var bx=X(bi), by=Y(bvals[bi]);
+        started?ctx.lineTo(bx,by):ctx.moveTo(bx,by); started=true;
+      }
+      ctx.strokeStyle=css("--compare"); ctx.lineWidth=1.5; ctx.stroke(); ctx.setLineDash([]);
+    }
     var last=Math.max(1,Math.floor(n*p)), zeroY=Y(0);
     var grad=ctx.createLinearGradient(0,padT,0,H-padB); grad.addColorStop(0,acc+"33"); grad.addColorStop(1,acc+"05");
     ctx.beginPath(); ctx.moveTo(X(0),zeroY);
@@ -1773,10 +1624,33 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     D=ALLD.slice(v.startIdx);
     vals=ALLC.slice(v.startIdx).map(function(c){return ((1+c)/(1+base)-1)*100;});
     var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+    /* SPY over the same window, rebased off the last weekly close at or before
+       the window opens. */
+    bvals=[]; var bfin=null;
+    if(ALLB.length){
+      var base0=-1, k;
+      for(k=v.startIdx;k>=0;k--){ if(ALLB[k]!=null){ base0=k; break; } }
+      if(base0<0){ for(k=v.startIdx;k<ALLB.length;k++){ if(ALLB[k]!=null){ base0=k; break; } } }
+      if(base0>=0){
+        var b0=ALLB[base0];
+        for(k=v.startIdx;k<ALLB.length;k++){
+          bvals.push(ALLB[k]==null?null:(ALLB[k]/b0-1)*100);
+        }
+        bvals.forEach(function(x){ if(x!=null) bfin=x; });
+      }
+    }
+    var marks=bvals.filter(function(x){return x!=null;}).length;
+    showBench=(curGran!=="day") && marks>=3;
+    if(showBench){
+      bvals.forEach(function(x){ if(x==null) return;
+        if(x<lo) lo=x; if(x>hi) hi=x; });
+    }
     yMin=Math.floor((lo-2)/5)*5; yMax=Math.ceil((hi+2)/5)*5; if(yMin===yMax){yMin-=5;yMax+=5;}
-    marksEl.innerHTML='<span><i class="swatch" style="background:var(--up)"></i>Peak <b>'+fmt(hi)+'</b></span>'+
-      '<span><i class="swatch" style="background:var(--down)"></i>Trough <b>'+fmt(lo)+'</b></span>'+
-      '<span><i class="swatch" style="background:var(--accent)"></i>Current <b>'+fmt(vals[vals.length-1])+'</b></span>';
+    marksEl.innerHTML='<span><i class="swatch" style="background:var(--up)"></i>Peak <b>'+fmt(Math.max.apply(null,vals))+'</b></span>'+
+      '<span><i class="swatch" style="background:var(--down)"></i>Trough <b>'+fmt(Math.min.apply(null,vals))+'</b></span>'+
+      '<span><i class="swatch" style="background:var(--accent)"></i>Current <b>'+fmt(vals[vals.length-1])+'</b></span>'+
+      (showBench&&bfin!=null?'<span><i class="swatch" style="background:var(--compare)"></i>'+
+        (DATA.curve.benchLabel||"SPY")+', same window <b>'+fmt(bfin)+'</b></span>':'');
     if(subEl){ subEl.textContent="Time-weighted · "+v.sub; }
     render();
   }
@@ -1831,282 +1705,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   (function(){
     var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
 
-  /* ---------------- Futuresight ---------------- */
-  (function(){
-    if(!FS || !FS.navSeries) return;
-    var FC={AI:"#5AA0F0",DEF:"#F2854A",IND:"#3FD6A0",ENERGY:"#F0BC3C",
-            DATA:"#F095B8",MED:"#4FC26A",SW:"#9D8CF0",RATES:"#F06B6B"};
-    var FL={AI:"AI capex",DEF:"Defense",IND:"Industrial",ENERGY:"Energy",
-            DATA:"Data",MED:"Medtech",SW:"Software",RATES:"Rates"};
-    var ORDER=["AI","DEF","IND","ENERGY","DATA","MED","SW","RATES"];
-    var N=FS.names||[], activeF=null;
-    var last=function(a){return a&&a.length?a[a.length-1].v:100;};
-    var sig=function(v){return (v>=0?"+":"\u2212")+Math.abs(v).toFixed(2)+"%";};
-    var kls=function(v){return v>=0?"pos":"neg";};
-
-    document.getElementById("fsIncept").textContent=FS.inceptionLabel||FS.inception;
-
-    /* sub-views */
-    var VIEWS=[["concept","Concept"],["names","All names"],["track","Track"],["factors","Factors"]];
-    var vh=document.getElementById("fsviews");
-    VIEWS.forEach(function(v,i){
-      var b=document.createElement("button");
-      b.type="button"; b.className="tlv"+(i===0?" active":"");
-      b.setAttribute("role","tab"); b.textContent=v[1];
-      b.addEventListener("click",function(){
-        [].forEach.call(vh.children,function(c){c.classList.remove("active");});
-        b.classList.add("active");
-        VIEWS.forEach(function(w){
-          document.getElementById("fsv-"+w[0]).classList.toggle("active",w[0]===v[0]);
-        });
-        if(v[0]==="track") drawFS();
-      });
-      vh.appendChild(b);
-    });
-
-    /* concept: factor legend doubles as a filter */
-    var lg=document.getElementById("fsLegend");
-    ORDER.forEach(function(f){
-      var n=N.filter(function(r){return r.factor===f;});
-      if(!n.length) return;
-      var b=document.createElement("button");
-      b.type="button"; b.className="fs-fc";
-      b.innerHTML='<span class="sw" style="background:'+FC[f]+'"></span>'+FL[f]+" \u00b7 "+n.length;
-      b.addEventListener("click",function(){
-        activeF=(activeF===f)?null:f;
-        [].forEach.call(lg.children,function(c){c.classList.remove("active");});
-        if(activeF) b.classList.add("active");
-        paintHead();
-    renderIndustries(); renderMovers(); renderNames();
-      });
-      lg.appendChild(b);
-    });
-
-    function pool(){return activeF?N.filter(function(r){return r.factor===activeF;}):N;}
-
-    function renderIndustries(){
-      var rows=pool(), by={};
-      rows.forEach(function(r){
-        var g=by[r.industry]||(by[r.industry]={n:0,w:0,f:{}});
-        g.n++; g.w+=r.weight; g.f[r.factor]=(g.f[r.factor]||0)+1;
-      });
-      var out=Object.keys(by).map(function(k){
-        var g=by[k];
-        var dom=Object.keys(g.f).sort(function(a,b){return g.f[b]-g.f[a];})[0];
-        return {k:k,n:g.n,w:g.w,dom:dom};
-      }).sort(function(a,b){return b.n-a.n;});
-      document.getElementById("fsIndustries").innerHTML=out.map(function(r){
-        return "<tr><td>"+r.k+"</td><td>"+r.n+"</td><td><span class='fs-sw' style='background:"+
-          FC[r.dom]+"'></span>"+FL[r.dom]+"</td><td class='r'>"+r.w.toFixed(2)+"%</td></tr>";
-      }).join("");
-      var c=FS.coverage||{};
-      document.getElementById("fsCoverage").textContent=
-        (c.priced||0)+" of "+(c.roster||0)+" names priced \u00b7 "+
-        (FS.untracked||[]).length+" carried in the concept but not tracked \u00b7 built "+(FS.builtAt||"");
-    }
-
-    function renderMovers(){
-      var rows=pool().filter(function(r){return r.ret!==null&&r.ret!==undefined;});
-      rows.sort(function(a,b){return b.ret-a.ret;});
-      var top=rows.slice(0,12), bot=rows.slice(-12).reverse();
-      var seen={}, show=[];
-      top.concat(bot).forEach(function(r){ if(!seen[r.ticker]){seen[r.ticker]=1; show.push(r);} });
-      document.getElementById("fsMovers").innerHTML=show.map(function(r){
-        return "<tr><td><b>"+r.ticker+"</b></td><td>"+r.name+
-          "<span class='fs-tier'>"+r.tier+"</span></td>"+
-          "<td><span class='fs-sw' style='background:"+FC[r.factor]+"'></span>"+FL[r.factor]+"</td>"+
-          "<td class='r'>"+r.weight.toFixed(2)+"%</td>"+
-          "<td class='r "+kls(r.ret)+"'>"+sig(r.ret)+"</td></tr>";
-      }).join("");
-    }
-
-    /* track: headline stats */
-    (function(){
-      var idx=last(FS.navSeries)-100;
-      var cards=[["Index \u00b7 since inception",idx,(FS.navSeries.length)+" session"+(FS.navSeries.length===1?"":"s")]];
-      ["SPY","QQQ"].forEach(function(b){
-        var s2=(FS.benchSeries||{})[b];
-        if(s2) cards.push(["vs "+b, idx-(last(s2)-100), "relative, percentage points"]);
-      });
-      var tw=FS.tierWeights||{}, tc=FS.tierCounts||{};
-      ["core","growth","spec"].forEach(function(t){
-        var s2=(FS.tierSeries||{})[t];
-        if(s2&&s2.length) cards.push([t.charAt(0).toUpperCase()+t.slice(1),last(s2)-100,
-          (tc[t]||0)+" names \u00b7 "+(tw[t]||0)+"% of book"]);
-      });
-      document.getElementById("fsStats").innerHTML=cards.map(function(c){
-        return "<div class='stat'><div class='k'>"+c[0]+"</div><div class='v "+kls(c[1])+"'>"+
-          sig(c[1])+"</div><div class='m'>"+c[2]+"</div></div>";
-      }).join("");
-      document.getElementById("fsCurveSub").textContent=
-        "Base 100 at the "+(FS.inceptionLabel||FS.inception)+" open \u00b7 as of "+FS.asOf;
-    })();
-
-    /* track: canvas curve */
-    function drawFS(){
-      var cv=document.getElementById("fscurve"); if(!cv) return;
-      var ctx=cv.getContext("2d"), dpr=window.devicePixelRatio||1;
-      var W=cv.clientWidth, H=cv.clientHeight;
-      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.clearRect(0,0,W,H);
-      /* Charts are drawn on paper surfaces, which re-declare the palette for their
-     own subtree; read the variables from there rather than from the night root
-     or every line comes out in the light-on-dark values. */
-  var css=function(n){
-    var ref=document.querySelector(".chart-card")||document.documentElement;
-    return getComputedStyle(ref).getPropertyValue(n).trim();};
-      var series=[{n:"Futuresight",c:css("--accent"),d:FS.navSeries,w:2.2}];
-      ["SPY","QQQ"].forEach(function(b,i){
-        var s2=(FS.benchSeries||{})[b];
-        if(s2) series.push({n:b,c:i?css("--slate"):css("--muted"),d:s2,w:1.3,dash:[4,3]});
-      });
-      var all=[]; series.forEach(function(s2){s2.d.forEach(function(p){all.push(p.v);});});
-      if(!all.length) return;
-      var lo=Math.min.apply(null,all), hi=Math.max.apply(null,all);
-      if(hi-lo<0.6){var m=(hi+lo)/2; lo=m-0.3; hi=m+0.3;}
-      var pad=(hi-lo)*0.18; lo-=pad; hi+=pad;
-      var L=44,R=12,T=14,B=26, pw=W-L-R, ph=H-T-B;
-      var nmax=Math.max.apply(null,series.map(function(s2){return s2.d.length;}));
-      var X=function(i){return L+(nmax<2?pw/2:pw*i/(nmax-1));};
-      var Y=function(v){return T+ph*(1-(v-lo)/(hi-lo));};
-      /* grid + baseline */
-      ctx.strokeStyle=css("--grid"); ctx.lineWidth=1;
-      for(var g=0;g<=4;g++){var y=T+ph*g/4; ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(W-R,y); ctx.stroke();}
-      ctx.fillStyle=css("--faint"); ctx.font="10px "+css("--mono").split(",")[0]; ctx.textAlign="right";
-      for(var g2=0;g2<=4;g2++){
-        var v=hi-(hi-lo)*g2/4;
-        ctx.fillText((v-100>=0?"+":"\u2212")+Math.abs(v-100).toFixed(1)+"%",L-7,T+ph*g2/4+3);
-      }
-      ctx.setLineDash([2,3]); ctx.strokeStyle=css("--line");
-      ctx.beginPath(); ctx.moveTo(L,Y(100)); ctx.lineTo(W-R,Y(100)); ctx.stroke(); ctx.setLineDash([]);
-      series.forEach(function(s2){
-        ctx.strokeStyle=s2.c; ctx.lineWidth=s2.w; ctx.setLineDash(s2.dash||[]);
-        ctx.beginPath();
-        s2.d.forEach(function(p,i){ i?ctx.lineTo(X(i),Y(p.v)):ctx.moveTo(X(i),Y(p.v)); });
-        if(s2.d.length===1){ ctx.arc(X(0),Y(s2.d[0].v),2.6,0,Math.PI*2); ctx.fillStyle=s2.c; ctx.fill(); }
-        ctx.stroke(); ctx.setLineDash([]);
-      });
-      ctx.textAlign="left"; ctx.font="10px "+css("--mono").split(",")[0];
-      var lx=L+4;
-      series.forEach(function(s2){
-        ctx.fillStyle=s2.c; ctx.fillRect(lx,H-13,8,2.5);
-        ctx.fillStyle=css("--muted"); ctx.fillText(s2.n,lx+12,H-9);
-        lx+=ctx.measureText(s2.n).width+30;
-      });
-    }
-    window.__fsDraw=drawFS;
-    window.addEventListener("resize",function(){
-      if(document.getElementById("fsv-track").classList.contains("active")) drawFS();
-    });
-
-    /* factors: correlation matrix + group returns */
-    (function(){
-      var fc=FS.factorCorr;
-      if(fc&&fc.keys&&fc.keys.length){
-        var h="<table class='fs-corr'><thead><tr><th></th>"+fc.keys.map(function(k){
-          return "<th>"+(FL[k]||k)+"</th>";}).join("")+"</tr></thead><tbody>";
-        fc.keys.forEach(function(k,i){
-          h+="<tr><th class='rh'><span class='fs-sw' style='background:"+FC[k]+"'></span>"+(FL[k]||k)+"</th>";
-          fc.m[i].forEach(function(v,j){
-            var a=v===null?0:Math.max(0,Math.min(1,(v+0.2)/1.2));
-            var bg=i===j?"var(--panel-2)":"rgba(201,162,39,"+(a*0.72).toFixed(3)+")";
-            h+="<td style='background:"+bg+"'>"+(v===null?"\u2014":v.toFixed(2))+"</td>";
-          });
-          h+="</tr>";
-        });
-        h+="</tbody></table>";
-        document.getElementById("fsCorr").innerHTML=h+
-          "<p class='fs-cover'>Pearson correlation of daily log returns across "+
-          (fc.window||0)+" trailing sessions. Darker means they move together.</p>";
-      }
-      var rows=ORDER.filter(function(f){return (FS.factorSeries||{})[f];}).map(function(f){
-        var mem=N.filter(function(r){return r.factor===f;});
-        return {f:f,n:mem.length,w:mem.reduce(function(a,b){return a+b.weight;},0),
-                r:last(FS.factorSeries[f])-100};
-      }).sort(function(a,b){return b.r-a.r;});
-      document.getElementById("fsFactors").innerHTML=rows.map(function(r){
-        return "<tr><td><span class='fs-sw' style='background:"+FC[r.f]+"'></span>"+FL[r.f]+
-          "</td><td>"+r.n+"</td><td class='r'>"+r.w.toFixed(2)+"%</td>"+
-          "<td class='r "+kls(r.r)+"'>"+sig(r.r)+"</td></tr>";
-      }).join("");
-    })();
-
-    var qbox=document.getElementById("fsQ");
-    qbox.addEventListener("input", renderNames);
-
-    /* Sorting. Strings open A-Z, numbers open high-to-low, and clicking the
-       column you are already on reverses it. Unpriced names sort last either
-       way so a blank return never leads the table. */
-    var TEXTKEY={ticker:1,name:1,industry:1,factor:1};
-    var sortKey="ret", sortDir=-1;
-
-    function sortRows(rows){
-      var k=sortKey, d=sortDir;
-      return rows.slice().sort(function(a,b){
-        if(k==="ret"||k==="weight"){
-          var av=a[k], bv=b[k];
-          var an=(av===null||av===undefined), bn=(bv===null||bv===undefined);
-          if(an&&bn) return a.ticker.localeCompare(b.ticker);
-          if(an) return 1;
-          if(bn) return -1;
-          if(av===bv) return a.ticker.localeCompare(b.ticker);
-          return (av-bv)*d;
-        }
-        var as=(k==="factor"?FL[a.factor]:a[k])||"";
-        var bs=(k==="factor"?FL[b.factor]:b[k])||"";
-        var c=as.localeCompare(bs,"en",{numeric:true,sensitivity:"base"});
-        return (c||a.ticker.localeCompare(b.ticker,"en",{numeric:true}))*d;
-      });
-    }
-
-    function paintHead(){
-      [].forEach.call(document.querySelectorAll("#fsHead .fs-sort"),function(b){
-        var on=b.getAttribute("data-k")===sortKey;
-        b.classList.toggle("on",on);
-        var ar=b.querySelector(".ar");
-        if(!ar){ ar=document.createElement("span"); ar.className="ar"; b.appendChild(ar); }
-        ar.textContent = on ? (sortDir===1?"\u25b2":"\u25bc") : "\u25bc";
-        b.setAttribute("aria-sort", on ? (sortDir===1?"ascending":"descending") : "none");
-      });
-    }
-
-    [].forEach.call(document.querySelectorAll("#fsHead .fs-sort"),function(b){
-      b.addEventListener("click",function(){
-        var k=b.getAttribute("data-k");
-        if(k===sortKey){ sortDir=-sortDir; }
-        else { sortKey=k; sortDir=TEXTKEY[k]?1:-1; }
-        paintHead(); renderNames();
-      });
-    });
-
-    function renderNames(){
-      var q=(qbox.value||"").trim().toLowerCase();
-      var rows=pool().filter(function(r){
-        if(!q) return true;
-        return (r.ticker+" "+r.name+" "+r.industry+" "+FL[r.factor]).toLowerCase().indexOf(q)>-1;
-      });
-      rows=sortRows(rows);
-      document.getElementById("fsNames").innerHTML=rows.map(function(r){
-        var ret = r.tracked===false
-          ? "<span class='fs-untracked' title='"+(r.why||"")+"'>not tracked</span>"
-          : (r.ret===null||r.ret===undefined ? "\u2014"
-             : "<span class='"+kls(r.ret)+"'>"+sig(r.ret)+"</span>");
-        return "<tr><td><b>"+r.ticker+"</b></td>"+
-          "<td>"+r.name+"<span class='fs-tier'>"+r.tier+"</span></td>"+
-          "<td class='fs-ind'>"+r.industry+"</td>"+
-          "<td><span class='fs-sw' style='background:"+FC[r.factor]+"'></span>"+FL[r.factor]+"</td>"+
-          "<td class='r'>"+(r.weight?r.weight.toFixed(2)+"%":"\u2014")+"</td>"+
-          "<td class='r'>"+ret+"</td></tr>";
-      }).join("");
-      var tr=rows.filter(function(r){return r.tracked!==false;}).length;
-      document.getElementById("fsNamesCount").textContent=
-        rows.length+" of "+N.length+" names shown \u00b7 "+tr+" priced \u00b7 weights are fixed at inception and not rebalanced";
-    }
-
-    renderIndustries(); renderMovers(); renderNames();
-  })();
-
-
   /* ---------------- Ideation: concept switcher ---------------- */
   (function(){
     var nav=document.getElementById("cnav"); if(!nav) return;
@@ -2128,476 +1726,12 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       b.addEventListener("click",function(){
         var c=b.getAttribute("data-c");
         btns.forEach(function(x){x.classList.toggle("on",x.getAttribute("data-c")===c);});
-        ["riskmgmt","riskfinal","starbucks","analytics","insops","market","roulette","scm","forecast","xbox","futuresight","value","growth"].forEach(function(k){
+        ["riskmgmt","riskfinal","starbucks","analytics","insops","market"].forEach(function(k){
           var el=document.getElementById("con-"+k);
           if(el) el.classList.toggle("active",k===c);
         });
-        if(c==="roulette" && window.__rlDraw) window.__rlDraw();
-        if(c==="futuresight" && window.__fsDraw &&
-           document.getElementById("fsv-track").classList.contains("active")) window.__fsDraw();
       });
     });
-  })();
-
-  /* ---------------- Concept 12: Value Scanner ---------------- */
-  (function(){
-    if(!VS || !VS.rows || !VS.rows.length) return;
-    var R=VS.rows;
-
-    var WARN={"Z-RISK":1,"NEG-FCF":1,"LOSS":1,"DEBT":1,"TIGHT":1,"SHRINK":1,"NEG-REV":1};
-    var FLAGDOC=[
-      ["Z-RISK","Altman Z below 1.8 \u2014 the distress zone"],
-      ["NEG-FCF","Burning cash over the trailing twelve months"],
-      ["LOSS","Negative net margin"],
-      ["DEBT","Debt to equity above 200% \u2014 the book value is mostly the creditors'"],
-      ["TIGHT","Current ratio below 1"],
-      ["SHRINK","Revenue down more than 10% year over year"],
-      ["NEG-REV","Negative trailing revenue, typically a mortgage REIT \u2014 no meaningful P/S"],
-      ["FX","Foreign issuer reporting in a non-USD currency"],
-      ["OTC","Trades off the major exchanges"],
-      ["FIN","Bank, insurer or REIT \u2014 P/B is the right yardstick, the solvency ratios are not"],
-      ["NEAR-LOW","Within 10% of the 52-week low"]
-    ];
-    var WEIGHTS=[
-      ["30","Price to book","1.0","0.2"],["20","Price to sales","3.0","0.2"],
-      ["12","Free cash flow yield","0%","15%"],["10","Return on equity","0%","15%"],
-      ["10","Return on invested capital","0%","15%"],
-      ["10","Debt to equity","200%","30%"],["10","Revenue growth","\u221220%","+10%"],
-      ["10","Altman Z above 1.8","no","yes"],["8","Current ratio","1.0","2.0"]
-    ];
-    var INS={heavy:3,normal:2,absent:1};
-
-    var num=function(v,d){return (v===null||v===undefined||isNaN(v))?"\u2014":v.toFixed(d===undefined?2:d);};
-    var pctf=function(v){return (v===null||v===undefined||isNaN(v))?"\u2014":(v*100).toFixed(1)+"%";};
-    var capf=function(v){
-      if(!v) return "\u2014";
-      if(v>=1e9) return "$"+(v/1e9).toFixed(1)+"B";
-      return "$"+Math.round(v/1e6)+"M";
-    };
-    /* Banker formatting: unit lives in the header, negatives take brackets,
-       positives carry no sign, nothing available is an em dash. */
-    var na="\u2014";
-    var ibp=function(v){                       /* a rate, as a percentage */
-      if(v===null||v===undefined||isNaN(v)) return na;
-      var x=v*100;
-      return x<0 ? "("+Math.abs(x).toFixed(1)+")" : x.toFixed(1);};
-    var ibn=function(v,d){                     /* a multiple or a ratio */
-      if(v===null||v===undefined||isNaN(v)) return na;
-      d=(d===undefined)?1:d;
-      return v<0 ? "("+Math.abs(v).toFixed(d)+")" : v.toFixed(d);};
-    var esc=function(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");};
-
-    document.getElementById("vsRun").textContent=(VS.generatedAt||"").slice(0,10);
-
-    /* sub-views */
-    var VW=[["screen","Screen"],["method","Method"]];
-    var vh=document.getElementById("vsviews");
-    VW.forEach(function(v,i){
-      var b=document.createElement("button");
-      b.type="button"; b.className="tlv"+(i===0?" active":"");
-      b.setAttribute("role","tab"); b.textContent=v[1];
-      b.addEventListener("click",function(){
-        [].forEach.call(vh.children,function(c){c.classList.remove("active");});
-        b.classList.add("active");
-        VW.forEach(function(w){document.getElementById("vsv-"+w[0]).classList.toggle("active",w[0]===v[0]);});
-      });
-      vh.appendChild(b);
-    });
-
-
-    /* Twenty buckets across the observed score range, with everything at or
-       above the eightieth percentile lit, so the head of the list reads as a
-       shape rather than being inferred from the first few rows. */
-    function drawDist(host, rows, label){
-      var el=document.getElementById(host); if(!el) return;
-      var v=rows.map(function(r){return r.score;}).filter(function(x){
-        return x!==null&&x!==undefined&&!isNaN(x);});
-      if(v.length<8){el.style.display="none"; return;}
-      var lo=Math.min.apply(null,v), hi=Math.max.apply(null,v);
-      var N=20, span=(hi-lo)||1, b=[], i;
-      for(i=0;i<N;i++) b.push(0);
-      v.forEach(function(x){b[Math.min(N-1,Math.floor((x-lo)/span*N))]++;});
-      var peak=Math.max.apply(null,b);
-      var sorted=v.slice().sort(function(a,c){return a-c;});
-      var p80=sorted[Math.floor(sorted.length*0.8)];
-      var bars=b.map(function(c,j){
-        var from=lo+span*j/N, to=lo+span*(j+1)/N;
-        return "<i class='"+(from>=p80?"hot":"")+"' style='height:"+
-          (peak?Math.round(c/peak*100):0)+"%' title='"+c+" name"+(c===1?"":"s")+
-          " scoring "+Math.round(from)+"\u2013"+Math.round(to)+"'></i>";}).join("");
-      el.innerHTML="<div class='dhead'><span>"+label+"</span><span>top fifth lit \u00b7 "+
-        v.length+" names</span></div><div class='bars'>"+bars+
-        "</div><div class='axis'><span>"+Math.round(lo)+"</span><span>"+
-        Math.round((lo+hi)/2)+"</span><span>"+Math.round(hi)+"</span></div>";
-    }
-    /* headline */
-    var heavy=R.filter(function(r){return (r.insider||{}).level==="heavy";}).length;
-    var zsafe=R.filter(function(r){return r.zSafe;}).length;
-    var clean=R.filter(function(r){return !(r.flags||[]).some(function(f){return WARN[f];});}).length;
-    var c=VS.criteria||{};
-    document.getElementById("vsStats").innerHTML=[
-      [R.length,"Names on the screen","P/S under "+(c.ps||3)+", P/B under "+(c.pb||1)],
-      [clean,"No red flag","Nothing in the distress set"],
-      [zsafe,"Altman Z above 1.8","Out of the distress zone"],
-      [heavy,"Heavy insider buying","Three or more real buyers"]
-    ].map(function(x){
-      return "<div class='stat'><div class='k'>"+x[1]+"</div><div class='v'>"+x[0]+
-        "</div><div class='m'>"+x[2]+"</div></div>";
-    }).join("");
-
-    drawDist("vsDist", R, "Score distribution");
-
-    /* method tables */
-    document.getElementById("vsWeights").innerHTML=WEIGHTS.map(function(w){
-      return "<tr><td class='r'>"+w[0]+"</td><td>"+w[1]+"</td><td>"+w[2]+"</td><td>"+w[3]+"</td></tr>";
-    }).join("");
-    document.getElementById("vsFlagDoc").innerHTML=FLAGDOC.map(function(f){
-      return "<tr><td><span class='vs-flag"+(WARN[f[0]]?" warn":"")+"'>"+f[0]+"</span></td><td>"+f[1]+"</td></tr>";
-    }).join("");
-
-    /* sortable table */
-    var TEXT={ticker:1,name:1};
-    var sk="score", sd=-1;
-    var qbox=document.getElementById("vsQ");
-
-    function val(r,k){
-      if(k==="insider") return INS[(r.insider||{}).level||"absent"]||0;
-      return r[k];
-    }
-    function sorted(rows){
-      return rows.slice().sort(function(a,b){
-        if(TEXT[sk]){
-          var c2=(a[sk]||"").localeCompare(b[sk]||"","en",{numeric:true,sensitivity:"base"});
-          return (c2||a.ticker.localeCompare(b.ticker))*sd;
-        }
-        var av=val(a,sk), bv=val(b,sk);
-        var an=(av===null||av===undefined||isNaN(av)), bn=(bv===null||bv===undefined||isNaN(bv));
-        if(an&&bn) return a.ticker.localeCompare(b.ticker);
-        if(an) return 1;
-        if(bn) return -1;
-        if(av===bv) return a.ticker.localeCompare(b.ticker);
-        return (av-bv)*sd;
-      });
-    }
-    function head(){
-      [].forEach.call(document.querySelectorAll("#vsHead .fs-sort"),function(b){
-        var on=b.getAttribute("data-k")===sk;
-        b.classList.toggle("on",on);
-        var ar=b.querySelector(".ar");
-        if(!ar){ar=document.createElement("span");ar.className="ar";b.appendChild(ar);}
-        ar.textContent="\u25bc";
-        b.classList.toggle("asc", on && sd===1);
-        b.setAttribute("aria-sort",on?(sd===1?"ascending":"descending"):"none");
-      });
-    }
-    [].forEach.call(document.querySelectorAll("#vsHead .fs-sort"),function(b){
-      b.addEventListener("click",function(){
-        var k=b.getAttribute("data-k");
-        if(k===sk){sd=-sd;} else {sk=k; sd=TEXT[k]?1:-1;}
-        head(); renderVS();
-      });
-    });
-
-    function renderVS(){
-      var q=(qbox.value||"").trim().toLowerCase();
-      var rows=R.filter(function(r){
-        if(!q) return true;
-        return ((r.ticker||"")+" "+(r.name||"")+" "+(r.sector||"")+" "+(r.industry||"")).toLowerCase().indexOf(q)>-1;
-      });
-      rows=sorted(rows);
-      document.getElementById("vsRows").innerHTML=rows.map(function(r){
-        var ins=r.insider||{}, lv=ins.level||"absent";
-        var tip=lv==="absent"?"No open-market purchases in the window"
-          :((ins.buyers||0)+" buyer"+(ins.buyers===1?"":"s")+
-            (ins.buyValue?", $"+Math.round(ins.buyValue/1000)+"k":"")+
-            (ins.lastBuy?", last "+ins.lastBuy:"")+
-            (ins.topBuyer?" \u2014 "+ins.topBuyer:""));
-        var flags=(r.flags||[]).map(function(f){
-          return "<span class='vs-flag"+(WARN[f]?" warn":"")+"'>"+f+"</span>";}).join("");
-        return "<tr>"+
-          "<td class='r'><span class='vs-score'>"+num(r.score,0)+"</span></td>"+
-          "<td><b>"+r.ticker+"</b></td>"+
-          "<td>"+esc(r.name)+"<span class='vs-sub'>"+esc(r.sector||"")+"</span></td>"+
-          "<td class='r'>"+ibn(r.pb,2)+"</td>"+
-          "<td class='r'>"+ibn(r.ps,2)+"</td>"+
-          "<td class='r'>"+ibp(r.fcfYield)+"</td>"+
-          "<td class='r'>"+ibp(r.roe)+"</td>"+
-          "<td class='r'>"+ibp(r.roic)+"</td>"+
-          "<td class='r'>"+capf(r.mcap)+"</td>"+
-          "<td><span class='vs-ins "+lv+"' title=\""+esc(tip)+"\">"+lv+"</span></td>"+
-          "<td>"+(flags||"<span class='vs-flag'>clean</span>")+"</td></tr>";
-      }).join("");
-      document.getElementById("vsCount").textContent=
-        rows.length+" of "+R.length+" shown \u00b7 screened from "+(VS.universeHits||"?")+
-        " names that cleared the valuation filter \u00b7 run "+(VS.generatedAt||"");
-    }
-    qbox.addEventListener("input", renderVS);
-    head(); renderVS();
-  })();
-
-  /* ---------------- Concept 13: Quality Growth ---------------- */
-  (function(){
-    if(!GS || !GS.rows || !GS.rows.length) return;
-    var R=GS.rows, PIL=GS.pillars||[], W=GS.weights||{}, c=GS.criteria||{};
-
-    var WARN={"DILUTING":1,"MARGIN-SQUEEZE":1,"DECEL":1,"LEVERED":1,"ACID-FAIL":1,
-              "SHORT-RUNWAY":1,"BURN":1,"UNPROFITABLE":1,"FX":1};
-    var GOOD={"ACCRETIVE":1,"BUYBACK":1,"NET-CASH":1,"RULE-40":1,"INSIDER-BUY":1};
-    var FLAGDOC=[
-      ["ACCRETIVE","New capital is out-earning the capital already in the business"],
-      ["BUYBACK","Share count down 1% a year or more over three years"],
-      ["NET-CASH","More cash than total debt \u2014 can fund expansion without asking anyone"],
-      ["RULE-40","Revenue growth plus free cash flow margin of 40 or better"],
-      ["INSIDER-BUY","Heavy open-market insider buying in the trailing 180 days"],
-      ["NEGLECTED","Lightly held, thinly covered, or small enough that most funds cannot buy it"],
-      ["DILUTING","Share count growing 4% a year or more \u2014 growth per share is worse than it looks"],
-      ["MARGIN-SQUEEZE","Operating margin down three points or more over three years"],
-      ["DECEL","Trailing growth running five points or more below the three-year rate"],
-      ["LEVERED","Net debt above three times EBITDA"],
-      ["ACID-FAIL","Quick ratio below 0.8 \u2014 current liabilities exceed liquid assets"],
-      ["SHORT-RUNWAY","Under eighteen months of cash at the current burn"],
-      ["BURN","Negative free cash flow over the trailing twelve months"],
-      ["UNPROFITABLE","Negative net income in the most recent fiscal year"],
-      ["CYCLICAL","Commodity producer \u2014 the growth is the underlying price, not operating progress"],
-      ["FIN","Bank or insurer \u2014 returns and liquidity components dropped, the rest re-weighted"]
-    ];
-    var PILDOC={
-      "Growth":"Three-year compound growth in revenue, earnings and free cash flow, plus the trailing and latest-quarter rates",
-      "Returns":"Return on equity and on invested capital, gross and operating margin, and the three-year margin trend",
-      "Cash":"Free cash flow margin, conversion of earnings into cash, cash flow yield, and consistency across four years",
-      "Balance":"The acid test with current and cash ratios, net debt to EBITDA, interest coverage and cash runway",
-      "Capital":"Incremental return on new capital, share count direction, reinvestment rate and capex growth",
-      "Value":"Enterprise value against EBITDA, free cash flow and sales, with forward earnings and PEG",
-      "Neglect":"Institutional ownership, analyst coverage, size, distance off the high, and insider buying"
-    };
-    var INS={heavy:3,normal:2,absent:1};
-    /* Names here carry five or six flags each, which stacks the column six deep.
-       Show three and hide the rest behind a count - warnings sort first, so what
-       gets hidden is never a risk. */
-    var FORDER={};
-    ["ACID-FAIL","SHORT-RUNWAY","LEVERED","DILUTING","MARGIN-SQUEEZE","DECEL",
-     "BURN","UNPROFITABLE","FX","ACCRETIVE","RULE-40","NET-CASH","BUYBACK",
-     "INSIDER-BUY","NEGLECTED","CYCLICAL","FIN"].forEach(function(f,i){FORDER[f]=i;});
-    var frank=function(f){var v=FORDER[f]; return v===undefined?99:v;};
-
-    var num=function(v,d){return (v===null||v===undefined||isNaN(v))?"\u2014":v.toFixed(d===undefined?2:d);};
-    var mult=function(v){return (v===null||v===undefined||isNaN(v))?"\u2014":v.toFixed(1)+"\u00d7";};
-    var pctf=function(v){return (v===null||v===undefined||isNaN(v))?"\u2014":(v*100).toFixed(1)+"%";};
-    var pctS=function(v){return (v===null||v===undefined||isNaN(v))?"\u2014":(v>=0?"+":"\u2212")+Math.abs(v*100).toFixed(1)+"%";};
-    var capf=function(v){
-      if(!v) return "\u2014";
-      if(v>=1e9) return "$"+(v/1e9).toFixed(1)+"B";
-      return "$"+Math.round(v/1e6)+"M";
-    };
-    /* Banker formatting: unit lives in the header, negatives take brackets,
-       positives carry no sign, nothing available is an em dash. */
-    var na="\u2014";
-    var ibp=function(v){                       /* a rate, as a percentage */
-      if(v===null||v===undefined||isNaN(v)) return na;
-      var x=v*100;
-      return x<0 ? "("+Math.abs(x).toFixed(1)+")" : x.toFixed(1);};
-    var ibn=function(v,d){                     /* a multiple or a ratio */
-      if(v===null||v===undefined||isNaN(v)) return na;
-      d=(d===undefined)?1:d;
-      return v<0 ? "("+Math.abs(v).toFixed(d)+")" : v.toFixed(d);};
-    var esc=function(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");};
-
-    document.getElementById("gsRun").textContent=(GS.generatedAt||"").slice(0,10);
-
-    /* sub-views */
-    var VW=[["screen","Screen"],["pillars","Pillars"],["method","Method"]];
-    var vh=document.getElementById("gsviews");
-    VW.forEach(function(v,i){
-      var b=document.createElement("button");
-      b.type="button"; b.className="tlv"+(i===0?" active":"");
-      b.setAttribute("role","tab"); b.textContent=v[1];
-      b.addEventListener("click",function(){
-        [].forEach.call(vh.children,function(x){x.classList.remove("active");});
-        b.classList.add("active");
-        VW.forEach(function(w){document.getElementById("gsv-"+w[0]).classList.toggle("active",w[0]===v[0]);});
-      });
-      vh.appendChild(b);
-    });
-
-
-    /* Twenty buckets across the observed score range, with everything at or
-       above the eightieth percentile lit, so the head of the list reads as a
-       shape rather than being inferred from the first few rows. */
-    function drawDist(host, rows, label){
-      var el=document.getElementById(host); if(!el) return;
-      var v=rows.map(function(r){return r.score;}).filter(function(x){
-        return x!==null&&x!==undefined&&!isNaN(x);});
-      if(v.length<8){el.style.display="none"; return;}
-      var lo=Math.min.apply(null,v), hi=Math.max.apply(null,v);
-      var N=20, span=(hi-lo)||1, b=[], i;
-      for(i=0;i<N;i++) b.push(0);
-      v.forEach(function(x){b[Math.min(N-1,Math.floor((x-lo)/span*N))]++;});
-      var peak=Math.max.apply(null,b);
-      var sorted=v.slice().sort(function(a,c){return a-c;});
-      var p80=sorted[Math.floor(sorted.length*0.8)];
-      var bars=b.map(function(c,j){
-        var from=lo+span*j/N, to=lo+span*(j+1)/N;
-        return "<i class='"+(from>=p80?"hot":"")+"' style='height:"+
-          (peak?Math.round(c/peak*100):0)+"%' title='"+c+" name"+(c===1?"":"s")+
-          " scoring "+Math.round(from)+"\u2013"+Math.round(to)+"'></i>";}).join("");
-      el.innerHTML="<div class='dhead'><span>"+label+"</span><span>top fifth lit \u00b7 "+
-        v.length+" names</span></div><div class='bars'>"+bars+
-        "</div><div class='axis'><span>"+Math.round(lo)+"</span><span>"+
-        Math.round((lo+hi)/2)+"</span><span>"+Math.round(hi)+"</span></div>";
-    }
-    /* headline */
-    var acc=R.filter(function(r){return (r.flags||[]).indexOf("ACCRETIVE")>-1;}).length;
-    var neg=R.filter(function(r){return (r.flags||[]).indexOf("NEGLECTED")>-1;}).length;
-    var clean=R.filter(function(r){return !(r.flags||[]).some(function(f){return WARN[f];});}).length;
-    document.getElementById("gsStats").innerHTML=[
-      [R.length,"Names on the screen","Revenue over "+(c.min_growth||8)+"%, ROE over "+(c.min_roe||12)+"%"],
-      [acc,"Expanding accretively","New capital out-earning the old"],
-      [clean,"No red flag","Nothing in the warning set"],
-      [neg,"Lightly covered","Thin ownership or thin analyst coverage"]
-    ].map(function(x){
-      return "<div class='stat'><div class='k'>"+x[1]+"</div><div class='v'>"+x[0]+
-        "</div><div class='m'>"+x[2]+"</div></div>";
-    }).join("");
-
-    drawDist("gsDist", R, "Score distribution");
-
-    /* method tables */
-    document.getElementById("gsGate").innerHTML=[
-      ["Revenue growth","above "+(c.min_growth||8)+"%"],
-      ["Return on equity","above "+(c.min_roe||12)+"%"],
-      ["Free cash flow","positive"],
-      ["Interest coverage","above 3\u00d7"],
-      ["Net debt to EBITDA","below "+(c.max_net_debt||3.5)+"\u00d7"],
-      ["Enterprise value to EBITDA","below "+(c.max_ev_ebitda||20)+"\u00d7"],
-      ["Market cap","above $"+(c.min_cap||300)+"M"],
-      ["Listing","US-domiciled, major exchanges, no REITs"]
-    ].map(function(g){return "<tr><td>"+g[0]+"</td><td>"+g[1]+"</td></tr>";}).join("");
-
-    document.getElementById("gsWeights").innerHTML=PIL.map(function(k){
-      return "<tr><td class='r'>"+(W[k]||0)+"%</td><td>"+k+"</td><td>"+(PILDOC[k]||"")+"</td></tr>";
-    }).join("");
-
-    document.getElementById("gsFlagDoc").innerHTML=FLAGDOC.map(function(f){
-      var cls=WARN[f[0]]?" warn":"";
-      return "<tr><td><span class='vs-flag"+cls+"'>"+f[0]+"</span></td><td>"+f[1]+"</td></tr>";
-    }).join("");
-
-    /* pillar table header */
-    document.getElementById("gsPilHead").innerHTML=
-      "<th><button type='button' class='fs-sort' data-k='ticker'>Ticker</button></th>"+
-      PIL.map(function(k){
-        return "<th class='r'><button type='button' class='fs-sort' data-k='p_"+k+"'>"+k+"</button></th>";
-      }).join("")+
-      "<th class='r'><button type='button' class='fs-sort' data-k='score'>Score</button></th>";
-
-    /* sorting shared by both tables */
-    var TEXT={ticker:1,name:1};
-    function val(r,k){
-      if(k==="insider") return INS[(r.insider||{}).level||"absent"]||0;
-      if(k.indexOf("p_")===0) return (r.pillars||{})[k.slice(2)];
-      return r[k];
-    }
-    function sortRows(rows,sk,sd){
-      return rows.slice().sort(function(a,b){
-        if(TEXT[sk]){
-          var c2=(a[sk]||"").localeCompare(b[sk]||"","en",{numeric:true,sensitivity:"base"});
-          return (c2||a.ticker.localeCompare(b.ticker))*sd;
-        }
-        var av=val(a,sk), bv=val(b,sk);
-        var an=(av===null||av===undefined||isNaN(av)), bn=(bv===null||bv===undefined||isNaN(bv));
-        if(an&&bn) return a.ticker.localeCompare(b.ticker);
-        if(an) return 1;
-        if(bn) return -1;
-        if(av===bv) return a.ticker.localeCompare(b.ticker);
-        return (av-bv)*sd;
-      });
-    }
-    function markHead(sel,sk,sd){
-      [].forEach.call(document.querySelectorAll(sel+" .fs-sort"),function(b){
-        var on=b.getAttribute("data-k")===sk;
-        b.classList.toggle("on",on);
-        var ar=b.querySelector(".ar");
-        if(!ar){ar=document.createElement("span");ar.className="ar";b.appendChild(ar);}
-        ar.textContent="\u25bc";
-        b.classList.toggle("asc", on && sd===1);
-        b.setAttribute("aria-sort",on?(sd===1?"ascending":"descending"):"none");
-      });
-    }
-
-    /* screen table */
-    var sk="score", sd=-1;
-    var qbox=document.getElementById("gsQ");
-    [].forEach.call(document.querySelectorAll("#gsHead .fs-sort"),function(b){
-      b.addEventListener("click",function(){
-        var k=b.getAttribute("data-k");
-        if(k===sk){sd=-sd;} else {sk=k; sd=TEXT[k]?1:-1;}
-        markHead("#gsHead",sk,sd); renderGS();
-      });
-    });
-    function renderGS(){
-      var q=(qbox.value||"").trim().toLowerCase();
-      var rows=R.filter(function(r){
-        if(!q) return true;
-        return ((r.ticker||"")+" "+(r.name||"")+" "+(r.sector||"")+" "+(r.industry||"")).toLowerCase().indexOf(q)>-1;
-      });
-      rows=sortRows(rows,sk,sd);
-      document.getElementById("gsRows").innerHTML=rows.map(function(r){
-        var ins=r.insider||{}, lv=ins.level||"absent";
-        var tip=lv==="absent"?"No open-market purchases in the window"
-          :((ins.buyers||0)+" buyer"+(ins.buyers===1?"":"s")+
-            (ins.buyValue?", $"+Math.round(ins.buyValue/1000)+"k":"")+
-            (ins.lastBuy?", last "+ins.lastBuy:""));
-        var all=(r.flags||[]).slice().sort(function(a,b){return frank(a)-frank(b);});
-        var shown=all.slice(0,2), rest=all.length-shown.length;
-        var flags=shown.map(function(f){
-          return "<span class='vs-flag"+(WARN[f]?" warn":"")+"'>"+f+"</span>";}).join("");
-        if(rest>0) flags+="<span class='vs-flag more' title=\""+esc(all.join(" \u00b7 "))+"\">+"+rest+"</span>";
-        flags="<div class='gs-flags'>"+flags+"</div>";
-        return "<tr>"+
-          "<td class='r'><span class='vs-score'>"+num(r.score,0)+"</span></td>"+
-          "<td><b>"+r.ticker+"</b></td>"+
-          "<td>"+esc(r.name)+"<span class='vs-sub'>"+esc(r.sector||"")+"</span></td>"+
-          "<td class='r'>"+ibp(r.revCagr3y)+"</td>"+
-          "<td class='r'>"+ibp(r.roic)+"</td>"+
-          "<td class='r'>"+ibp(r.incRoic)+"</td>"+
-          "<td class='r'>"+ibp(r.fcfMargin)+"</td>"+
-          "<td class='r'>"+ibn(r.netDebtEbitda)+"</td>"+
-          "<td class='r'>"+ibn(r.evEbitda)+"</td>"+
-          "<td><span class='vs-ins "+lv+"' title=\""+esc(tip)+"\">"+lv+"</span></td>"+
-          "<td>"+(all.length?flags:"<div class='gs-flags'><span class='vs-flag'>clean</span></div>")+"</td></tr>";
-      }).join("");
-      document.getElementById("gsCount").textContent=
-        rows.length+" of "+R.length+" shown \u00b7 screened from "+(GS.universeHits||"?")+
-        " names that cleared the gate \u00b7 "+(GS.profile||"")+" profile \u00b7 run "+(GS.generatedAt||"");
-    }
-
-    /* pillar table */
-    var pk="score", pd=-1;
-    [].forEach.call(document.querySelectorAll("#gsPilHead .fs-sort"),function(b){
-      b.addEventListener("click",function(){
-        var k=b.getAttribute("data-k");
-        if(k===pk){pd=-pd;} else {pk=k; pd=TEXT[k]?1:-1;}
-        markHead("#gsPilHead",pk,pd); renderPil();
-      });
-    });
-    function renderPil(){
-      var rows=sortRows(R,pk,pd);
-      document.getElementById("gsPillars").innerHTML=rows.map(function(r){
-        var p=r.pillars||{};
-        return "<tr><td><b>"+r.ticker+"</b></td>"+
-          PIL.map(function(k){
-            var v=p[k];
-            return "<td class='r'>"+(v===null||v===undefined?"\u2014":v)+"</td>";
-          }).join("")+
-          "<td class='r'><span class='vs-score'>"+num(r.score,0)+"</span></td></tr>";
-      }).join("");
-      document.getElementById("gsPilNote").textContent=
-        "Weighted "+PIL.map(function(k){return k+" "+(W[k]||0)+"%";}).join(" \u00b7 ")+".";
-    }
-
-    qbox.addEventListener("input", renderGS);
-    markHead("#gsHead",sk,sd); renderGS();
-    markHead("#gsPilHead",pk,pd); renderPil();
   })();
 
     var ids=["book","record","ideation","story"];
@@ -2608,7 +1742,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       ids.forEach(function(k){panels[k].classList.toggle("active",k===id);});
       if(id==="book" && window.__drawCurve) window.__drawCurve();
       if(id==="book" && window.__animBars) window.__animBars();
-      if(id==="ideation" && window.__fsDraw) window.__fsDraw();
       window.scrollTo(0,0);
       if(window.__motion) window.__motion(panels[id]);
     }
@@ -2619,280 +1752,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     tabs.forEach(function(t){t.addEventListener("click",function(){activate(t.getAttribute("data-panel"));});});
   })();
 
-
-  /* ---------------- Concept 07: S&P Roulette ---------------- */
-  (function(){
-    if(!RL || !RL.rows || !RL.rows.length) return;
-    var cv=document.getElementById("rlWheel"); if(!cv || !cv.getContext) return;
-    /* eleven GICS sectors in GICS order - the order is the spectrum */
-    var SEC=[["Energy","Enrg","#F2854A"],["Materials","Matl","#D9B45A"],["Industrials","Indu","#A3AC6C"],
-             ["Consumer Discretionary","CDis","#F095B8"],["Consumer Staples","CStp","#4FC26A"],["Health Care","Hlth","#3FD6A0"],
-             ["Financials","Finl","#5AA0F0"],["Information Technology","InfT","#9D8CF0"],["Communication Services","Comm","#C98CE0"],
-             ["Utilities","Util","#4FC3D6"],["Real Estate","REst","#C0927A"]];
-    var TIER=["Large","Mid","Small"], TCLS=["rl-lg","rl-md","rl-sm"];
-    var U=RL.rows.map(function(r){return {tk:r[0],co:r[1],si:r[2],ci:r[3]};});
-    var st={caps:[true,true,true], secs:SEC.map(function(){return true;}), book:[], spinning:false, angle:0};
-    var $=function(id){return document.getElementById(id);};
-    var fmt=function(n){return n.toLocaleString("en-US");};
-    var pct=function(x){return (x*100).toFixed(1)+"%";};
-    var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");};
-    var css=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();};
-    var TAU=Math.PI*2, POINTER=-Math.PI/2, segs=[];
-    var reduced=!!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches);
-
-    function live(){ return U.filter(function(c){return st.caps[c.ci]&&st.secs[c.si];}); }
-    function free(extra){
-      var t={}; st.book.concat(extra||[]).forEach(function(r){t[r.tk]=1;});
-      return live().filter(function(c){return !t[c.tk];});
-    }
-    function any(pool){ return pool[Math.floor(Math.random()*pool.length)]; }
-    function dot(i){ return "<i class='rl-dot' style='--c:"+SEC[i][2]+"'></i>"; }
-
-    function layout(){
-      var pool=live(), a=0; segs=[];
-      SEC.forEach(function(s,i){
-        var n=0; pool.forEach(function(c){ if(c.si===i) n++; });
-        if(!n) return;
-        var span=n/pool.length*TAU;
-        segs.push({i:i,name:s[0],short:s[1],color:s[2],n:n,share:n/pool.length,a0:a,a1:a+span,mid:a+span/2});
-        a+=span;
-      });
-    }
-
-    /* the betting layout: sector odds, each one a switch */
-    function renderOdds(){
-      var pool=live(), box=$("rlOdds");
-      box.innerHTML=SEC.map(function(s,i){
-        var n=U.filter(function(c){return c.si===i&&st.caps[c.ci];}).length;
-        var p=st.secs[i]&&pool.length?n/pool.length:0;
-        return "<button type='button' class='rl-odd' data-s='"+i+"' aria-pressed='"+st.secs[i]+"'>"+
-          "<span class='rl-on'>"+dot(i)+s[0]+"</span>"+
-          "<span class='rl-op'>"+n+" \u00b7 "+(st.secs[i]?pct(p):"off the board")+"</span></button>";
-      }).join("");
-      [].forEach.call(box.querySelectorAll(".rl-odd"),function(b){
-        b.addEventListener("click",function(){
-          if(st.spinning) return;
-          var i=+b.getAttribute("data-s");
-          st.secs[i]=!st.secs[i];
-          if(!live().length){ st.secs[i]=true; return; }   /* never empty the drum */
-          refresh();
-        });
-      });
-    }
-    [].forEach.call($("rlCaps").querySelectorAll(".tlv"),function(b){
-      b.addEventListener("click",function(){
-        if(st.spinning) return;
-        var i=+b.getAttribute("data-cap");
-        st.caps[i]=!st.caps[i];
-        if(!live().length){ st.caps[i]=true; return; }
-        b.classList.toggle("active",st.caps[i]);
-        b.setAttribute("aria-pressed",String(st.caps[i]));
-        refresh();
-      });
-    });
-    function refresh(){ layout(); renderOdds(); drawWheel(st.angle); renderMix(); }
-
-    /* the wheel */
-    function drawWheel(rot){
-      var dpr=Math.min(window.devicePixelRatio||1,2);
-      var w=cv.getBoundingClientRect().width;
-      var S=Math.round(w>0?Math.min(w,460):320);
-      cv.width=S*dpr; cv.height=S*dpr;
-      var ctx=cv.getContext("2d");
-      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,S,S);
-      var cx=S/2, cy=S/2, rO=S*.47, rR=S*.435, rI=S*.215, rB=S*.325;
-      var brass=css("--accent")||"#C9A227", bg=css("--bg")||"#0A101C", panel=css("--panel")||"#101A2B",
-          bone=css("--bone")||"#F2EDE0", faint=css("--faint")||"#697690",
-          mono=css("--mono")||"monospace", disp=css("--display")||"Impact,sans-serif";
-
-      ctx.beginPath(); ctx.arc(cx,cy,rO,0,TAU); ctx.fillStyle=bg; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle=brass; ctx.stroke();
-
-      ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot);
-      segs.forEach(function(s){
-        ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,rR,s.a0,s.a1); ctx.closePath();
-        ctx.fillStyle=s.color; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=bg; ctx.stroke();
-        if(s.a1-s.a0>0.14){
-          /* labels stay upright: flip the ones that land on the left half */
-          var ab=((s.mid+rot)%TAU+TAU)%TAU, flip=ab>Math.PI/2&&ab<Math.PI*1.5;
-          ctx.save(); ctx.rotate(s.mid);
-          if(flip){ ctx.rotate(Math.PI); ctx.textAlign="left"; } else ctx.textAlign="right";
-          ctx.textBaseline="middle"; ctx.fillStyle="#0A101C";
-          ctx.font="700 "+Math.max(9,S*.03).toFixed(1)+"px "+mono;
-          ctx.fillText(s.short.toUpperCase(), flip?-(rR-S*.035):rR-S*.035, 0);
-          ctx.restore();
-        }
-      });
-      ctx.restore();
-
-      ctx.beginPath(); ctx.arc(cx,cy,rI,0,TAU); ctx.fillStyle=panel; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle=brass; ctx.stroke();
-      ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-      ctx.fillStyle="#05080F"; ctx.font=(S*.095).toFixed(1)+"px "+disp;
-      ctx.fillText(fmt(live().length),cx+2,cy+S*.02+2);
-      ctx.fillStyle=bone; ctx.fillText(fmt(live().length),cx,cy+S*.02);
-      ctx.fillStyle=faint; ctx.font="600 "+(S*.026).toFixed(1)+"px "+mono;
-      ctx.fillText("IN THE DRUM",cx,cy+S*.07);
-
-      var bx=cx+Math.cos(POINTER)*rB, by=cy+Math.sin(POINTER)*rB;
-      ctx.beginPath(); ctx.arc(bx,by,S*.022,0,TAU); ctx.fillStyle=bone; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle="#05080F"; ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(cx,cy-rO+S*.03); ctx.lineTo(cx-S*.02,cy-rO-S*.018); ctx.lineTo(cx+S*.02,cy-rO-S*.018);
-      ctx.closePath(); ctx.fillStyle=brass; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle="#05080F"; ctx.stroke();
-    }
-
-    function angleFor(si){
-      var s=null; segs.forEach(function(x){ if(x.i===si) s=x; });
-      if(!s) return 0;
-      var inset=(s.a1-s.a0)*.16;
-      return POINTER-(s.a0+inset+Math.random()*((s.a1-s.a0)-inset*2));
-    }
-    function spinTo(pick,done){
-      var from=st.angle, to=angleFor(pick.si);
-      while(to<from) to+=TAU;
-      to+=(4+Math.floor(Math.random()*2))*TAU;
-      var ended=false, finish=function(){
-        if(ended) return; ended=true;
-        st.angle=to%TAU; drawWheel(st.angle); done();
-      };
-      if(reduced){ finish(); return; }
-      var dur=2600+Math.random()*500, t0=null;
-      /* a starved rAF (background tab) must not leave the table locked */
-      setTimeout(finish,dur+600);
-      (function frame(now){
-        if(ended) return;
-        if(t0===null) t0=now;
-        var t=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-t,4);
-        st.angle=from+(to-from)*e; drawWheel(st.angle);
-        if(t<1) requestAnimationFrame(frame); else finish();
-      })(performance.now());
-    }
-
-    function announce(c){
-      var v=$("rlVerdict"); v.classList.remove("idle");
-      v.innerHTML="<div class='rl-vt'>"+esc(c.tk)+"</div><div class='rl-vn'>"+esc(c.co)+"</div>"+
-        "<div class='rl-vm'><span class='rl-tag'>"+dot(c.si)+SEC[c.si][0]+"</span>"+
-        "<span class='chip "+TCLS[c.ci]+"'>"+TIER[c.ci]+"</span></div>";
-    }
-    function busy(b){ st.spinning=b; ["rlSpin","rlDeal","rlClear"].forEach(function(id){ $(id).disabled=b; }); }
-    function size(){ return Math.max(1,Math.min(30,parseInt($("rlSize").value,10)||10)); }
-
-    $("rlSpin").addEventListener("click",function(){
-      if(st.spinning) return;
-      var pool=free(); if(!pool.length) return;
-      var c=any(pool); busy(true);
-      spinTo(c,function(){ announce(c); st.book.push({tk:c.tk,co:c.co,si:c.si,ci:c.ci,locked:false}); renderBook(); renderMix(); busy(false); });
-    });
-    $("rlDeal").addEventListener("click",function(){
-      if(st.spinning) return;
-      st.book=st.book.filter(function(r){return r.locked;});
-      var need=size()-st.book.length, picks=[];
-      for(var i=0;i<need;i++){ var pool=free(picks); if(!pool.length) break; picks.push(any(pool)); }
-      if(!picks.length){ renderBook(); renderMix(); return; }
-      busy(true);
-      spinTo(picks[picks.length-1],function(){
-        picks.forEach(function(p){ st.book.push({tk:p.tk,co:p.co,si:p.si,ci:p.ci,locked:false}); });
-        announce(picks[picks.length-1]); renderBook(); renderMix(); busy(false);
-      });
-    });
-    $("rlClear").addEventListener("click",function(){
-      if(st.spinning) return;
-      st.book=[];
-      var v=$("rlVerdict"); v.classList.add("idle");
-      v.innerHTML="<div class='rl-vt'>Table cleared</div><div class='rl-vn'>Spin again whenever you're ready.</div>";
-      renderBook(); renderMix();
-    });
-    $("rlCopy").addEventListener("click",function(){
-      if(!st.book.length) return;
-      var b=$("rlCopy"), txt=st.book.map(function(r){return r.tk;}).join(", ");
-      var back=function(){ setTimeout(function(){ b.textContent="Copy tickers"; },1600); };
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){ b.textContent="Copied"; back(); },
-          function(){ b.textContent=txt.slice(0,40)+"\u2026"; back(); });
-      } else { b.textContent=txt.slice(0,40)+"\u2026"; back(); }
-    });
-    $("rlSize").addEventListener("input",function(){ $("rlDealN").textContent=size(); });
-
-    /* the draw: equal weight, no money on the table */
-    function renderBook(){
-      var n=st.book.length, w=n?1/n:0;
-      $("rlEmpty").style.display=n?"none":"block";
-      $("rlMeta").textContent=n?(n+" position"+(n===1?"":"s")+" \u00b7 "+pct(w)+" each"):"0 positions";
-      var tb=$("rlBook");
-      tb.innerHTML=st.book.map(function(r,i){
-        return "<tr class='"+(r.locked?"locked":"")+"'>"+
-          "<td class='rl-slot'>"+(i<9?"0":"")+(i+1)+"</td>"+
-          "<td class='tk'>"+esc(r.tk)+"</td>"+
-          "<td class='rl-co'>"+esc(r.co)+"</td>"+
-          "<td><span class='rl-tag'>"+dot(r.si)+SEC[r.si][0]+"</span></td>"+
-          "<td><span class='chip "+TCLS[r.ci]+"'>"+TIER[r.ci]+"</span></td>"+
-          "<td class='num r'>"+pct(w)+"</td>"+
-          "<td class='r'><div class='rl-rowbtns'>"+
-            "<button type='button' class='rl-mini' data-lock='"+i+"' aria-pressed='"+r.locked+"'>"+(r.locked?"Held":"Hold")+"</button>"+
-            "<button type='button' class='rl-mini' data-re='"+i+"'>Respin</button></div></td></tr>";
-      }).join("");
-      [].forEach.call(tb.querySelectorAll("[data-lock]"),function(b){
-        b.addEventListener("click",function(){ var i=+b.getAttribute("data-lock"); st.book[i].locked=!st.book[i].locked; renderBook(); });
-      });
-      [].forEach.call(tb.querySelectorAll("[data-re]"),function(b){
-        b.addEventListener("click",function(){
-          if(st.spinning) return;
-          var i=+b.getAttribute("data-re"), old=st.book[i];
-          st.book.splice(i,1);
-          var pool=free(); st.book.splice(i,0,old);
-          if(!pool.length) return;
-          var c=any(pool);
-          st.book[i]={tk:c.tk,co:c.co,si:c.si,ci:c.ci,locked:false};
-          announce(c); renderBook(); renderMix();
-        });
-      });
-    }
-
-    /* the mix: how far the draw drifted from the index */
-    function renderMix(){
-      var n=st.book.length;
-      var rows=segs.map(function(s){
-        var d=st.book.filter(function(r){return r.si===s.i;}).length;
-        return {i:s.i,name:s.name,color:s.color,share:s.share,drawn:d,ds:n?d/n:0};
-      }).sort(function(a,b){ return (b.ds-a.ds)||(b.share-a.share); });
-      var max=.0001; rows.forEach(function(r){ max=Math.max(max,r.ds,r.share); });
-      $("rlBars").innerHTML=rows.map(function(r){
-        return "<div class='rl-brow'><span class='rl-bname'>"+dot(r.i)+"<span class='rl-nm'>"+r.name+"</span></span>"+
-          "<span class='rl-track'><span class='rl-fill' style='--c:"+r.color+";width:"+(r.ds/max*100).toFixed(1)+"%'></span>"+
-          "<span class='rl-mark' style='left:"+(r.share/max*100).toFixed(1)+"%'></span></span>"+
-          "<span class='rl-bval'><b>"+(n?pct(r.ds):"\u2014")+"</b> / "+pct(r.share)+"</span></div>";
-      }).join("");
-      var ro=$("rlRead");
-      if(!n){
-        ro.textContent="Deal a book and this reads back how far the draw drifted from the index, which is the whole point. Ten names out of "+
-          fmt(U.length)+" will miss the index mix badly and often, and seeing by how much is more instructive than any stock tip on this page.";
-        return;
-      }
-      var over=rows.filter(function(r){return r.drawn;}).sort(function(a,b){return (b.ds-b.share)-(a.ds-a.share);})[0];
-      var miss=rows.filter(function(r){return !r.drawn;}).sort(function(a,b){return b.share-a.share;});
-      var tvd=rows.reduce(function(s,r){return s+Math.abs(r.ds-r.share);},0)/2;
-      var tiers=[0,1,2].filter(function(c){return st.caps[c];}).map(function(c){
-        return st.book.filter(function(r){return r.ci===c;}).length+" "+TIER[c].toLowerCase();
-      }).join(", ");
-      var bits=[n+" name"+(n===1?"":"s")+": "+tiers+"."];
-      if(over && over.ds>over.share) bits.push("Heaviest tilt is <b>"+over.name+"</b> at "+pct(over.ds)+" against "+pct(over.share)+" of the drum.");
-      if(miss.length) bits.push("Nothing at all from "+miss.length+" sector"+(miss.length===1?"":"s")+": "+
-        miss.slice(0,3).map(function(m){return m.name;}).join(", ")+(miss.length>3?" and others":"")+".");
-      bits.push("Total drift from the index mix: <b>"+pct(tvd)+"</b> of the book sitting in the wrong sector.");
-      ro.innerHTML=bits.join(" ");
-    }
-
-    /* open in a working state: a dealt book, so the page shows what it does */
-    layout(); renderOdds(); drawWheel(st.angle);
-    var pool=live().slice();
-    for(var i=0;i<10&&pool.length;i++){ var c=pool.splice(Math.floor(Math.random()*pool.length),1)[0]; st.book.push({tk:c.tk,co:c.co,si:c.si,ci:c.ci,locked:false}); }
-    announce(st.book[st.book.length-1]); renderBook(); renderMix();
-
-    window.__rlDraw=function(){ drawWheel(st.angle); };
-    var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){ drawWheel(st.angle); },110); });
-  })();
 
   /* ---------------- the record as heat -------------------------------------
      46 weeks at a glance. Magnitude is scaled against the largest absolute
@@ -2908,7 +1767,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       var a=Math.min(1,Math.abs(v)/max)*0.82+0.10;
       return v>=0 ? "rgba(60,199,126,"+a.toFixed(3)+")" : "rgba(224,72,78,"+a.toFixed(3)+")";
     }
-    var chips=document.querySelectorAll("#hist .gcard");
     R.forEach(function(r,i){
       var c=document.createElement("i");
       c.style.background=paint(r.weekRet);
@@ -2917,7 +1775,11 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       c.title=r.weekLabel+"  "+r.grade+"  "+(r.weekRet>=0?"+":"\u2212")+
         Math.abs(r.weekRet).toFixed(2)+"%"+(breach?"  (limit breached)":"");
       c.addEventListener("click",function(){
-        if(chips[i]){ chips[i].click(); chips[i].scrollIntoView({block:"nearest",inline:"center"}); }
+        if(window.__pickWeek){
+          window.__pickWeek(i);
+          var sec=document.getElementById("hist");
+          if(sec) sec.scrollIntoView({block:"nearest",behavior:"smooth"});
+        }
       });
       host.appendChild(c);
     });
@@ -3208,11 +2070,6 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
 })();
 </script></body></html>"""
 
-fs_path = os.path.join(HERE, "futuresight_prices.json")
-fs = json.load(open(fs_path, encoding="utf-8")) if os.path.exists(fs_path) else None
-if fs is None:
-    print("warning: futuresight_prices.json missing - run futuresight_fetch.py; tab will render empty")
-
 # Colourway: "note" is the banknote - cream stock, engraving green, gold and
 # silver metallics. "night" is the brown-black ground with the gold band.
 ORNAMENTS = {
@@ -3228,25 +2085,17 @@ ORNAMENT = "none"
 html = TEMPLATE
 html = html.replace("__ORNAMENT__", ORNAMENTS[ORNAMENT])
 html = html.replace("__DATA_JSON__", json.dumps(data, ensure_ascii=False))
-html = html.replace("__FS_JSON__", json.dumps(fs, ensure_ascii=False))
+# The benchmark is a map of dated closes kept alongside the curve. A refresh
+# that extends the curve without adding that week's SPY close leaves the line
+# stopping short of the page, which is easy to miss by eye - so say it here.
+_curve = data.get("curve", {})
+_bench = _curve.get("bench") or {}
+if _bench:
+    _missing = [d for d in _curve.get("dates", [])[-5:] if d > max(_bench)]
+    if _missing:
+        print("warning: benchmark stops at " + max(_bench) + " but the curve runs to "
+              + _curve["dates"][-1] + " - add the week's SPY Friday close to curve.bench")
 
-vs_path = os.path.join(HERE, "valuescan.json")
-vs = json.load(open(vs_path, encoding="utf-8")) if os.path.exists(vs_path) else None
-if vs is None:
-    print("warning: valuescan.json missing - run valuescan_sync.py; Concept 12 will render empty")
-html = html.replace("__VS_JSON__", json.dumps(vs, ensure_ascii=False))
-
-gs_path = os.path.join(HERE, "growthscan.json")
-gs = json.load(open(gs_path, encoding="utf-8")) if os.path.exists(gs_path) else None
-if gs is None:
-    print("warning: growthscan.json missing - run growthscan_sync.py; Concept 13 will render empty")
-html = html.replace("__GS_JSON__", json.dumps(gs, ensure_ascii=False))
-
-rl_path = os.path.join(HERE, "roulette.json")
-rl = json.load(open(rl_path, encoding="utf-8")) if os.path.exists(rl_path) else None
-if rl is None:
-    print("warning: roulette.json missing; Concept 07 will render empty")
-html = html.replace("__RL_JSON__", json.dumps(rl, ensure_ascii=False, separators=(",", ":")))
 # Hash the finished page (placeholder still in it) so an unchanged rebuild keeps
 # the same id and never triggers a pointless reload.
 import hashlib, datetime as _dt
@@ -3274,10 +2123,4 @@ with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
 with open(os.path.join(HERE, "version.json"), "w", encoding="utf-8") as f:
     json.dump({"build": build_id,
                "builtAt": _dt.datetime.now().strftime("%Y-%m-%d %H:%M")}, f)
-print("built index.html (" + str(len(html)) + " bytes) from data.json"
-      + (" + futuresight (" + str(fs["coverage"]["priced"]) + " priced, as of "
-         + fs["asOf"] + ")" if fs else " (no futuresight data)")
-      + (" + valuescan (" + str(len(vs["rows"])) + " names, run "
-         + str(vs.get("generatedAt")) + ")" if vs else " (no valuescan data)")
-      + (" + growthscan (" + str(len(gs["rows"])) + " names, " + str(gs.get("profile"))
-         + ", run " + str(gs.get("generatedAt")) + ")" if gs else " (no growthscan data)"))
+print("built index.html (" + str(len(html)) + " bytes) from data.json")
