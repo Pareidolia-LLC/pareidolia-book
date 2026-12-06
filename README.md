@@ -144,6 +144,11 @@ that used both order types still cover most of the contracts ever written at mar
 Strike, expiry and the volatility of the day still differ inside a name, so the page calls
 it an estimate and prints the method underneath. **Do not quote the pooled number.**
 
+The block carries a numeric `writes` count, and the script **refuses to write when it
+finds fewer writes than `data.json` already records** - that is the signature of a short
+dump set, which would otherwise shrink every figure on the page without saying anything.
+`--force` overrides it, for the one case where the history genuinely shrank.
+
 Every figure is dimensionless — a share of tickets, a ratio of fills, a share of premium
 written — so the block stays inside the dollar-free rule.
 

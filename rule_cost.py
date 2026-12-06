@@ -100,6 +100,7 @@ def rule_cost(rows):
     penny_mkt = [t for t in penny if kind(t) == "MARKET"]
     return {
         "title": "What one habit has cost",
+        "writes": len(w),            # kept numeric so a short dump set is catchable
         "lede": "The weekly cards have named the same execution fault on five "
                 "separate weeks: calls sent as market orders into wide spreads "
                 "instead of limits at the midpoint. This is what it adds up to.",
@@ -128,8 +129,9 @@ def yield_counter(d):
     hl = {s["k"]: s["v"] for s in d.get("career", {}).get("headline", [])}
     if "Written yield" not in hl or "Earned yield" not in hl:
         return None
-    w = float(hl["Written yield"].rstrip("%"))
-    e = float(hl["Earned yield"].lstrip("+").rstrip("%"))
+    num = lambda v: float(v.replace("−", "-").replace("+", "").rstrip("%"))
+    w = num(hl["Written yield"])
+    e = num(hl["Earned yield"])      # goes negative if the legs lose more than they keep
     if not w:
         return None
     return {
@@ -156,6 +158,17 @@ def main():
     if rc is None:
         sys.exit("no option writes found in %d rows - wrong dumps?" % len(rows))
     d = json.load(io.open(DATA, encoding="utf-8"))
+
+    # The write count only ever goes up. If it came back lower, the dump set on
+    # the command line is short of the one that produced the figures already on
+    # the page - and every number here would quietly shrink to match it.
+    recorded = (d.get("rulecost") or {}).get("writes")
+    if recorded and rc["writes"] < recorded and "--force" not in args:
+        sys.exit("refusing to write: %d option writes found, but data.json already "
+                 "records %d.\n  The dump set is short - pass every dump, oldest pull "
+                 "first.\n  Use --force only if the history genuinely shrank."
+                 % (rc["writes"], recorded))
+    print("option writes: %d" % rc["writes"])
     yc = yield_counter(d)
 
     for key, new in (("rulecost", rc), ("yieldctr", yc)):

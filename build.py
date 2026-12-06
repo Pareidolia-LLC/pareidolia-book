@@ -962,13 +962,13 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   <section aria-label="Single executions, best and worst">
     <p class="eyebrow">Single closes · measured against the book on the day</p>
     <h2>The largest marks, either way</h2>
-    <div class="ttog" id="xtog" role="tablist" aria-label="Best or worst closes"></div>
+    <div class="ttog" id="xtog" role="group" aria-label="Best or worst closes"></div>
     <div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Date</th><th>Type</th><th class="r">Share of NAV</th></tr></thead><tbody id="xtbl"></tbody></table></div>
   </section>
   <section aria-label="Where money was made and lost">
     <p class="eyebrow">Shares of the whole record</p>
     <h2>Where the money was made and lost</h2>
-    <div class="ttog" id="ntog" role="tablist" aria-label="Securities or event contracts"></div>
+    <div class="ttog" id="ntog" role="group" aria-label="Securities or event contracts"></div>
     <div class="tablewrap"><table><thead><tr><th id="nth0">Name</th><th class="r">Closes</th><th class="r">Win</th><th class="r">Profit factor</th><th class="r">Share of gains</th><th class="r">Share of losses</th></tr></thead><tbody id="ntbl"></tbody></table></div>
   </section>
   <section aria-label="What the engine charged and kept">
@@ -1238,13 +1238,14 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
          below already carries each of them as a component, so a second
          full-size dial saying "still under the floor" is furniture. */
       dl.innerHTML=""; dl.className="dials lead";
+      var RXD=/^Dial \d+ · /;
       var DT={pass:"Pass",warn:"Watch",fail:"Breach"},
           DC={pass:"var(--up)",warn:"var(--warn)",fail:"var(--down)"};
       var lead=rc.dials[0], rest=rc.dials.slice(1);
       if(lead){
         var el=document.createElement("div"); el.className="dial "+lead.state;
-        el.innerHTML='<div class="dk">'+lead.key+'</div><div><span class="state '+lead.state+'">'+
-          DT[lead.state]+'</span></div><div class="dv">'+lead.value+'</div>'+
+        el.innerHTML='<div class="dk">'+lead.key.replace(RXD,"")+'</div><div><span class="state '+lead.state+'">'+
+          (DT[lead.state]||lead.state)+'</span></div><div class="dv">'+lead.value+'</div>'+
           '<div class="rule">'+lead.rule+'</div>';
         dl.appendChild(el);
       }
@@ -1252,10 +1253,11 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       if(!mini){ mini=document.createElement("div"); mini.id="dmini"; mini.className="dmini";
         dl.parentNode.insertBefore(mini,dl.nextSibling); }
       mini.innerHTML=rest.map(function(d){
-        return '<div><div class="mk">'+d.key.replace(/^Dial \d+ · /,"")+'</div>'+
+        return '<div><div class="mk">'+d.key.replace(RXD,"")+'</div>'+
           '<div class="mv"><i style="background:'+DC[d.state]+'"></i>'+d.value+'</div>'+
           '<div class="mr">'+d.rule+'</div></div>';
       }).join("");
+      mini.style.display=rest.length?"":"none";
       var sc=document.getElementById("rcscore");
       sc.innerHTML = rc.components ?
         '<div class="scorehead"><span class="sk">Score</span><span class="sv">'+rc.score.toFixed(1)+
@@ -1388,9 +1390,11 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
       labels.forEach(function(L,i){
         var b=document.createElement("button"); b.type="button";
         b.className="tlv"+(i===0?" active":""); b.textContent=L;
+        b.setAttribute("aria-pressed", i===0?"true":"false");
         b.addEventListener("click",function(){
-          [].forEach.call(h.children,function(c){c.classList.remove("active");});
-          b.classList.add("active"); pick(i);
+          [].forEach.call(h.children,function(c){
+            c.classList.remove("active"); c.setAttribute("aria-pressed","false"); });
+          b.classList.add("active"); b.setAttribute("aria-pressed","true"); pick(i);
         });
         h.appendChild(b);
       });
@@ -1628,9 +1632,16 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
        the window opens. */
     bvals=[]; var bfin=null;
     if(ALLB.length){
-      var base0=-1, k;
-      for(k=v.startIdx;k>=0;k--){ if(ALLB[k]!=null){ base0=k; break; } }
-      if(base0<0){ for(k=v.startIdx;k<ALLB.length;k++){ if(ALLB[k]!=null){ base0=k; break; } } }
+      /* Nearest weekly close to the window edge, looking both ways. The book's
+         line is rebased exactly at startIdx; taking only the close before it
+         handed SPY up to four sessions of head start on every view whose start
+         is not a Friday, which is most of them. */
+      var base0=-1, k, back=-1, fwd=-1;
+      for(k=v.startIdx;k>=0;k--){ if(ALLB[k]!=null){ back=k; break; } }
+      for(k=v.startIdx;k<ALLB.length;k++){ if(ALLB[k]!=null){ fwd=k; break; } }
+      if(back<0) base0=fwd;
+      else if(fwd<0) base0=back;
+      else base0=((v.startIdx-back)<=(fwd-v.startIdx))?back:fwd;
       if(base0>=0){
         var b0=ALLB[base0];
         for(k=v.startIdx;k<ALLB.length;k++){
