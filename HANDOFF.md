@@ -29,10 +29,10 @@ Two references, built into the chrome. The brief was literal: how would those tw
 ### 2.2 Layout
 
 - One HTML file, one request. ~780 KB with everything inline: CSS, JS, the `DATA` blob, and the Lab's datasets (Futuresight, the two scanners, roulette) (Concepts 01 to 06 and 08 to 10 are static markup: six archive pieces and three deck memos; 07 is the roulette wheel over `roulette.json`). No external fonts, images, scripts, or calls after load.
-- Four tabs, JS-driven (`data-panel` buttons showing `#panel-*` divs). Not anchor links. The tab digits are drawn by the function rail in JS - do not add number spans to the markup or they will double up.
+- Five tabs, JS-driven (`data-panel` buttons showing `#panel-*` divs). Not anchor links. The tab digits are drawn by the function rail in JS - do not add number spans to the markup or they will double up.
 - Page padding `clamp(10px,1.2vw,18px)`, no content-column cap. Card grids use 1px gaps over the rule colour rather than per-card borders, so a grid reads as one ruled panel inside its window.
 - Prose stays serif at a real measure (16px/1.78, 68ch) wherever something is read rather than scanned - the weekly assessment, The Lab's theses, all of The Story.
-- Verified at 1265px and 375px: no horizontal overflow on any of the four tabs.
+- Verified at 1265px and 375px: no horizontal overflow on any of the five tabs (The Dispatch verified at 1280px and 375px, Dec 2026).
 
 ### 2.3 Banker formatting — non-negotiable
 
@@ -58,7 +58,7 @@ Terse, objective, unsentimental. An after-action report written by someone who w
 
 **Already applied (Sept 2026):** the three Desk cards, the control-framework echo, all "in build" copy, and the concept disclaimers. Do not re-litigate them.
 
-## 4. Information architecture — the four tabs
+## 4. Information architecture — the five tabs
 
 The redesign prototype's skeleton, kept when the paper skin was dropped. The function rail numbers the tabs 1–4 and binds those digits as keyboard shortcuts. Internal panel ids in the second column. The landing tab is The Book.
 
@@ -68,6 +68,7 @@ The redesign prototype's skeleton, kept when the paper skin was dropped. The fun
 | 02 | **The Record** | `record` | **Weekly After-Action** (card + history strip of every week since inception) · Service Record (career ledger) · Between the After-Actions · Accolades · Failures · Discipline tally · Best closes · Worst closes · By name · Event sleeve by contract · How to read this |
 | 03 | **The Lab** | `ideation` | Thirteen concepts in chronological order, each a sub-tab: the 2022–23 archive, verbatim (**01 Investment Risk Management**, **02 Risk Management Final**, **03 Starbucks Banking Paper**, **04 Data Analytics for Risk Management**, **05 Insurance Operations Final**, **06 Market Overview**), **07 S&P Roulette** (random-draw benchmark, static constituent snapshot in `roulette.json`), three deck memos (**08 Systematized Capital Management**, **09 A Case for Forecast Events**, **10 Xbox Takeover**), then **11 Futuresight Index**, **12 Value Scanner**, **13 Quality Growth** |
 | 04 | **The Story** | `story` | Origin, intent, About me (the trading journey, rebuilt from the deck), contact (from `pages.story`, into `#story-blocks`) · doctrine — what we hold to be true, mental models, target set (from `pages.concepts`, into `#panel-concepts`, which is now a plain container, not a panel) · discipline blocks (from `pages.discipline`) · Mandate & Constraints (from `constraints`) |
+| 05 | **The Dispatch** | `dispatch` | Articles written by an AI model at the operator's prompt, drawn from the operator's own record (from `dispatch.json`, not `DATA`). Opens with the disclosure; every article carries a byline saying who wrote it and a *Drawn from* list. See README, "The Dispatch" |
 
 The former P&L, The Desk and The Mandate panels no longer exist; their sections moved as listed. `blocks()` in the JS still targets `booksummary`, `panel-concepts`, `page-discipline-inline` and now `story-blocks`. The curve redraws on activating `book`; the allocation bars animate on `book`; the Futuresight chart draws on `ideation`.
 
@@ -161,7 +162,7 @@ These are **not** in `DATA`. `build.py` reads them and embeds them for The Pipe.
 
 ## 8. Do
 
-Preserve the voice. Fix cadence where it is off. Banker formatting everywhere. Every concept carries its limitation and its disclaimer. Anything visual is built in the DESK register — near-black, brass accent, square corners, mono for numbers and labels — and drops into EDITORIAL only where the thing is read rather than scanned. There is no second colourway to check against. Add rules in place in the one stylesheet; do not start an override layer, which is what made the last sheet unworkable. New content goes in one of the four tabs using the existing block/table patterns. Flag value traps, currency artefacts, and cyclical distortions — never quietly exclude them.
+Preserve the voice. Fix cadence where it is off. Banker formatting everywhere. Every concept carries its limitation and its disclaimer. Anything visual is built in the DESK register — near-black, brass accent, square corners, mono for numbers and labels — and drops into EDITORIAL only where the thing is read rather than scanned. There is no second colourway to check against. Add rules in place in the one stylesheet; do not start an override layer, which is what made the last sheet unworkable. New content goes in one of the five tabs using the existing block/table patterns. Flag value traps, currency artefacts, and cyclical distortions — never quietly exclude them.
 
 ## 9. Do not
 
