@@ -404,6 +404,28 @@ share of the account's *entire* realized gains and *entire* realized losses, whi
 where the money was actually made and lost. A profit factor above 50 renders as an em dash - it means
 the loss denominator was near zero, not that the name was flawless.
 
+## The Dispatch — prompted, not written
+
+The fifth tab carries articles about the book's own history. **The operator does not write them.**
+An AI model writes them at the operator's prompt, from the operator's own record, and the page says so
+before anything else: a disclosure block opens the tab, and every article carries a byline naming the
+model and a *Drawn from* list naming the cards, curve points and tiles it relies on.
+
+They live in `dispatch.json` (`title`, `disclosure{h,p}`, `articles[{id,kicker,h,dek,p,sources}]`),
+not in `data.json`, so a weekly refresh never touches them. `build.py` refuses to build if the
+disclosure is missing, if an article names no sources, or if a dollar sign appears anywhere in the
+file. The site is dollar-free and the articles are no exception.
+
+The rules for writing one:
+
+- **The style may be invented. The facts may not.** Every figure has to be checkable against
+  `data.json`, the inception curve or the public commit history. Check each claim before publishing,
+  the way the weekly note is checked.
+- **Say when the source was reconstructed.** Nearly every week before August 2026 is rebuilt from the trade
+  history, not graded live, so an article that leans on them says so in its sources.
+- **Older history only.** The current week belongs to the card, not to the Dispatch.
+- **Commentary, never advice.** The disclosure says it once. The articles do not undo it.
+
 ## data.json schema
 
 - `asOf` (str), `curveLabel` (str)

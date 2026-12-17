@@ -18,6 +18,24 @@ if _career_as_of != data.get("asOf"):
         "    python career_stats.py --write ../data/trades_ytd_2026.json ../data/trades_q4_2025.json"
         % (_career_as_of, data.get("asOf")))
 
+# The Dispatch is written by a model at the operator's prompt, not by the
+# operator. It ships only with its disclosure, only with every article naming
+# the records it draws on, and only dollar-free like the rest of the site.
+_dpath = os.path.join(HERE, "dispatch.json")
+dispatch = json.load(open(_dpath, encoding="utf-8")) if os.path.exists(_dpath) else None
+if dispatch:
+    _dbad = []
+    _disc = dispatch.get("disclosure") or {}
+    if not _disc.get("h") or not _disc.get("p"):
+        _dbad.append("the disclosure is missing")
+    for _a in dispatch.get("articles", []):
+        if not _a.get("sources"):
+            _dbad.append("%r names no sources" % _a.get("h"))
+    if "$" in json.dumps(dispatch, ensure_ascii=False):
+        _dbad.append("a dollar sign is in the text - the site is dollar-free")
+    if _dbad:
+        sys.exit("dispatch.json refused: " + "; ".join(_dbad))
+
 # Until the book is a year old, trailing 12M and since-inception are the same
 # number. From Oct 16, 2026 they part, and a refresh that carries the tile
 # forward by habit would publish the wrong one. The curve is the referee: the
@@ -404,6 +422,24 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   .proselist li{font-family:var(--serif); font-size:14px; line-height:1.65; color:var(--muted); margin:0 0 9px}
   .proselist li b{color:var(--ink); font-weight:600}
 
+  /* ---------- the dispatch: machine-written, and it says so first ---------- */
+  .disclose{border-color:var(--accent); background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--panel)}
+  .disclose h2{color:var(--accent)}
+  .disclose .prose{color:var(--ink)}
+  .dx-index{margin:0; padding:0; list-style:none; display:grid; gap:2px; background:var(--line);
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); border:2px solid var(--line)}
+  .dx-index a{display:block; height:100%; padding:12px 14px; background:var(--panel-2); color:var(--bone);
+    text-decoration:none; font-family:var(--display); font-size:19px; letter-spacing:.02em; text-transform:uppercase; line-height:1.05}
+  .dx-index a span{display:block; margin-top:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; color:var(--accent)}
+  .dx-index a:hover,.dx-index a:focus-visible{background:var(--accent-soft)}
+  .dx-dek{font-family:var(--serif); font-style:italic; font-size:17px; line-height:1.5; color:var(--ink); margin:0 0 10px; max-width:68ch}
+  .dx-by{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+    margin:0 0 16px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+  .dx-art .prose{font-size:16px; line-height:1.78; max-width:68ch}
+  .dx-src{margin-top:16px; padding-top:10px; border-top:1px solid var(--line)}
+  .dx-src h3{margin-bottom:8px}
+  .dx-src .proselist li{font-size:13px}
+
   /* ---------- concepts ---------- */
   /* the switcher is a second tape: the keycaps crawl in a loop (doubled in JS so the
      -50% wrap is seamless), and stop dead under a pointer, a focus or a thumb */
@@ -637,6 +673,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   .tab:nth-child(2){animation-delay:0.720s}
   .tab:nth-child(3){animation-delay:0.780s}
   .tab:nth-child(4){animation-delay:0.840s}
+  .tab:nth-child(5){animation-delay:0.900s}
     .statusbar span{animation:snapOn .01s steps(1) both}
   .statusbar span:nth-child(1){animation-delay:0.850s}
   .statusbar span:nth-child(2){animation-delay:0.900s}
@@ -851,6 +888,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     <button class="tab" data-panel="record" role="tab">The Record</button>
     <button class="tab" data-panel="ideation" role="tab">The Lab</button>
     <button class="tab" data-panel="story" role="tab">The Story</button>
+    <button class="tab" data-panel="dispatch" role="tab">The Dispatch</button>
   </nav>
   <div class="stage" id="stage">
   <div class="panel active" id="panel-book">
@@ -1131,6 +1169,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     <p class="rc-note" id="connote"></p>
   </section>
   </div>
+  <div class="panel" id="panel-dispatch"></div>
   </div>
   <footer>
     <p>Figures are time-weighted returns and portfolio weights. Absolute balances, share counts, and dollar P&amp;L are withheld by design — transparent on performance, silent on size.</p>
@@ -1142,6 +1181,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
 (function(){
   "use strict";
   var DATA = __DATA_JSON__;
+  var DISPATCH = __DISPATCH_JSON__;
   var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   /* Charts are drawn on paper surfaces, which re-declare the palette for their
      own subtree; read the variables from there rather than from the night root
@@ -1716,6 +1756,38 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
   (function(){
     var tabs=Array.prototype.slice.call(document.querySelectorAll(".tab"));
 
+  /* ---------------- The Dispatch ----------------
+     Built with textContent throughout: the articles are prose, never markup. */
+  (function(){
+    var root=document.getElementById("panel-dispatch"); if(!root||!DISPATCH) return;
+    function el(tag,cls,text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+    var dd=DISPATCH.disclosure, s=el("section","disclose");
+    s.appendChild(el("p","eyebrow","Read this first"));
+    s.appendChild(el("h2",null,dd.h));
+    dd.p.forEach(function(x){ s.appendChild(el("p","prose",x)); });
+    root.appendChild(s);
+    var arts=DISPATCH.articles||[];
+    var ix=el("section"), ul=el("ul","dx-index");
+    ix.appendChild(el("p","eyebrow",DISPATCH.title+" · "+arts.length+" articles"));
+    arts.forEach(function(a){
+      var li=el("li"), link=el("a",null,a.h); link.href="#dx-"+a.id;
+      link.appendChild(el("span",null,a.kicker)); li.appendChild(link); ul.appendChild(li);
+    });
+    ix.appendChild(ul); root.appendChild(ix);
+    arts.forEach(function(a){
+      var sec=el("section","dx-art"); sec.id="dx-"+a.id;
+      sec.appendChild(el("p","eyebrow",a.kicker));
+      sec.appendChild(el("h2",null,a.h));
+      sec.appendChild(el("p","dx-dek",a.dek));
+      sec.appendChild(el("p","dx-by","Written by Claude, an AI model, at the operator's prompt · derived from the operator's own record"));
+      a.p.forEach(function(x){ sec.appendChild(el("p","prose",x)); });
+      var src=el("div","dx-src"), sl=el("ul","proselist");
+      src.appendChild(el("h3",null,"Drawn from"));
+      a.sources.forEach(function(x){ sl.appendChild(el("li",null,x)); });
+      src.appendChild(sl); sec.appendChild(src); root.appendChild(sec);
+    });
+  })();
+
   /* ---------------- Ideation: concept switcher ---------------- */
   (function(){
     var nav=document.getElementById("cnav"); if(!nav) return;
@@ -1745,7 +1817,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head>
     });
   })();
 
-    var ids=["book","record","ideation","story"];
+    var ids=["book","record","ideation","story","dispatch"];
     var panels={}; ids.forEach(function(id){panels[id]=document.getElementById("panel-"+id);});
     /* The swap itself. Cheap, and safe to call at any point in the wipe. */
     function swap(id){
@@ -2096,6 +2168,7 @@ ORNAMENT = "none"
 html = TEMPLATE
 html = html.replace("__ORNAMENT__", ORNAMENTS[ORNAMENT])
 html = html.replace("__DATA_JSON__", json.dumps(data, ensure_ascii=False))
+html = html.replace("__DISPATCH_JSON__", json.dumps(dispatch, ensure_ascii=False))
 # The benchmark is a map of dated closes kept alongside the curve. A refresh
 # that extends the curve without adding that week's SPY close leaves the line
 # stopping short of the page, which is easy to miss by eye - so say it here.

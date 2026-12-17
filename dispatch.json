@@ -1,0 +1,84 @@
+{
+  "title": "The Dispatch",
+  "disclosure": {
+    "h": "A machine wrote these. A person prompted them.",
+    "p": [
+      "Nothing on this page was written by the person who runs this book. Every article here was written by an AI model, Claude, at that person's prompt, and every one of them is derivative of that person's own activity: the trades, the weekly cards, the curve and the ledger already published on the other tabs of this site.",
+      "The style is the machine's. The facts are not. No figure on this page is invented — each article names the records it draws on, and where those records were reconstructed after the fact rather than graded live, the article says so. Read it as commentary on the record, not as the record, and never as advice."
+    ]
+  },
+  "articles": [
+    {
+      "id": "round-trip",
+      "kicker": "The ASTS autumn · Oct 20 – Dec 5, 2025",
+      "h": "Seven Weeks, Round Trip",
+      "dek": "The book set its high-water mark in its third week. It has not seen it since.",
+      "p": [
+        "Most books take a while to find their peak. This one found it on Oct 31, 2025, fifteen calendar days after it opened, up 10.69% and riding one name. ASTS was 72.5% of net asset value that week. The card for it reads A−. More than a year later, that number is still the high-water mark of the entire record, and every week since has been measured, one way or another, against a Friday in the book's first month.",
+        "Then came November. The week of Nov 3 took 10.2% out of the book, with stock running to 102% of net asset value — borrowed money, three weeks in — and the reconstruction notes that OWL and RKLB were added to below their cost that same week. The week after took another 6.17%. The week after that took 10.48%, which is still the worst week on the record. By Nov 20 the book stood 18.0% below where it started and 25.9% below the peak it had set three weeks earlier.",
+        "And then, with the same name still carrying the same weight, it came back. The week of Nov 24 returned 8.92% and graded A−. The week of Dec 1 returned 8.77% with ASTS at 74.7% of net asset value — its heaviest weekly reading — and stock at 114% of NAV. That one graded C+, because the rubric does not hand out a good letter for a good week bought on margin.",
+        "Add it up and the arithmetic is almost comic. Seven weeks. ASTS between 61.5% and 74.7% of the book every one of them. Two A−s, a B−, a C+, a D+, a D and an F. Four green weeks and three red. A peak of +10.69% and a trough of −18.0%. Net result after all of it: the book stood 1.08% below its opening line on Dec 5. It had travelled a very long way to arrive almost exactly where it left.",
+        "The week of Dec 8 is where the story ends. ASTS is gone from the top of the book, OWL leads at 31.1%, and stock is down to 37% of net asset value. The first concentrated chapter closed with the book roughly where it began. The lesson the record draws from it is not that the bet was wrong. It is that a book can be right about direction, wrong about size, and finish a seven-week argument with nothing to show but the bruises — and that the peak it set while the argument was still going its way would turn out to be the hardest number on the page to beat."
+      ],
+      "sources": [
+        "Weekly cards Oct 24 – Dec 12, 2025 on The Record. These weeks are reconstructed from the trade history, not graded live.",
+        "The inception curve: +10.69% on Oct 31, 2025, −18.0% on Nov 20, −1.08% on Dec 5.",
+        "Record tiles: Peak of the record, Worst week, Best month."
+      ]
+    },
+    {
+      "id": "eighty-nine",
+      "kicker": "The OWL spring · Feb 23 – Jun 26, 2026",
+      "h": "Eighty-Nine Per Cent of One Idea",
+      "dek": "Eighteen straight weeks with one name above three-quarters of the book. The best week of the year graded D+.",
+      "p": [
+        "For eighteen consecutive weekly cards, from the week of Feb 23 to the week of Jun 22, 2026, this book was mostly one company. OWL never fell below 76.8% of net asset value in that stretch. It averaged 83.1%. In the week of May 4 it reached 89.0%, which means that for every hundred units of capital in the account, eighty-nine were an opinion about one stock.",
+        "It was not only concentrated, it was leveraged. In seventeen of those eighteen weeks the value of the stock held exceeded the value of the account — the book was on margin, carrying borrowed money against a rule that asked for a cash reserve. The cash dial read \"on margin\" so many times that it stopped reading like an alarm and started reading like a weather report.",
+        "Here is the strange part. The market was not unkind. Ten of the eighteen weeks were green. The week of Apr 13 returned 10.16%, still the best single week in the book's history. And yet across the whole eighteen weeks the book compounded to a loss of 2.65%, and not one card in the run earned an A or a B. Five Cs, eight Ds, five Fs.",
+        "The best-week grade is the clearest illustration of what the rubric is for. That week scored a perfect 40 out of 40 on performance. It scored 3.4 out of 20 on risk craft, because OWL sat at 86.4% of the book. It scored zero out of 10 on liquidity, because stock stood at 116% of net asset value. Total: 48.9 out of 100. A D+. A ten per cent week, graded as a near-failure — not because the return was fake, but because nothing about how it was earned could be repeated safely.",
+        "The run ended in early July. The week of Jun 29 shows SRPT as the largest name at 26.3% of the book, with stock at 38% of net asset value and a reserve back in place. The sale of OWL on Jul 2 is the largest single realized loss on the record: 24.31% of the book's value that day. That week graded A−, which sounds like a contradiction until you remember how the curve works. The market had already taken that money, week after week, in the mark. The sale did not create the loss. It only stopped it from growing.",
+        "Eighteen weeks is a long time to hold one opinion at eighty-plus per cent. The record does not say the opinion was foolish. It says the position was built so that being right could not save it and being wrong could end it, which is a different and more useful thing to know."
+      ],
+      "sources": [
+        "Weekly cards Feb 27 – Jul 3, 2026 on The Record. These weeks are reconstructed from the trade history, not graded live.",
+        "Score breakdown on the Apr 17, 2026 card.",
+        "Record tiles: Best week, Largest single loss."
+      ]
+    },
+    {
+      "id": "settlement",
+      "kicker": "Process · the week of Aug 10 – Aug 14, 2026",
+      "h": "The Friday the Ledger Lied",
+      "dek": "A pull taken while an expiry was still settling described a book that no longer existed. It produced a rule.",
+      "p": [
+        "The week of Aug 10 began with a decision. The reserve freed up by the SRPT exit — 30.8% of the book in cash — was put to work across three sessions, into NU, NIQ, XNDU, PLTR, SPCX and BBAI. By midweek cash was down to 0.7% and the book was at 1.09 times its own value. Two days under the floor, on purpose.",
+        "Friday undid it. The covered calls on NU finished in the money, the shares were called away at the strike, and the cash came back. The real end-of-week book had 16.7% in reserve and sat at 0.92 times its value — comfortably inside every limit. The card for the week graded B+, up 3.22%, and credited the covered call for pre-arranging the exit.",
+        "But the first account pull that afternoon did not know any of that. It was taken while the expiry was still settling, and it reported the book as it had been before the assignment: the NU shares still held, the cash from the strike not yet landed, reserve at 0.7%, gross at 1.09. It was a perfectly accurate description of a portfolio that had stopped existing a few hours earlier, and it flipped a dial and the letter on the card.",
+        "The fix was not to be more careful. It was to write the care down. Since that Friday, the operating notes have required three checks before any figure goes onto this site: the cash must reconcile against the positions to within a few dollars; no option whose expiry has passed may still appear in the position list; and the trade feed must show what an assignment looks like, a sale of the shares at exactly the strike, paired with the call bought back at zero. If any check fails, the pull is thrown away and taken again after the close.",
+        "That rule is written for whoever runs the refresh, which these days is often a model working from a prompt. A model will read a stale number exactly as confidently as a fresh one. It needs to be told what stale looks like, in terms it can test. The Aug 14 card is still on the record, graded on the corrected figures, and the settlement check sits in the operating notes with that date on it — the cheapest lesson this book has had all year, because it was caught before it shipped."
+      ],
+      "sources": [
+        "The Aug 14, 2026 weekly card on The Record, graded live.",
+        "The settlement check in the repository's operating notes (README), which records the first pull's figures and the corrected ones."
+      ]
+    },
+    {
+      "id": "the-count",
+      "kicker": "Process · the JPUSD correction, Sep 18 – Oct 16, 2026",
+      "h": "The Count That Copied Itself",
+      "dek": "Five weekly cards said the same wrong number, because each one asked the last instead of asking the record.",
+      "p": [
+        "The event sleeve reopened on Aug 24, 2026, to collect data for a systematic strategy still under construction. That strategy bans one root, JPUSD — a contract on the dollar-yen rate — and the weekly card carries a line every time the sleeve touches it anyway.",
+        "On Sep 18 the card called it \"a second consecutive week\" on the banned root. It was the fourth: JPUSD had also been bought in the weeks ending Aug 28, Sep 4 and Sep 11. The error went unnoticed, because the next card did the reasonable thing and added one. So did the card after that. By the time the error was found, five cards — Sep 18, Sep 25, Oct 2, Oct 9 and Oct 16 — were each out by two, and the published count stood at six when the truth was eight. JPUSD had been bought in every single week since the sleeve reopened, without exception.",
+        "The same review found a second number that had drifted. The sleeve's running total had been described as better than a point and a quarter of net asset value across six booked weeks. Recomputed week by week, against each week's own account value, it was 1.11% across seven. Less money over more weeks — wrong in both directions at once, which is what happens when a figure is carried forward instead of rebuilt.",
+        "The correction was published, not made quietly. The five cards were fixed, the sleeve's commentary on The Record says in so many words that the count was published wrong, and the count is now derived from the trade record each week instead of carried forward from the last card. A count derived from the record cannot drift. A count copied from last week's card is only ever as good as the first one.",
+        "There is a quiet lesson in this for anyone running a book with a model in the loop. Models are very good at continuing a pattern. Give one last week's card and it will produce a beautifully consistent next one, error included. The useful prompt is not \"update the count\". It is \"count again, from the trades\". The sleeve has bought nothing since the first week of November. The year-end review of it will be working from numbers that were counted, not inherited."
+      ],
+      "sources": [
+        "Event-sleeve dials on the weekly cards Sep 18 – Nov 13, 2026 on The Record, graded live.",
+        "The sleeve's commentary under Between the After-Actions on The Record, which records the correction.",
+        "The correction commit in the site's public history, Oct 17, 2026."
+      ]
+    }
+  ]
+}
