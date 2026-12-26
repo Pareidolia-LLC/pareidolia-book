@@ -1,30 +1,30 @@
 /* PAREIDOLIA. Nagel and Tartakovsky, nothing else.
-   Nagel: skin with no outline, hair as one black mass, a red mouth, flat slabs.
+   Nagel: white skin with no outline, cropped black hair, one dark mouth, dusty flats.
    Tartakovsky: extreme close-up against tiny figure, hard cuts, one colour a scene.
    Each tab is a scene: --slab is its colour, --disc sits against it, --pop is the
    same colour made light enough to read on black, --deep is it after dark.
    System fonts only. No style attributes anywhere: the CSP would refuse them. */
 @font-face{font-family:Slab; src:local("Impact"),local("Haettenschweiler"),local("HelveticaNeue-CondensedBlack"),local("AvenirNextCondensed-Heavy"),local("Roboto Condensed Bold"),local("RobotoCondensed-Bold")}
 :root{
-  --bg:#0A0A0E; --panel:#17161E; --panel-2:#24222E; --line:#3E3B4C;
-  --ink:#F1EDF2; --muted:#CBC6D6; --faint:#A39DB2;
-  --accent:#F6F0E8; --bone:#F6F0E8; --dark:#0A0A0E; --lilac:#A99BEE;
-  --up:#2CCBBE; --warn:#F5C242; --down:#FF5478; --compare:#F6F0E8; --grid:rgba(246,240,232,.13);
-  --fill-up:#0E7F78; --fill-down:#B31F4C;
-  --slab:#F0386B; --disc:#12A79D; --pop:#FF6B90; --deep:#4B0E2A; --on:#0A0A0E; --shade:var(--slab);
+  --bg:#131419; --panel:#1D1F26; --panel-2:#2A2D37; --line:#434857;
+  --ink:#ECEDEF; --muted:#CACED7; --faint:#A0A6B4;
+  --accent:#F7F5F0; --bone:#F7F5F0; --dark:#131419; --lilac:#8FAFC2;
+  --up:#5CC7BA; --warn:#EFD77A; --down:#F2708A; --compare:#F7F5F0; --grid:rgba(247,245,240,.13);
+  --fill-up:#2C7A73; --fill-down:#98233F;
+  --slab:#9DB7C6; --disc:#DFA3BF; --pop:#A9C9DB; --deep:#1F3448; --on:#131419; --shade:#2F5CC4;
   --display:Slab,Impact,"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
   --label:Bahnschrift,"DIN Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   --read:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --pad:clamp(16px,3vw,48px); --cut:cubic-bezier(.76,0,.24,1);
   color-scheme:dark}
-body[data-tab=record]{--slab:#C8102E; --disc:#F5C242; --pop:#FF6A6A; --deep:#480A17; --on:#F6F0E8}
-body[data-tab=ideation]{--slab:#12A79D; --disc:#F0386B; --pop:#2CCBBE; --deep:#07403D}
-body[data-tab=story]{--slab:#8C7FD6; --disc:#F6F0E8; --pop:#B4A8F2; --deep:#2C2458}
-body[data-tab=dispatch]{--slab:#F5C242; --disc:#C8102E; --pop:#F5C242; --deep:#46340A}
+body[data-tab=record]{--slab:#B01F3E; --disc:#EFE29A; --pop:#F28CA0; --deep:#421220; --on:#F7F5F0; --shade:#B01F3E}
+body[data-tab=ideation]{--slab:#EFE29A; --disc:#2148A8; --pop:#EFE29A; --deep:#3B3519; --shade:#8C7C2A}
+body[data-tab=story]{--slab:#DFA3BF; --disc:#F7F5F0; --pop:#E9B3CB; --deep:#432537; --shade:#A9557F}
+body[data-tab=dispatch]{--slab:#2F5CC4; --disc:#DFA3BF; --pop:#9DBAFF; --deep:#172C5E; --on:#F7F5F0}
 *{box-sizing:border-box}
 html{background:var(--bg); scroll-padding-top:64px; -webkit-text-size-adjust:100%}
-body{--shade:var(--slab); margin:0; color:var(--ink); font:400 16px/1.55 var(--body); overflow-x:hidden; min-height:100vh;
+body{margin:0; color:var(--ink); font:400 16px/1.55 var(--body); overflow-x:hidden; min-height:100vh;
   background:var(--bg)}
 ::selection{background:var(--accent); color:var(--dark)}
 [hidden]{display:none!important}
@@ -38,14 +38,14 @@ a:hover{color:var(--bone)}
 
 /* masthead */
 .defs{position:absolute; width:0; height:0}
-.f-skin{fill:#F6F0E8} .f-tone{fill:#D8A3BC} .f-lid{fill:#8C7FD6} .f-white{fill:#FFF} .f-iris{fill:#12A79D} .f-ink{fill:#0A0A0E}
-.f-lip{fill:#A90B28} .f-lip2{fill:#E3183F} .f-cut{fill:#3B3166} .f-ear{fill:#F5C242}
-.w-cape{fill:#F6F0E8} .w-cape2{fill:#B9B1D8}
-.s-slab{fill:var(--slab)} .s-disc{fill:var(--disc)} .s-far{fill:#5B4E9C} .s-edge{fill:#F6F0E8}
+.f-skin{fill:#F7F5F0} .f-tone{fill:#C3C6D2} .f-lid{fill:#A3AEC2} .f-white{fill:#FFF} .f-iris{fill:#5F7F96} .f-ink{fill:#131419}
+.f-lip{fill:#8A1630} .f-lip2{fill:#B01F3E} .f-cut{fill:#4A5A78} .f-ear{fill:#EFE29A} .f-knit{fill:#2148A8}
+.w-cape{fill:#F7F5F0} .w-cape2{fill:#DFA3BF}
+.s-slab{fill:var(--slab)} .s-disc{fill:var(--disc)} .s-far{fill:#EFE29A} .s-edge{fill:#F7F5F0}
 .mast{position:relative; overflow:hidden; height:clamp(390px,43.75vw,800px); background:var(--slab)}
 .art,.cut{position:absolute; inset:0; width:100%; height:100%; overflow:visible} .cut{display:none; overflow:hidden}
 .mast-in{position:relative; padding:7.6vw var(--pad) 0}
-.mark{margin:0; font:400 clamp(58px,12.3vw,226px)/.94 var(--display); text-transform:uppercase; color:var(--bone); transform:skewX(-8deg); transform-origin:0 100%; white-space:nowrap}
+.mark{margin:0; font:400 clamp(58px,10.7vw,196px)/.94 var(--display); text-transform:uppercase; color:var(--bone); transform:skewX(-8deg); transform-origin:0 100%; white-space:nowrap}
 .dot{color:var(--slab)}
 .strap{margin:.55em 0 0; font:600 clamp(15px,1.6vw,26px)/1.3 var(--label); color:var(--bone)}
 .dated{margin:.25em 0 0; font:400 clamp(14px,1.2vw,19px)/1.4 var(--label); color:var(--muted)}
@@ -285,10 +285,10 @@ footer{padding:26px var(--pad) 40px; border-top:6px solid var(--slab); backgroun
   .hold .in{grid-template-columns:1fr; padding-left:0}
 }
 @media (max-width:900px){
-  .mast{height:610px} .mast-in{padding-top:18px} .mark{font-size:min(17.4vw,112px)} .dot{color:var(--dark)}
+  .wedge{display:none} .mast{height:610px} .mast-in{padding-top:18px} .mark{font-size:min(17.4vw,112px); color:var(--dark)} .dot{color:#B01F3E}
   .strap,.dated{display:table; margin:0; padding:3px 9px; background:var(--dark)} .strap{margin-top:9px} .dated span{display:none} .dated b{margin-left:.7em}
   .art{inset:auto; left:calc(50% - 736px); bottom:50px; width:1006px; height:440px} .artnote{left:0; right:0; bottom:0; max-width:none; height:52px; padding:8px var(--pad); background:var(--dark)}
-  body:not([data-tab=book]) .mast{height:176px} body:not([data-tab=book]) .mast-in{padding-top:12px} body:not([data-tab=book]) .mark{font-size:40px} body:not([data-tab=book]) .dated{display:none} body:not([data-tab=book]) .dot{color:var(--slab)}
+  body:not([data-tab=book]) .mast{height:176px} body:not([data-tab=book]) .mast-in{padding-top:12px} body:not([data-tab=book]) .mark{font-size:40px; color:var(--bone)} body:not([data-tab=book]) .dated{display:none} body:not([data-tab=book]) .dot{color:var(--slab)}
   body:not([data-tab=book]) .mast .cut{top:auto; bottom:0; width:100%; height:112px}
 }
 @media (max-width:560px){

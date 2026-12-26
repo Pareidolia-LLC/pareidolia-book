@@ -16,13 +16,13 @@ A public-facing private trading book. One operator. The site is the ledger, the 
 
 ### 2.1 Nagel and Tartakovsky
 
-Only those two. No fire, no gold, no heraldry.
+Only those two. No fire, no gold, no heraldry. The reference for the face is Nagel's *Blue Sweater* and *Yellow Sweater*.
 
-- **Nagel:** skin with no outline, hair as one black mass, a red mouth, flat slabs of colour. **Tartakovsky:** an extreme close-up against a tiny figure, hard cuts, one colour script per scene.
-- **One face, reused.** `masthead.FACE` is the only portrait. The masthead shows it whole; the other tabs crop into it (`masthead.cuts()`). It is an invented face and must stay one: never a likeness of a real person or a copy of a Nagel print.
-- **Every tab is a scene** with its own `--slab`, `--disc`, `--pop` and `--deep` in `style.css`: Book rose, Record crimson, Lab teal, Story violet, Dispatch yellow.
-- **The masthead is data.** The black ridge is the book's curve, the violet one SPY, on one scale; the walker stands on the last session. Keep the ridges honest.
-- **The curve is two flat colours** that meet at zero: teal above, rose below, a bone line on top.
+- **Nagel:** white skin with no outline and almost no shading, cropped black hair with loose wisps, low brows, narrow eyes, one dark mouth, dusty flat colour. Cool, not flirty. **Tartakovsky:** extreme close-up against a tiny figure, hard cuts, one colour script per scene.
+- **One face, reused.** `masthead.FACE` is the only portrait; the other tabs crop into it (`masthead.cuts()`). It is an original drawing and must stay one: never trace a Nagel print or a real person.
+- **Every tab is a scene** with its own `--slab`, `--disc`, `--pop`, `--deep` and `--shade` in `style.css`: Book pale blue, Record dark red, Lab pale yellow, Story dusty pink, Dispatch cobalt.
+- **The masthead is data.** The black ridge is the book's curve, the yellow one SPY, on one scale; the walker stands on the last session. Keep the ridges honest.
+- **The curve is two flat colours** that meet at zero: teal above, red below, a bone line on top.
 
 **Colour means something** in figures: teal made money or passed, rose lost or breached, yellow is a watch, bone is a C. Scene colours are scenery and carry no verdict.
 
