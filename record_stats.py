@@ -196,9 +196,9 @@ def main():
             {"k": "Still below the peak", "v": pct(below), "m": "Distance from the high-water mark"},
         ],
         "discipline": [
-            {"k": "Weeks over the 20% cap", "v": "%d / %d" % (over, weeks), "m": "Single-name concentration"},
+            {"k": "Weeks past the 35% line", "v": "%d / %d" % (over, weeks), "m": "Largest single name, at the weekly close"},
             {"k": "Weeks carrying margin", "v": "%d / %d" % (margin, weeks), "m": "Stock value above net asset value"},
-            {"k": "Weeks fully inside every limit", "v": "%d / %d" % (clean, weeks), "m": "Cap held and reserve intact"},
+            {"k": "Weeks fully inside every limit", "v": "%d / %d" % (clean, weeks), "m": "Largest name under 25%, cash inside 2-20%"},
         ],
         "wins": [row(t, s) for t, s in wins],
         "losses": [row(t, s) for t, s in lost],

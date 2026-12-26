@@ -3222,7 +3222,7 @@
           "rule": "Inside the 2-20% band · back over it on the NIQ assignment · sat at 2.4% into the weekend"
         }
       ],
-      "note": "The NIQ $15 calls assigned overnight — the shares called away at the strike, the proceeds back in the account — and all three dials close clean: top name 16.4%, cash 18.8%, gross back to 0.90×. That is the wheel doing exactly what it is built to do, and it is the second week running that an assignment has repaired the reserve. It is also the second week running that the reserve was spent before the assignment arrived: cash ran to 2.4% and gross to 1.14× on Monday and Tuesday, into a new 500-share KEEL position and more PLTR, against money that had not settled. The grade is held down by SERV, where 200 shares were added at 4.87 to 4.90 into a name already 17% underwater. Averaging down a broken thesis is prohibited outright, no dial catches it, and it is the one thing here that was not rescued by an expiry. GRPN's calls were also rolled down from the $40 strike to $23 and $26, capping the recovery on a name 27% below cost. −2.6% on the week.",
+      "note": "The NIQ $15 calls assigned overnight — the shares called away at the strike, the proceeds back in the account — and all three dials close clean: top name 16.4%, cash 18.8%, gross back to 0.90×. That is the wheel doing exactly what it is built to do, and it is the second week running that an assignment has repaired the reserve. It is also the second week running that the reserve was spent before the assignment arrived: cash ran to 2.4% and gross to 1.14× on Monday and Tuesday, into a new KEEL position and more PLTR, against money that had not settled. The grade is held down by SERV, where shares were added at 4.87 to 4.90 into a name already 17% underwater. Averaging down a broken thesis is prohibited outright, no dial catches it, and it is the one thing here that was not rescued by an expiry. GRPN's calls were also rolled down from the $40 strike to $23 and $26, capping the recovery on a name 27% below cost. −2.6% on the week.",
       "score": 64.8,
       "components": [
         {
@@ -4739,8 +4739,8 @@
         "eyebrow": "The limits",
         "h": "Position limits and hard floors",
         "ul": [
-          "<b>Concentration</b> — no more than 20% of NAV in any single name. A hard limit, not a target.",
-          "<b>Liquidity</b> — a 10% cash floor at all times. Dry powder is a position, and it is the one that buys the dislocation.",
+          "<b>Concentration</b> — one name past 25% of net asset value is on watch. Past 35% is a breach. A limit, not a target.",
+          "<b>Liquidity</b> — cash between 2% and 20% of net asset value at every weekly close. Dry powder is a position, and it is the one that buys the dislocation.",
           "<b>Loss control</b> — stops marked before the order goes in, and honored. No averaging down a broken thesis.",
           "<b>Thesis</b> — every position carries one before it is sized. The typical trade runs entry, target, exit; investments are held outright and not collateralized."
         ]
@@ -4748,13 +4748,13 @@
       {
         "eyebrow": "Monitoring and escalation",
         "p": [
-          "Positions are marked daily; the limits are tested every Friday in the after-action. Three dials — concentration, cash floor, event exposure — each passed or breached, and the week is graded on discipline rather than on P&L alone. A green week with a breached limit still grades badly. Breaches are not quietly closed out: cash ran to 0.7% against a 10% floor in the week to Aug 14, and that sits in the permanent record next to the +3.2%."
+          "Positions are marked daily; the limits are tested every Friday in the after-action. Three dials — concentration, cash, event sleeve — each passed, on watch or breached, and the week is graded on discipline as well as on P&L. A green week with a breached limit loses points for it. Until September 2026 the lines were a 20% cap and a 10% cash floor; every card has since been rescored on the current ones. Breaches are not quietly closed out: cash ran to 0.7% against the 10% floor of the day in the week to Aug 14, and that sits in the permanent record next to the +3.2%."
         ]
       },
       {
         "eyebrow": "Why the limits exist",
         "p": [
-          "One oversized position gave back months of grinding. The per-name limit, the cash floor, and the stop discipline are scar tissue — written down so the lesson does not get paid for twice. Limits are set when the book is calm and enforced when it is not. That is the whole reason they are written down at all."
+          "One oversized position gave back months of grinding. The per-name limit, the cash band, and the stop discipline are scar tissue — written down so the lesson does not get paid for twice. Limits are set when the book is calm and enforced when it is not. That is the whole reason they are written down at all."
         ]
       },
       {
@@ -5544,9 +5544,9 @@
     ],
     "discipline": [
       {
-        "k": "Weeks over the 20% cap",
+        "k": "Weeks past the 35% line",
         "v": "35 / 62",
-        "m": "Single-name concentration"
+        "m": "Largest single name, at the weekly close"
       },
       {
         "k": "Weeks carrying margin",
@@ -5556,7 +5556,7 @@
       {
         "k": "Weeks fully inside every limit",
         "v": "3 / 62",
-        "m": "Cap held and reserve intact"
+        "m": "Largest name under 25%, cash inside 2-20%"
       }
     ],
     "wins": [

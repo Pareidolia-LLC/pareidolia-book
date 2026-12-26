@@ -2,7 +2,7 @@
 
 *A private book run under pattern recognition.*
 **Site:** https://pareidoliatrading.com · **Repo:** Pareidolia-LLC/pareidolia-book · **Owner:** Pareidolia LLC, est. Oct 2025
-**Status of this file:** corrected September 2026 from a second-model draft. The voice sections (§3, §5, §8–10) are that draft's, with its two self-contradictions fixed. §1–2, §4, §6–7 were rewritten against `build.py` and `data.json` and describe what is actually built. **The stylesheet was rebuilt from scratch in September 2026** — §2 describes that rebuild.
+**Status of this file:** corrected September 2026 from a second-model draft. The voice sections (§3, §5, §8–10) are that draft's, with its two self-contradictions fixed. §1–2, §4, §6–7 were rewritten against `build.py` and `data.json` and describe what is actually built. **The site was redesigned in December 2026** — §2 describes that build.
 
 ---
 
@@ -14,25 +14,29 @@ A public-facing private trading book. One operator. The site is the ledger, the 
 
 ## 2. Design system — what is actually there
 
-### 2.1 Frazetta and Tartakovsky, as finance bros
+### 2.1 The furnace
 
-Two references, built into the chrome. The brief was literal: how would those two make a book site if they worked a desk. A banker's palette underneath: ground `#0A101C`, panels `#101A2B` / `#16223A`, rule `#26344F`, ink `#E8ECF3`, bone `#F2EDE0`, one hot colour brass `#C9A227`, oxblood `#7A2530` for the rim light, outline `#05080F`, up `#3CC77E`, down `#E0484E`, steel blue `#5B9BD5` for a comparison line only.
+One low fire in a dark room. Three painters, each with one job.
 
-**FRAZETTA - the numbers are the heroes, and the light is warm.** Headline returns, dial values, the grade and the week grades are set in the display face (`--display`: Impact and its cousins) at poster size, with a hard dark drop and a warm bloom behind them. They are the muscle in the frame. `.wrap::after` carries the light: a warm bloom from the top-left (brass into burnt orange), an oxblood rim answering from the bottom-right, and the edges falling into shadow. `.wrap::before` is canvas grain - an inline SVG turbulence at 5% - so flat colour reads as painted. That is the only texture on the page; there is no scanline and no screen effect.
+- **Frazetta — the light.** Ground `#0C0706`, ember `#FF6B1A`, bone `#FFF1DC`, crimson shadow `#7A1408`. The masthead is a painted scene, not a banner.
+- **Tartakovsky — the shape.** One small figure against one enormous form. Everything slants the same way. Changing tab is a blade crossing the page, 460ms, no fades.
+- **Nagel — the cool plane.** Flat colour, no gradients on objects, and teal `#36CDB9` as the only cold thing in the room.
 
-**TARTAKOVSKY - angular blocks, thick outlines, hard cuts.** The masthead is a composition: a brass plane cut on the diagonal behind the identity block with a thick dark stroke on the same angle. Every window is a 2px keyline with a 26px chamfer on its top-right corner (a gradient in `::before`, so it survives the reveal clip). Every brass slab has a slanted edge - the key on the rail, the window titles, the grade's cut corner. Cards carry 3-4px top bars. Headings are the display face in bone with a hard dark drop, never a glow. Changing tab is one move with no overlay: the new panel is revealed in place by a single slanted wipe (`@keyframes slant`, a `clip-path` polygon sweeping left to right with the same slant as the slabs) while it slides in from the right with a slight smear, 440ms on the cut easing. The slab on the rail moves on the same clock. Nothing else animates on a tab change. Everything that enters elsewhere does so on twos; nothing fades.
+**The masthead is data.** `masthead.py` draws the near ridge from the book's curve and the far ridge from SPY, on one scale. The figure stands on the last session and the cliff is today. The sun has a face in it, because that is what the name means. Keep the face faint and keep the ridges honest.
 
-**Kept:** the tape, the keycaps, the concept switcher as a second tape (it crawls, stops under a pointer, focus or touch, and wraps to rows under reduced motion), the status line with its cursor, the stamped grade, the counted figures, the traced curve, the rastered heat.
+**Colour means something.** Teal made money or passed. Red `#FF4D66` lost or breached. Amber `#FFB23E` is a watch. Ember is the accent and the letter C. Grades run teal, amber, ember, red. Colour never carries a fact alone: there is always a sign, a word, or a notch.
 
-**Two traps for the next editor.** `.tag` is overloaded - masthead strapline and a badge inside a strategy card - so scope carefully. And `.fsview{display:none}` is what keeps each concept's sub-views apart; drop it and every view in all three concepts renders at once.
+**Type is whatever the reader already has.** Impact and its cousins for display, Bahnschrift/DIN for labels, Palatino/Iowan for reading, the system face for the rest. Nothing is set under 12px, and labels are in sentence case. No downloaded fonts.
+
+**Motion:** the tape (with a pause button), the blade, the stamped grade, the traced curve. Nothing hides content until a scroll. All of it stops under reduced motion.
+
+**Cut in this build, on purpose:** the fixed status bar (it said *live* on a page that updates weekly), the crawling concept keycaps (a moving target is not a button), scroll reveals, film grain, the four-week strip (every week is on one board now), and separate allocation, positions and thesis sections (one list now, each name opens to its case).
 
 ### 2.2 Layout
 
-- One HTML file, one request. ~780 KB with everything inline: CSS, JS, the `DATA` blob, and the Lab's datasets (Futuresight, the two scanners, roulette) (Concepts 01 to 06 and 08 to 10 are static markup: six archive pieces and three deck memos; 07 is the roulette wheel over `roulette.json`). No external fonts, images, scripts, or calls after load.
-- Five tabs, JS-driven (`data-panel` buttons showing `#panel-*` divs). Not anchor links. The tab digits are drawn by the function rail in JS - do not add number spans to the markup or they will double up.
-- Page padding `clamp(10px,1.2vw,18px)`, no content-column cap. Card grids use 1px gaps over the rule colour rather than per-card borders, so a grid reads as one ruled panel inside its window.
-- Prose stays serif at a real measure (16px/1.78, 68ch) wherever something is read rather than scanned - the weekly assessment, The Lab's theses, all of The Story.
-- Verified at 1265px and 375px: no horizontal overflow on any of the five tabs (The Dispatch verified at 1280px and 375px, Dec 2026).
+- One HTML file, about 320 KB, no outside requests. Parts live in `site/`; see README.
+- Five tabs with real addresses: `#record`, `#record/2026-12-18` for one week, `#lab/starbucks`, `#dispatch/settlement`. Back works. Digits 1 to 5 and the arrow keys work.
+- The masthead shrinks on every tab but The Book.
 
 ### 2.3 Banker formatting — non-negotiable
 
@@ -64,15 +68,14 @@ The redesign prototype's skeleton, kept when the paper skin was dropped. The fun
 
 | # | Tab | Panel | What it holds, in order |
 |---|---|---|---|
-| 01 | **The Book** | `book` | Three return tiles · return curve with timeline selector · book summary, concept of operations, risk posture (from `book`) · allocation bars · positions ledger · the three strategy cards **The Wheel / Forecast contracts / Outright** with control lines and the control framework |
-| 02 | **The Record** | `record` | **Weekly After-Action** (card + history strip of every week since inception) · Service Record (career ledger) · Between the After-Actions · Accolades · Failures · Discipline tally · Best closes · Worst closes · By name · Event sleeve by contract · How to read this |
-| 03 | **The Lab** | `ideation` | Thirteen concepts in chronological order, each a sub-tab: the 2022–23 archive, verbatim (**01 Investment Risk Management**, **02 Risk Management Final**, **03 Starbucks Banking Paper**, **04 Data Analytics for Risk Management**, **05 Insurance Operations Final**, **06 Market Overview**), **07 S&P Roulette** (random-draw benchmark, static constituent snapshot in `roulette.json`), three deck memos (**08 Systematized Capital Management**, **09 A Case for Forecast Events**, **10 Xbox Takeover**), then **11 Futuresight Index**, **12 Value Scanner**, **13 Quality Growth** |
+| 01 | **The Book** | `book` | Grade and three returns · the curve · posture and concept of operations (from `book`) · what it holds: weight bars with the 25% and 35% lines, each opening to its case, carry and exit (from `theses`) · how the book is run |
+| 02 | **The Record** | `record` | Jump links · weekly after-action · every week as a board · career ledger · right and wrong · where the money was made and lost · the engine and what one habit cost · year one |
+| 03 | **The Lab** | `ideation` | Six papers from 2022–23, verbatim, picked from a rack of covers |
 | 04 | **The Story** | `story` | Origin, intent, About me (the trading journey, rebuilt from the deck), contact (from `pages.story`, into `#story-blocks`) · doctrine — what we hold to be true, mental models, target set (from `pages.concepts`, into `#panel-concepts`, which is now a plain container, not a panel) · discipline blocks (from `pages.discipline`) · Mandate & Constraints (from `constraints`) |
 | 05 | **The Dispatch** | `dispatch` | Articles written by an AI model at the operator's prompt, drawn from the operator's own record (from `dispatch.json`, not `DATA`). Opens with the disclosure; every article carries a byline saying who wrote it and a *Drawn from* list. See README, "The Dispatch" |
 
-The former P&L, The Desk and The Mandate panels no longer exist; their sections moved as listed. `blocks()` in the JS still targets `booksummary`, `panel-concepts`, `page-discipline-inline` and now `story-blocks`. The curve redraws on activating `book`; the allocation bars animate on `book`; the Futuresight chart draws on `ideation`.
 
-**Weekly after-action conventions.** One card per Monday–Friday week, dated the week's last trading day. Solid chip = graded live that Friday. Dashed chip marked *rebuilt* = reconstructed after the fact from the trade record (`recon: true`), badged on the card and carrying a basis note. Three dials — position size (20% cap), cash buffer (10% floor), event sleeve. **The event dial is omitted entirely in weeks with no forecast trades.** In reconstructed weeks it is graded on what the sleeve returned (closes, win rate, profit factor), not on today's rules. Since Aug 24 2026 the sleeve is sanctioned for data collection and the dial reports it without scoring it.
+**Weekly after-action conventions.** One card per Monday–Friday week, dated the week's last trading day. Solid chip = graded live that Friday. Dashed chip marked *rebuilt* = reconstructed after the fact from the trade record (`recon: true`), badged on the card and carrying a basis note. Three dials — position size (25% watch, 35% breach), cash buffer (2–20% band), event sleeve. **The event dial is omitted entirely in weeks with no forecast trades.** In reconstructed weeks it is graded on what the sleeve returned (closes, win rate, profit factor), not on today's rules. Since Aug 24 2026 the sleeve is sanctioned for data collection and the dial reports it without scoring it.
 
 **Futuresight (Concept 11) rule:** no backtest, ever. The roster was chosen knowing what had happened; a historical curve would measure hindsight.
 
@@ -139,18 +142,9 @@ record      {accolades, failures, discipline:[{k,v,m}], wins, losses:[{t,d,s,v}]
 
 Weekly refresh touches only `data.json` (returns, positions, a new report, curve tail, book prose) plus `career_stats.py --write`. From Oct 16, 2026 the trailing-12M tile is no longer the since-inception figure; `build.py` checks it against the curve and refuses to build if it is stale. Schema detail and the settlement check live in `README.md`.
 
-### 6.2 Concept datasets — separate files, merged at build
+### 6.2 Concept datasets
 
-These are **not** in `DATA`. `build.py` reads them and embeds them for The Pipe.
-
-| File | Producer | Shape |
-|---|---|---|
-| `futuresight.json` | hand-maintained roster | `inception, basis, benchmarks, tierWeights, tierCounts, rosterCount, trackedCount, untracked, names:[{ticker,name,tier,factor,industry,weight,quote,track,role}]` |
-| `futuresight_prices.json` | `futuresight_fetch.py` | `asOf, builtAt, navSeries, tierSeries{core,growth,spec}, factorSeries{AI,DATA,DEF,ENERGY,IND,MED,RATES,SW}, benchSeries{SPY,QQQ}, names[...], factorCorr{keys,m,window}, coverage{priced,tracked,roster}, untracked, failed, basisSlipped` |
-| `valuescan.json` | `valuescan_sync.py` | `generatedAt, syncedAt, criteria, universeHits, zSafeCount, rows:[{rank,score,ticker,name,sector,industry,mcap,price,pb,ps,pe,fcfYield,roe,roic,de,currentRatio,revGrowth,divYield,chg52w,pctOffLow,insider,flags,fx,otc,...}]` |
-| `growthscan.json` | `growthscan_sync.py` | `generatedAt, syncedAt, profile, weights{Growth,Returns,Cash,Balance,Capital,Value,Neglect}, pillars[7], criteria, universeHits, rows:[{... epsCagr3y, fcfCagr3y, incRoic, fcfConversion, evEbitda, evFcf, forwardPe, analysts, insider, flags ...}]` |
-
-`build.py` prints what it merged: `built index.html (...) from data.json + futuresight (N priced) + valuescan (N names) + growthscan (N names)`. A missing file warns and renders that concept empty rather than failing the build.
+`futuresight*.json`, `valuescan.json`, `growthscan.json` and `roulette.json` are still committed but nothing reads them. The concepts they fed were cut on Dec 6, 2026.
 
 ## 7. Technical notes
 
@@ -158,11 +152,12 @@ These are **not** in `DATA`. `build.py` reads them and embeds them for The Pipe.
 - Deploy = `git push` → GitHub Pages serves `index.html` from the repo root (`CNAME` = pareidoliatrading.com).
 - `build.py` is standard-library Python. It refuses to build if `career.asOfLabel != asOf`.
 - Trade dumps and reconstruction working files live in `../data/`, outside the repo, because they contain dollars.
+- `guard.py` runs inside every build. It is the rule about silence on size, enforced. README, Security.
 - Local preview: `.claude/launch.json` serves the folder with `python -m http.server`. Do not verify from `file://` — it snapshots stale renders.
 
 ## 8. Do
 
-Preserve the voice. Fix cadence where it is off. Banker formatting everywhere. Every concept carries its limitation and its disclaimer. Anything visual is built in the DESK register — near-black, brass accent, square corners, mono for numbers and labels — and drops into EDITORIAL only where the thing is read rather than scanned. There is no second colourway to check against. Add rules in place in the one stylesheet; do not start an override layer, which is what made the last sheet unworkable. New content goes in one of the five tabs using the existing block/table patterns. Flag value traps, currency artefacts, and cyclical distortions — never quietly exclude them.
+Preserve the voice. Fix cadence where it is off. Banker formatting everywhere. Every concept carries its limitation and its disclaimer. Anything visual follows §2.1. Add rules in place in `site/style.css`; do not start an override layer. New content goes in one of the five tabs using the existing block/table patterns. Flag value traps, currency artefacts, and cyclical distortions — never quietly exclude them.
 
 ## 9. Do not
 

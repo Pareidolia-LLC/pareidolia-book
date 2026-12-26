@@ -1,0 +1,5 @@
+#!/bin/sh
+# Nothing private leaves this machine. Turn on once per clone:
+#   git config core.hooksPath .githooks
+PY=$(command -v python || command -v python3) || exit 0
+exec "$PY" guard.py

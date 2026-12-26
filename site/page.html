@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="__CSP__">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C0706">
+<title>Pareidolia</title>
+<meta name="description" content="A private book run under pattern recognition. Graded in public every week.">
+<meta property="og:title" content="Pareidolia">
+<meta property="og:site_name" content="Pareidolia">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pareidoliatrading.com/">
+<meta property="og:description" content="A private book run under pattern recognition. Graded in public every week.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0706'/%3E%3Ccircle cx='18' cy='13' r='10' fill='%23FF6B1A'/%3E%3Cpath d='M0 32V24l7-6 5 5 6-9 6 7 3-3v14z' fill='%23000'/%3E%3C/svg%3E">
+<style>__CSS__</style></head>
+<body data-tab="book">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="mast">
+  __ART__
+  <div class="mast-in">
+    <h1 class="mark">Pareidolia<span class="dot">.</span></h1>
+    <p class="strap">A private book run under pattern recognition.</p>
+    <p class="dated">Pareidolia LLC <span>Est. October 2025</span> <b>As of <time id="asof"></time></b></p>
+  </div>
+  <p class="artnote">The near ridge is this book’s return since October 2025. The far one is the S&amp;P 500. The cliff is today.</p>
+</header>
+<div class="tape" id="tape"><div class="tapeclip" aria-hidden="true"><div class="tapetrack" id="tapetrack"></div></div><button type="button" id="tapebtn" aria-pressed="false">Pause</button></div>
+<div class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" class="tab" role="tab" id="tab-book" aria-controls="panel-book" data-panel="book" aria-selected="true">The Book</button>
+  <button type="button" class="tab" role="tab" id="tab-record" aria-controls="panel-record" data-panel="record" aria-selected="false" tabindex="-1">The Record</button>
+  <button type="button" class="tab" role="tab" id="tab-ideation" aria-controls="panel-ideation" data-panel="ideation" aria-selected="false" tabindex="-1">The Lab</button>
+  <button type="button" class="tab" role="tab" id="tab-story" aria-controls="panel-story" data-panel="story" aria-selected="false" tabindex="-1">The Story</button>
+  <button type="button" class="tab" role="tab" id="tab-dispatch" aria-controls="panel-dispatch" data-panel="dispatch" aria-selected="false" tabindex="-1">The Dispatch</button>
+</div>
+<main id="main" tabindex="-1">
+<noscript><p class="nojs">The figures on this page are drawn by a script that ships inside it. Turn JavaScript on to read the book. Nothing is loaded from anywhere else.</p></noscript>
+
+<div class="panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+  <section class="board" aria-label="This week’s grade and headline returns">
+    <div class="lead" id="lead"></div>
+    <div class="heads" id="heads"></div>
+  </section>
+  <section aria-labelledby="h-curve">
+    <div class="hrow"><h2 id="h-curve">The curve</h2><div class="pills" id="tlviews" role="group" aria-label="Time range"></div></div>
+    <div class="chart"><canvas id="curve" role="img"></canvas><div class="ctip" id="ctip" aria-hidden="true"></div></div>
+    <div class="marks" id="marks" aria-live="polite"></div>
+  </section>
+  <div id="booksummary"></div>
+  <section aria-labelledby="h-hold">
+    <div class="hrow"><h2 id="h-hold">What it holds</h2><button type="button" class="btn" id="holdall">Open every case</button></div>
+    <p class="sub">Share of net asset value, largest first. Select a name for its case and the thing that would end it. The two marks on each bar are the 25% watch line and the 35% breach line.</p>
+    <div class="holds" id="holds"></div>
+    <p class="legend"><span><i class="k-dir"></i>Outright, held and not collateralized</span><span><i class="k-wheel"></i>Wheel, covered-call securities</span><span><i class="k-cash"></i>Cash</span></p>
+  </section>
+  <section aria-labelledby="h-run">
+    <h2 id="h-run">How the book is run</h2>
+    <div class="ways">
+      <article><h3>The Wheel</h3><p>The engine. We own liquid retail-momentum names and sell calls against them, laddering expiries and buying the contracts back cheap. Premium is the carry. The shares are collateral — they earn while they wait.</p></article>
+      <article><h3>Forecast contracts</h3><p>Short-dated, defined-risk positions on crypto ranges, FX fixings, index and commodity closes, across ForecastX and Kalshi. Wound down in August. It had carried most of the account's turnover and almost none of its P&amp;L. Reopened deliberately on Aug 24 to gather clean data for a systematic forecast strategy now under construction. Sized small and run for the record it produces, not for the return.</p></article>
+      <article><h3>Outright</h3><p>We take risk directly, and we take it rarely. These are investments, not trades. We hold them outright — no calls written against them. Thesis comes before size. We express conviction in the position and never talk it up after the fill.</p></article>
+    </div>
+    <p class="ctl"><b>Control framework</b> One name past 25% of net asset value is on watch. Past 35% is a breach. Cash stays between 2% and 20%. Stops are marked before entry, and drawdowns are cut rather than nursed. The limits are binding, not advisory — a breach goes into the weekly after-action whether or not the week made money.</p>
+  </section>
+</div>
+
+<div class="panel" id="panel-record" role="tabpanel" aria-labelledby="tab-record" hidden>
+  <nav class="jump" aria-label="On this page" id="recjump"></nav>
+  <section aria-labelledby="rch" id="s-week" data-jump="The week">
+    <div class="hrow"><h2 id="rch" tabindex="-1">Weekly after-action</h2>
+      <div class="stepper" role="group" aria-label="Change week"><button type="button" class="btn" id="wkprev">Earlier</button><button type="button" class="btn" id="wknext">Later</button><button type="button" class="btn" id="wknow">Latest</button></div></div>
+    <div id="card" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="h-heat" data-jump="Every week">
+    <h2 id="h-heat">Every week since inception</h2>
+    <p class="sub">Each block is one trading week: its grade and its return. Teal made money, red lost it, and the depth is how much. A notched corner means a limit was breached. A dashed edge means the card was rebuilt from the trade record afterwards. Select one to open it above.</p>
+    <div class="heat" id="heat" role="group" aria-label="Weeks. Use the arrow keys to move between them."></div>
+  </section>
+  <section aria-labelledby="h-career" data-jump="Career">
+    <h2 id="h-career">Every engagement, booked</h2>
+    <p class="sub" id="careersub"></p>
+    <div class="tiles" id="careerstats"></div>
+    <div class="lines" id="careerbuckets"></div>
+    <details class="fold"><summary>What the weekly grade doesn’t show</summary><ul class="points cols" id="careerinsights"></ul></details>
+    <details class="fold"><summary>How these are counted</summary><p class="note">Counted per realized closing execution across the full account history, brokerage-reported. Written yield is the exception: it counts the sale, not the close, because premium is charged the day a contract is sold. Earned yield is the same premium once the contract has been managed to its end — bought back, expired or assigned — so the gap between the two is what management cost: mostly rolls, since a call counts as newly written every time it is rewritten while only the net is ever earned. A name called away gives its option leg back here at zero and books the gain on the share leg instead, which is the wheel working, not the engine failing. Dollar figures are withheld by design — rates, ratios, and counts only.</p></details>
+  </section>
+  <section aria-labelledby="h-rw" data-jump="Right and wrong">
+    <h2 id="h-rw">What went right, what went wrong</h2>
+    <div class="versus"><div class="v-up"><h3>Right</h3><dl class="ledger" id="accolades"></dl></div><div class="v-down"><h3>Wrong</h3><dl class="ledger" id="failures"></dl></div></div>
+    <h3 class="gap">How often the limits held</h3>
+    <div class="tiles three" id="disc"></div>
+  </section>
+  <section aria-labelledby="h-where" data-jump="Where it came from">
+    <h2 id="h-where">Where the money was made and lost</h2>
+    <div class="pair">
+      <div><div class="hrow"><h3>Largest single closes</h3><div class="pills" id="xtog" role="group" aria-label="Best or worst closes"></div></div>
+        <div class="tw" tabindex="0" role="region" aria-label="Largest single closes"><table><thead><tr><th scope="col">Ticker</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col" class="r">Share of NAV</th></tr></thead><tbody id="xtbl"></tbody></table></div></div>
+      <div><div class="hrow"><h3>By name</h3><div class="pills" id="ntog" role="group" aria-label="Securities or event contracts"></div></div>
+        <div class="tw" tabindex="0" role="region" aria-label="Results by name"><table><thead><tr><th scope="col" id="nth0">Name</th><th scope="col" class="r">Closes</th><th scope="col" class="r">Win</th><th scope="col" class="r">Profit factor</th><th scope="col" class="r">Of gains</th><th scope="col" class="r">Of losses</th></tr></thead><tbody id="ntbl"></tbody></table></div></div>
+    </div>
+    <details class="fold"><summary>How to read this</summary><ul class="points" id="recnotes"></ul></details>
+  </section>
+  <section aria-labelledby="yctitle" data-jump="The engine">
+    <h2 id="yctitle"></h2>
+    <div class="tiles three" id="yieldctr"></div>
+    <details class="fold"><summary>How the yield is measured</summary><p class="note" id="ycnote"></p></details>
+    <h3 class="gap" id="rctitle"></h3>
+    <p class="sub" id="rclede"></p>
+    <div class="tiles" id="rulecost"></div>
+    <details class="fold"><summary>What this estimate can’t tell you</summary><p class="note" id="rccaveat"></p></details>
+  </section>
+  <section aria-labelledby="h-year" id="annualsec" data-jump="Year one" hidden>
+    <h2 id="h-year">Year one, graded</h2>
+    <div id="annual"></div>
+  </section>
+</div>
+
+<div class="panel" id="panel-ideation" role="tabpanel" aria-labelledby="tab-ideation" hidden>
+  <section aria-labelledby="h-lab">
+    <h2 id="h-lab">The Lab</h2>
+    <p class="sub">Six papers from 2022 and 2023, before there was a book. Reprinted word for word. Pick one off the rack.</p>
+    <div class="rack" id="rack" role="group" aria-label="Papers"></div>
+  </section>
+  __LAB__
+</div>
+
+<div class="panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story" hidden>
+  <div id="story-blocks"></div>
+  <div id="doctrine"></div>
+  <div id="discipline"></div>
+  <section class="read" aria-labelledby="con-title">
+    <div class="side"><p class="kick">Mandate &amp; constraints</p><h2 id="con-title"></h2></div>
+    <div class="main"><div class="con" id="con"></div><p class="note" id="connote"></p></div>
+  </section>
+</div>
+
+<div class="panel" id="panel-dispatch" role="tabpanel" aria-labelledby="tab-dispatch" hidden></div>
+</main>
+<footer>
+  <p>Figures are time-weighted returns and portfolio weights. Absolute balances, share counts, and dollar P&amp;L are withheld by design — transparent on performance, silent on size.</p>
+  <p class="legal">PAREIDOLIA LLC · PRIVATE BOOK · FOR REVIEW ONLY · NOT AN OFFERING OR SOLICITATION · PAST PERFORMANCE IS NOT INDICATIVE OF FUTURE RESULTS</p>
+  <p class="keys">Keys 1 to 5 switch tabs. No cookies, no trackers, nothing loaded from anyone else.</p>
+</footer>
+<script type="application/json" id="data">__DATA_JSON__</script>
+<script type="application/json" id="dispatch">__DISPATCH_JSON__</script>
+<script>__JS__</script>
+</body></html>

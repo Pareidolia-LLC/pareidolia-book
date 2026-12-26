@@ -1,2 +1,19 @@
 __pycache__/
 *.pyc
+*.tmp
+
+# Never public: broker pulls, statements, keys. guard.py refuses them as well.
+trades_*
+nav_series*
+*statement*
+.env
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+*.csv
+*.xls
+*.xlsx
+*.pdf
+.claude/settings.local.json

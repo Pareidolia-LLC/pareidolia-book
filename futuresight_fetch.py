@@ -20,7 +20,7 @@ curve would measure hindsight, not strategy.
 
 Usage:  python futuresight_fetch.py [--range 2y]
 """
-import json, os, sys, time, math, datetime
+import json, os, re, sys, time, math, datetime
 import urllib.request, urllib.error, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +29,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 CHART = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=1d"
 PAUSE = 0.35
 RETRIES = 3
+MAX_BYTES = 8 * 1024 * 1024
 
 
 def get_json(url):
@@ -36,7 +37,13 @@ def get_json(url):
     for attempt in range(RETRIES):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
-                return json.loads(r.read().decode("utf-8"))
+                # a redirect off the host, or a body with no end, is not a price feed
+                if urllib.parse.urlsplit(r.geturl())[:2] != ("https", "query1.finance.yahoo.com"):
+                    raise ValueError("redirected off the price host")
+                body = r.read(MAX_BYTES + 1)
+                if len(body) > MAX_BYTES:
+                    raise ValueError("response too large")
+                return json.loads(body.decode("utf-8"))
         except Exception as e:
             if attempt == RETRIES - 1:
                 raise
@@ -46,7 +53,7 @@ def get_json(url):
 
 def bars(ticker, rng):
     """-> (currency, {isodate: {'o':open,'c':close}}) using split/div-adjusted closes."""
-    d = get_json(CHART % (urllib.parse.quote(ticker), rng))
+    d = get_json(CHART % (urllib.parse.quote(ticker, safe=""), rng))
     res = (d or {}).get("chart", {}).get("result")
     if not res:
         raise ValueError("no chart data")
@@ -100,6 +107,8 @@ def main():
     rng = "2y"
     if "--range" in sys.argv:
         rng = sys.argv[sys.argv.index("--range") + 1]
+        if not re.fullmatch(r"\d{1,2}(d|mo|y)", rng):
+            sys.exit("--range takes 6mo, 2y and the like")
 
     roster = json.load(open(os.path.join(HERE, "futuresight.json"), encoding="utf-8"))
     incept = roster["inception"]

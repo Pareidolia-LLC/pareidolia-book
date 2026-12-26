@@ -7,8 +7,20 @@ Served by **GitHub Pages** from `index.html` at the repo root.
 ## How it works
 
 - **`data.json`** — the only file a refresh touches. Holds returns, the report card, positions, and the return curve.
-- **`build.py`** — reads `data.json`, injects it into the HTML template, writes **`index.html`**. No dependencies (standard library only).
-- **`index.html`** — the generated page. Do not edit by hand; it's overwritten by `build.py`.
+- **`site/`** — the page in parts: `page.html` (markup), `style.css`, `app.js`, `lab.html` (the six archive papers, verbatim).
+- **`masthead.py`** — draws the masthead from `curve`. The near ridge is the book, the far ridge is SPY, same scale. It redraws itself every refresh.
+- **`build.py`** — joins them into one **`index.html`** with no outside requests. Standard library only.
+- **`guard.py`** — decides whether the result may ship. See Security.
+- **`index.html`** — generated. Never edit it by hand.
+
+## Security
+
+Everything committed here is public twice: on GitHub, and at pareidoliatrading.com/<filename>.
+
+- **The page runs one script and one stylesheet**, each pinned by hash in a Content Security Policy that `build.py` writes. No outside connections, images, fonts, frames or forms. Trusted Types is on, so the script cannot turn a string into HTML even by mistake.
+- **`app.js` builds every node with `textContent`.** Data may carry only `<b>` and `<a href="https://…" target="_blank" rel="noopener">`; anything else is refused at build. Do not add `innerHTML`, `style="…"` attributes or `on…=` handlers: the browser will block them and the build will stop first. Set variable widths and colours with `vars(el, {"--w": …})`.
+- **`guard.py` refuses** share counts, dollar figures that are not strikes, balances, broker field names, unknown keys in `data.json`, account numbers, email addresses, keys and tokens, and any tracked `trades_*`, `nav_series*`, statement, spreadsheet or key file. If it stops you, fix the data. Do not loosen the rule to get a refresh out.
+- It also runs before each commit once the hook is on. Per clone: `git config core.hooksPath .githooks`. `python guard.py --selftest` proves the rules still catch what they are for.
 
 ## Manual refresh
 
@@ -19,34 +31,7 @@ git add -A && git commit -m "book: refresh $(date +%F)" && git push
 
 ## Layout
 
-**One width for the page.** The gutter is the measure: masthead, tab band,
-every panel, every table and every paragraph fill it, because that is simply
-what a block element does inside a full-width container. There is no opt-in
-class and no opt-out.
-
-This replaced an earlier arrangement where the sheet was capped at 1120px and
-anything wider had to escape it. That escape hatch accumulated into nine
-`.bleed` classes in the markup, a fifteen-selector list for the Ideation panel,
-a scrollbar-width measurement in JS to make the `vw` arithmetic land, and a set
-of exclusions for tables inside grids that broke when widened. Every ragged
-edge the site has had came from that arrangement, not from nine separate bugs.
-
-If you add a panel, a section or a table, it lands at the right width with no
-extra work. The things that should *not* be page width — the masthead tagline,
-grids like the holdings ledger and the winners/losers pair — are narrower
-because their container is, which is the correct reason.
-
-`build.py` refuses to write `index.html` if the old machinery reappears:
-
-- a `.bleed` opt-in back in the markup
-- the `--sbw` scrollbar measurement back in the JS
-- the sheet capped again
-- table cells being centred again
-
-That last one caught a live trap the first time the guard ran: the rule
-`thead th,tbody td,th.r,td.r{text-align:center}` was still in the stylesheet,
-overridden by specificity rather than removed, which is how centred figures
-survived as long as they did. It is deleted at source now.
+Every section spans the page between the same two gutters (`--pad`). There is no opt-in class for a wider one. Inside a section, anything meant to be read is held near 68 characters: `.read` puts the heading on the left and the text on the right, and long notes flow into columns (`.assess`). Checked at 375, 500, 1280 and 1920px with no sideways scroll.
 
 ### Table conventions
 
@@ -58,18 +43,18 @@ available. Header rule heavier than the body hairlines, no vertical rules.
 ## Ideation concepts
 
 The Ideation tab is a container, not a concept. Concepts run in **chronological order**, by
-the date each piece was written or opened, and each has its own entry in the `#cnav` switcher
-in `build.py`. A new concept is inserted by date and everything after it renumbers.
-Adding another means another `.cbtn` plus either a JSON-backed view or a static memo — never another tab.
+the date each piece was written or opened, and each has its own cover on the rack
+(`PAPERS` in `site/app.js`). A new concept is inserted by date and everything after it renumbers.
+Adding another means a cover in `PAPERS` plus an `<article class="read">` in `site/lab.html` — never another tab.
 
 | | Concept | Data file | Regenerated by |
 |---|---|---|---|
-| 01 | Investment Risk Management (Nov 27, 2022) | archive paper in `build.py` | nothing, verbatim |
-| 02 | Risk Management Final (Dec 7, 2022) | archive paper in `build.py` | nothing, verbatim |
-| 03 | Starbucks Banking Paper (Dec 10, 2022) | archive paper in `build.py` | nothing, verbatim |
-| 04 | Data Analytics for Risk Management (Apr 27, 2023) | archive paper in `build.py` | nothing, verbatim |
-| 05 | Insurance Operations Final (May 5, 2023) | archive paper in `build.py` | nothing, verbatim |
-| 06 | Market Overview (Aug 31, 2023) | archive brief in `build.py` | nothing, verbatim |
+| 01 | Investment Risk Management (Nov 27, 2022) | archive paper in `site/lab.html` | nothing, verbatim |
+| 02 | Risk Management Final (Dec 7, 2022) | archive paper in `site/lab.html` | nothing, verbatim |
+| 03 | Starbucks Banking Paper (Dec 10, 2022) | archive paper in `site/lab.html` | nothing, verbatim |
+| 04 | Data Analytics for Risk Management (Apr 27, 2023) | archive paper in `site/lab.html` | nothing, verbatim |
+| 05 | Insurance Operations Final (May 5, 2023) | archive paper in `site/lab.html` | nothing, verbatim |
+| 06 | Market Overview (Aug 31, 2023) | archive brief in `site/lab.html` | nothing, verbatim |
 
 The Lab holds the 2022-23 working papers and nothing else. Seven later concepts -
 S&P Roulette, Systematized Capital Management, A Case for Forecast Events, Xbox
@@ -100,7 +85,7 @@ Three checks, all cheap:
 
 If any check fails, re-pull after the close.
 
-**An assignment is not in the trade feed on the day it happens.** The Aug 14 NU assignment was missing from that afternoon's `YEAR_TO_DATE` pull entirely, showed up in the `DAYS_7` pull carrying `realized_pnl: 0`, and only settled into the feed days later with its true realized P&L of +$403.92. So in the week an assignment lands, the career ledger is understated — the close gets counted on the *following* refresh, not the current one. Do not read a flat career ledger as proof the assignment was immaterial.
+**An assignment is not in the trade feed on the day it happens.** The Aug 14 NU assignment was missing from that afternoon's `YEAR_TO_DATE` pull entirely, showed up in the `DAYS_7` pull carrying `realized_pnl: 0`, and only settled into the feed days later with its true realized P&L. So in the week an assignment lands, the career ledger is understated — the close gets counted on the *following* refresh, not the current one. Do not read a flat career ledger as proof the assignment was immaterial.
 
 **Nor is an expiring call.** Same lag, one venue over. A short call that expires worthless on the
 Friday first appears as a BUY at 0 carrying `realized_pnl: 0`, tagged `OCC`, stamped a few hours
@@ -253,7 +238,7 @@ was a third of its present size counts for what it was worth then. `career_stats
 execution falling on a day missing from `../data/nav_series.json`; 7 did as of Sep 26, all from
 before the series starts, and they are simply left out.
 
-## The annual after-action — once a year, above the week
+## The annual after-action — once a year, at the foot of The Record
 
 The book opened **Oct 16, 2025**, so every Oct 16 the Record tab carries two cards: the annual
 after-action first, the week's card below it as usual. `python annual_stats.py --write` generates it;
