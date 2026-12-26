@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdddPw+QZSx6TzAq+xyWWuIMd42/IAfTVn/SPvV+N5I='; style-src 'sha256-W0EmXeVJPfMS8frS5vcfiY/T4oMdIaffl3tQnMRVZmA='; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDmddb+qMqZMEgD7KTrv2PPWUWdX3udK2Jk6QIGSBac='; style-src 'sha256-W0EmXeVJPfMS8frS5vcfiY/T4oMdIaffl3tQnMRVZmA='; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -574,7 +574,7 @@ footer{padding:26px var(--pad) 40px; border-top:6px solid var(--slab); backgroun
 
 <div class="panel" id="panel-dispatch" role="tabpanel" aria-labelledby="tab-dispatch" hidden></div>
 </main>
-<div class="blade" id="blade" aria-hidden="true"><svg viewBox="140 398 500 150" preserveAspectRatio="xMidYMid slice" focusable="false"><use href="#face" width="800" height="1000"/></svg></div>
+<div class="blade" id="blade" aria-hidden="true"><svg viewBox="130 402 520 172" preserveAspectRatio="xMidYMid slice" focusable="false"><use href="#face" width="800" height="1000"/></svg></div>
 <footer>
   <p>Figures are time-weighted returns and portfolio weights. Absolute balances, share counts, and dollar P&amp;L are withheld by design — transparent on performance, silent on size.</p>
   <p class="legal">PAREIDOLIA LLC · PRIVATE BOOK · FOR REVIEW ONLY · NOT AN OFFERING OR SOLICITATION · PAST PERFORMANCE IS NOT INDICATIVE OF FUTURE RESULTS</p>
@@ -927,7 +927,7 @@ document.addEventListener("keydown",e=>{ if(e.metaKey||e.ctrlKey||e.altKey||/^(i
 
 /* ---- a newer edition? Pages caches the page for ten minutes ---- */
 (function(){
-  const BUILD="efccbb8c6866"; if(!/^https?:$/.test(location.protocol)) return;
+  const BUILD="bc004b07dd6e"; if(!/^https?:$/.test(location.protocol)) return;
   fetch("version.json?t="+Date.now(),{cache:"no-store",credentials:"omit"}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!/^[0-9a-f]{12}$/.test(j.build)||j.build===BUILD) return;
     const again=()=>location.replace(location.pathname+"?v="+j.build+location.hash);
