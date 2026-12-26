@@ -1,21 +1,21 @@
 {
-  "asOf": "Dec 18, 2026",
+  "asOf": "Dec 24, 2026",
   "curveLabel": "Time-weighted · Since inception, Oct 2025",
   "returns": [
     {
       "k": "Return · YTD 2026",
-      "v": -9.81,
+      "v": -8.04,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Trailing 12M",
-      "v": -9.95,
+      "v": -10.12,
       "m": "Time-weighted, net"
     },
     {
       "k": "Return · Last 7 Days",
-      "v": 7.98,
-      "m": "Flat to Wednesday; PLTR took Thursday and Friday"
+      "v": 1.96,
+      "m": "Four sessions; all six names higher, energy the most"
     }
   ],
   "reports": [
@@ -752,7 +752,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 1 contracts · OWL."
+        "Calls written or rolled on 3 contracts · OWL."
       ],
       "watch": [
         "Book down 0.38% on the week.",
@@ -898,7 +898,7 @@
       ],
       "wins": [
         "Book up 3.89% on the week.",
-        "Calls written or rolled on 4 contracts · OWL."
+        "Calls written or rolled on 6 contracts · OWL."
       ],
       "watch": [
         "OWL at 44.3% of net asset value, past the 35% line."
@@ -971,7 +971,7 @@
       ],
       "wins": [
         "Book up 1.94% on the week.",
-        "Calls written or rolled on 4 contracts · CMA, OWL, PR."
+        "Calls written or rolled on 6 contracts · CMA, OWL, PR."
       ],
       "watch": [
         "CMA at 47.3% of net asset value, past the 35% line.",
@@ -1118,7 +1118,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 2 contracts · OWL, PR."
+        "Calls written or rolled on 5 contracts · OWL, PR."
       ],
       "watch": [
         "Book down 4.85% on the week.",
@@ -1192,7 +1192,7 @@
       ],
       "wins": [
         "Book up 0.46% on the week.",
-        "Calls written or rolled on 2 contracts · OWL."
+        "Calls written or rolled on 6 contracts · OWL."
       ],
       "watch": [
         "FITB at 36.9% of net asset value, past the 35% line.",
@@ -1268,7 +1268,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 9 contracts · NXE, OWL."
+        "Calls written or rolled on 10 contracts · NXE, OWL."
       ],
       "watch": [
         "Book down 1.36% on the week.",
@@ -1403,7 +1403,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 41 contracts · ABCL, OWL, RDW, SRPT."
+        "Calls written or rolled on 78 contracts · ABCL, OWL, RDW, SRPT."
       ],
       "watch": [
         "Book down 0.56% on the week.",
@@ -1479,7 +1479,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 17 contracts · OWL."
+        "Calls written or rolled on 38 contracts · OWL."
       ],
       "watch": [
         "Book down 4.12% on the week.",
@@ -1554,7 +1554,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 12 contracts · OWL, SRPT.",
+        "Calls written or rolled on 62 contracts · OWL, SRPT.",
         "Concentration coming down, 88.5% to 82.9%."
       ],
       "watch": [
@@ -1783,7 +1783,7 @@
       ],
       "wins": [
         "Book up 0.61% on the week.",
-        "Calls written or rolled on 3 contracts · OWL.",
+        "Calls written or rolled on 4 contracts · OWL.",
         "Concentration coming down, 82.6% to 79.6%."
       ],
       "watch": [
@@ -1858,7 +1858,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 13 contracts · OWL."
+        "Calls written or rolled on 14 contracts · OWL."
       ],
       "watch": [
         "Book down 3.88% on the week.",
@@ -1934,7 +1934,7 @@
       ],
       "wins": [
         "Book up 10.16% on the week.",
-        "Calls written or rolled on 8 contracts · OWL."
+        "Calls written or rolled on 11 contracts · OWL."
       ],
       "watch": [
         "OWL at 86.4% of net asset value, past the 35% line.",
@@ -2162,7 +2162,7 @@
       ],
       "wins": [
         "Book up 1.34% on the week.",
-        "Calls written or rolled on 7 contracts · OWL."
+        "Calls written or rolled on 9 contracts · OWL."
       ],
       "watch": [
         "OWL at 89.0% of net asset value, past the 35% line.",
@@ -2392,7 +2392,7 @@
       ],
       "wins": [
         "Book up 1.50% on the week.",
-        "Calls written or rolled on 4 contracts · OWL.",
+        "Calls written or rolled on 10 contracts · OWL.",
         "Concentration coming down, 86.0% to 76.8%."
       ],
       "watch": [
@@ -2544,7 +2544,7 @@
       ],
       "wins": [
         "Book up 0.63% on the week.",
-        "Calls written or rolled on 6 contracts · OWL, SRPT."
+        "Calls written or rolled on 7 contracts · OWL, SRPT."
       ],
       "watch": [
         "OWL at 84.0% of net asset value, past the 35% line.",
@@ -2694,7 +2694,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 7 contracts · OWL.",
+        "Calls written or rolled on 11 contracts · OWL.",
         "Concentration coming down, 81.6% to 78.1%."
       ],
       "watch": [
@@ -2772,7 +2772,7 @@
       ],
       "wins": [
         "Book up 2.92% on the week.",
-        "Calls written or rolled on 14 contracts · OWL.",
+        "Calls written or rolled on 24 contracts · OWL.",
         "Concentration coming down, 78.1% to 26.3%."
       ],
       "watch": [
@@ -2843,7 +2843,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 19 contracts · BBAI, GRPN, KEY, NU, OWL."
+        "Calls written or rolled on 22 contracts · BBAI, GRPN, KEY, NU, OWL."
       ],
       "watch": [
         "Book down 3.49% on the week.",
@@ -2915,7 +2915,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 6 contracts · BBAI, GRPN, SERV.",
+        "Calls written or rolled on 7 contracts · BBAI, GRPN, SERV.",
         "Concentration coming down, 33.4% to 31.0%.",
         "Cash at 17.6%, inside the 2-20% band."
       ],
@@ -2988,7 +2988,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 6 contracts · GRPN, KVYO, SERV, TOST.",
+        "Calls written or rolled on 8 contracts · GRPN, KVYO, SERV, TOST.",
         "Cash at 14.4%, inside the 2-20% band."
       ],
       "watch": [
@@ -3061,7 +3061,7 @@
       ],
       "wins": [
         "Book up 0.10% on the week.",
-        "Calls written or rolled on 4 contracts · NU, SRPT, TOST."
+        "Calls written or rolled on 5 contracts · NU, SRPT, TOST."
       ],
       "watch": [
         "SRPT at 28.2% of net asset value, inside the 25-35% watch band."
@@ -3131,7 +3131,7 @@
       ],
       "wins": [
         "Book up 3.11% on the week.",
-        "Calls written or rolled on 12 contracts · BBAI, NIQ, NU, SRPT.",
+        "Calls written or rolled on 13 contracts · BBAI, NIQ, NU, SRPT.",
         "Top name GRPN at 18.4%, inside the 25% line.",
         "Concentration coming down, 28.2% to 18.4%."
       ],
@@ -3192,7 +3192,7 @@
       ],
       "wins": [
         "Book up 3.22% on the week.",
-        "Calls written or rolled on 11 contracts · BBAI, NIQ, NU, SERV, XNDU.",
+        "Calls written or rolled on 12 contracts · BBAI, NIQ, NU, SERV, XNDU.",
         "Top name NIQ at 18.6%, inside the 25% line.",
         "Cash at 16.7%, inside the 2-20% band."
       ],
@@ -3251,7 +3251,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 13 contracts · BBAI, GRPN, KEEL, KVYO, SERV.",
+        "Calls written or rolled on 22 contracts · BBAI, GRPN, KEEL, KVYO, SERV.",
         "Top name PLTR at 16.4%, inside the 25% line.",
         "Concentration coming down, 18.6% to 16.4%.",
         "Cash at 18.8%, inside the 2-20% band."
@@ -3324,7 +3324,7 @@
       ],
       "wins": [
         "Book up 1.56% on the week.",
-        "Calls written or rolled on 7 contracts · BBAI, KEEL, KVYO, SERV, XNDU.",
+        "Calls written or rolled on 20 contracts · BBAI, KEEL, KVYO, SERV, XNDU.",
         "Top name PLTR at 19.1%, inside the 25% line.",
         "Event sleeve +0.20% of net asset value on 3.1% staked."
       ],
@@ -3472,7 +3472,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 12 contracts · BBAI, HUN, KEEL, SERV, XNDU.",
+        "Calls written or rolled on 20 contracts · BBAI, HUN, KEEL, SERV, XNDU.",
         "Top name SPCX at 18.7%, inside the 25% line.",
         "Event sleeve +0.20% of net asset value on 2.1% staked."
       ],
@@ -3547,7 +3547,7 @@
       ],
       "wins": [
         "Book up 1.34% on the week.",
-        "Calls written or rolled on 7 contracts · BBAI, GRPN, KVYO, SERV, XNDU.",
+        "Calls written or rolled on 25 contracts · BBAI, GRPN, KVYO, SERV, XNDU.",
         "Top name SPCX at 18.8%, inside the 25% line.",
         "Cash at 8.8%, inside the 2-20% band."
       ],
@@ -3616,7 +3616,7 @@
         }
       ],
       "wins": [
-        "Calls written or rolled on 9 contracts · ACTG, BBAI, HUN, SERV, XNDU.",
+        "Calls written or rolled on 16 contracts · ACTG, BBAI, HUN, SERV, XNDU.",
         "Top name SPCX at 20.9%, inside the 25% line.",
         "Event sleeve +0.10% of net asset value on 0.1% staked."
       ],
@@ -3694,7 +3694,7 @@
       ],
       "wins": [
         "Book up 1.04% on the week.",
-        "Calls written or rolled on 5 contracts · SERV, XNDU.",
+        "Calls written or rolled on 9 contracts · SERV, XNDU.",
         "Top name SPCX at 22.2%, inside the 25% line.",
         "Event sleeve +0.30% of net asset value on 1.1% staked."
       ],
@@ -3854,7 +3854,7 @@
     {
       "w": "Oct 23",
       "weekLabel": "Week of Oct 19 – Oct 23, 2026",
-      "grade": "B−",
+      "grade": "C+",
       "weekRet": 1.96,
       "dials": [
         {
@@ -3871,13 +3871,13 @@
         },
         {
           "key": "Dial 3 · Event sleeve",
-          "state": "warn",
-          "value": "pending · 1,200 staked",
-          "rule": "Graded on what the sleeve returned · 1,200 contracts at 2.2% of NAV across three roots, none booked · 600 JPUSD, a ninth week on the banned root · 500 AXXTX on one Texas Senate race, held as both a put and a call · 100 CFXRP"
+          "state": "fail",
+          "value": "drag · pf 0.63",
+          "rule": "Graded on what the sleeve returned · 1,200 contracts bought at 2.2% of NAV · 600 JPUSD split evenly, 300 paid and 300 worthless · 100 CFXRP paid · net −0.4% of NAV · 500 AXXTX still open that Friday, booked in the week of Nov 6"
         }
       ],
-      "note": "The engine came back on, and it came back on in the wrong places. Three calls were written — one on PR at a single cent, two on CRGY at 0.05 and 0.12 — for 0.06% of net asset value in premium, the smallest written week on the record that is not a zero. The PR contract is already the argument against itself: sold for a cent on Tuesday, it is marked at 0.19 by Friday because the stock ran nearly nine per cent, so a position that collected one dollar of premium has given up eighteen on the option leg. This card has called the cent-premium habit a fault four times since August. It is still a fault.\n\nWhere the calls went matters more than that they went. PR and CRGY are the two smallest equity holdings in the book at 8.1% and 8.7% of net asset value. PLTR at 34.4% and SPCX at 30.4% — 64.7% of the book between them — carry nothing. The engine was switched back on everywhere except where the risk actually is, which is the same shape as writing a cent: it produces the appearance of the wheel running without the substance of it.\n\nThe week itself was good. The book returned 1.96% and five of six names finished higher — PR up 8.9%, PLTR 8.7%, CRGY 7.0%, XOM and SPCX three and a half each. The exception is BHF, down 7.1% against carry, and it was added to on Tuesday below its average cost. That is the fourth add to a position that has not worked since it was opened, and it is the pattern the career ledger has named as the standing leak for a year.\n\nConcentration moved the wrong way again. PLTR went from 32.9% to 34.4% of net asset value, which leaves it six tenths of a point from the 35% line where the dial stops calling it a watch and starts calling it a breach. There is also a concentration the dial cannot see: XOM, CRGY and PR are 28.4% of the book across three names and all three are energy. No single-name limit is touched by that and it is still one position wearing three tickets. Cash closed at 0.2%, the second-thinnest reading of the record and a fifth straight week outside the 2-20% band, counting both directions.\n\nThe sleeve nearly tripled: 1,200 contracts across three roots for about 2.2% of net asset value, against 0.8% a week ago, and none of it booked. Six hundred of those are JPUSD at 0.68 to 0.76, which makes nine straight weeks on the root the forecast engine bans — every week since the sleeve reopened in August. The larger development is AXXTX: five hundred contracts bought through Friday on a single Texas Senate race, now the sleeve's biggest commitment to one event. The book holds both a Talarico put and a Paxton call in it. Those are not two positions, they are one view written twice — the put pays if Talarico loses, the call pays if Paxton wins — so the sleeve is not diversified across that race, it is doubled into it.\n\nLast week's JPUSD has booked: two tickets paid at one and the 0.86 settled worthless, for +0.1% of net asset value at a 1.46 profit factor, which moved the Oct 16 card from a D− to a D.\n\nOne figure on this page will look wrong and is not. Year-to-date reads −3.38% and improving; trailing twelve months reads −6.94% and got worse this week despite the book gaining 1.96%. Both are correct. The rolling year has just started shedding late October 2025, which was the strongest stretch this account has had — the week of Oct 24, 2025 alone was worth three per cent — and as those sessions age out of the window the trailing figure will keep deteriorating on its own. That is arithmetic about the past, not information about the present, and the weekly cards are where the present is.",
-      "score": 67.7,
+      "note": "The engine came back on, and it came back on in the wrong places. Three calls were written — one on PR at a single cent, two on CRGY at 0.05 and 0.12 — for 0.06% of net asset value in premium, the smallest written week on the record that is not a zero. The PR contract is already the argument against itself: sold for a cent on Tuesday, it is marked at 0.19 by Friday because the stock ran nearly nine per cent, so a position that collected one dollar of premium has given up eighteen on the option leg. This card has called the cent-premium habit a fault four times since August. It is still a fault.\n\nWhere the calls went matters more than that they went. PR and CRGY are the two smallest equity holdings in the book at 8.1% and 8.7% of net asset value. PLTR at 34.4% and SPCX at 30.4% — 64.7% of the book between them — carry nothing. The engine was switched back on everywhere except where the risk actually is, which is the same shape as writing a cent: it produces the appearance of the wheel running without the substance of it.\n\nThe week itself was good. The book returned 1.96% and five of six names finished higher — PR up 8.9%, PLTR 8.7%, CRGY 7.0%, XOM and SPCX three and a half each. The exception is BHF, down 7.1% against carry, and it was added to on Tuesday below its average cost. That is the fourth add to a position that has not worked since it was opened, and it is the pattern the career ledger has named as the standing leak for a year.\n\nConcentration moved the wrong way again. PLTR went from 32.9% to 34.4% of net asset value, which leaves it six tenths of a point from the 35% line where the dial stops calling it a watch and starts calling it a breach. There is also a concentration the dial cannot see: XOM, CRGY and PR are 28.4% of the book across three names and all three are energy. No single-name limit is touched by that and it is still one position wearing three tickets. Cash closed at 0.2%, the second-thinnest reading of the record and a fifth straight week outside the 2-20% band, counting both directions.\n\nThe sleeve nearly tripled: 1,200 contracts across three roots for about 2.2% of net asset value, against 0.8% a week ago. What settled that week has since booked, and it lost: half the JPUSD paid and half went to zero, the XRP contracts paid, and the week came to −0.4% of net asset value. The Senate contracts were still open and are counted on the card where they settled. Six hundred of those are JPUSD at 0.68 to 0.76, which makes nine straight weeks on the root the forecast engine bans — every week since the sleeve reopened in August. The larger development is AXXTX: five hundred contracts bought through Friday on a single Texas Senate race, now the sleeve's biggest commitment to one event. The book holds both a Talarico put and a Paxton call in it. Those are not two positions, they are one view written twice — the put pays if Talarico loses, the call pays if Paxton wins — so the sleeve is not diversified across that race, it is doubled into it.\n\nLast week's JPUSD has booked: two tickets paid at one and the 0.86 settled worthless, for +0.1% of net asset value at a 1.46 profit factor, which moved the Oct 16 card from a D− to a D.\n\nOne figure on this page will look wrong and is not. Year-to-date reads −3.38% and improving; trailing twelve months reads −6.94% and got worse this week despite the book gaining 1.96%. Both are correct. The rolling year has just started shedding late October 2025, which was the strongest stretch this account has had — the week of Oct 24, 2025 alone was worth three per cent — and as those sessions age out of the window the trailing figure will keep deteriorating on its own. That is arithmetic about the past, not information about the present, and the weekly cards are where the present is.",
+      "score": 64.8,
       "writtenYield": 0.06,
       "earnedYield": 0.0,
       "components": [
@@ -3904,6 +3904,12 @@
           "pts": 6.0,
           "max": 10,
           "score": 60
+        },
+        {
+          "k": "Event sleeve",
+          "pts": 0.5,
+          "max": 5,
+          "score": 10
         }
       ],
       "wins": [
@@ -3912,7 +3918,8 @@
       ],
       "watch": [
         "PLTR at 34.4% of net asset value, inside the 25-35% watch band.",
-        "Cash at 0.2%, under the 2% floor - nothing to deploy."
+        "Cash at 0.2%, under the 2% floor - nothing to deploy.",
+        "Event sleeve −0.40% of net asset value on 2.2% staked."
       ],
       "next": [
         "Leave a little dry powder at the close; 2% is the floor, not a target."
@@ -3938,13 +3945,13 @@
         },
         {
           "key": "Dial 3 · Event sleeve",
-          "state": "warn",
-          "value": "pending · 250 staked",
-          "rule": "Graded on what the sleeve returned · 250 contracts at 0.4% of NAV, the smallest week since it reopened · 100 JPUSD, a tenth week on the banned root · 150 added to AXXTX, now 750 contracts across two legs of a three-name market · settlements unbooked"
+          "state": "fail",
+          "value": "drag · pf 0.08",
+          "rule": "Graded on what the sleeve returned · 250 contracts at 0.4% of NAV, the smallest week since Sep 25 · 100 INNKI held since Oct 1 expired worthless · 100 JPUSD, a tenth week on the banned root · net −0.3% of NAV · AXXTX, now 750 contracts, still open"
         }
       ],
-      "note": "The two biggest names did all the damage, and neither of them was covered. The book gave back 4.77% over the week, almost all of it on Thursday and Friday, and the whole of that move sits in PLTR and SPCX — 62.9% of net asset value between them, carrying no calls. SPCX is 4.6% under its carry and PLTR has gone from 8.7% ahead to 1.4% ahead in five sessions. Nothing was trimmed into the strength that preceded it, so the concentration that earned the gain also handed it back. That is the week in one line, and it is the same line as the week of Oct 16. Everything small worked. XOM is 5.7% ahead, CRGY 10.3%, PR 11.1%, and the two wheel names are the only ones carrying calls. But no call was written or rolled anywhere this week: the engine has been idle for five sessions, and the three contracts it did write the week before are the argument against the habit rather than for it. The PR 30 sold for a single cent is marked at 0.14 after the stock ran again, and the CRGY 16s sold at 0.05 and 0.12 are marked at 0.14. Earlier cards called that a strike-selection fault. It is not: those were market orders into a wide book, and a market order on a thin contract fills at the bid, which on PR is a cent. Across the whole record 250 of 308 writes have gone out at market — 81% of them — and they average $49 of premium a contract against $85 on the 29 limit fills. The fix is the order type, not the strike. Cash closed at 0.08% of net asset value, the thinnest week in the record, with stock at 99.1%. The book is off margin, which is the only thing keeping this dial off a breach, but there is nothing to deploy, nothing to absorb a shock, and no reserve to write against. Six straight weeks now outside the 2-20% band, counting both directions. The forecast sleeve had its smallest week since it reopened: 250 contracts for about 0.4% of net asset value. A hundred of those were JPUSD, a tenth week on a root the engine itself bans, and 150 went into AXXTX. That position now stands at 750 contracts across two legs of a three-name market — Talarico NO and Paxton YES — which is one view expressed twice rather than a hedge. With Cornyn out of the race the two legs pay on nearly the same outcome, and the pair cost about 0.38 a contract against a market marking Paxton near 0.32. The position needs Paxton above roughly 38% to clear, risks 0.94% of net asset value and pays 1.55% if it lands. The thesis is that a two-to-three point polling deficit is not a 68-32 race; the counter is that a late polling lead usually is worth about that much, unless Texas polling carries its historical understatement of Republican turnout. The flag here is not the structure, it is that the broader leg is the cheaper one and holds the smaller size. Friday's INNKI and JPUSD settlements have not booked their outcomes yet, so the sleeve's figure for the week is left blank rather than guessed.",
-      "score": 39.7,
+      "note": "The two biggest names did all the damage, and neither of them was covered. The book gave back 4.77% over the week, almost all of it on Thursday and Friday, and the whole of that move sits in PLTR and SPCX — 62.9% of net asset value between them, carrying no calls. SPCX is 4.6% under its carry and PLTR has gone from 8.7% ahead to 1.4% ahead in five sessions. Nothing was trimmed into the strength that preceded it, so the concentration that earned the gain also handed it back. That is the week in one line, and it is the same line as the week of Oct 16. Everything small worked. XOM is 5.7% ahead, CRGY 10.3%, PR 11.1%, and the two wheel names are the only ones carrying calls. But no call was written or rolled anywhere this week: the engine has been idle for five sessions, and the three contracts it did write the week before are the argument against the habit rather than for it. The PR 30 sold for a single cent is marked at 0.14 after the stock ran again, and the CRGY 16s sold at 0.05 and 0.12 are marked at 0.14. Earlier cards called that a strike-selection fault. It is not: those were market orders into a wide book, and a market order on a thin contract fills at the bid, which on PR is a cent. Across the whole record 250 of 308 writes have gone out at market — 81% of them — and they average $49 of premium a contract against $85 on the 29 limit fills. The fix is the order type, not the strike. Cash closed at 0.08% of net asset value, the thinnest week in the record, with stock at 99.1%. The book is off margin, which is the only thing keeping this dial off a breach, but there is nothing to deploy, nothing to absorb a shock, and no reserve to write against. Six straight weeks now outside the 2-20% band, counting both directions. The forecast sleeve had its smallest week since it reopened: 250 contracts for about 0.4% of net asset value. A hundred of those were JPUSD, a tenth week on a root the engine itself bans, and 150 went into AXXTX. That position now stands at 750 contracts across two legs of a three-name market — Talarico NO and Paxton YES — which is one view expressed twice rather than a hedge. With Cornyn out of the race the two legs pay on nearly the same outcome, and the pair cost about 0.38 a contract against a market marking Paxton near 0.32. The position needs Paxton above roughly 38% to clear, risks 0.94% of net asset value and pays 1.55% if it lands. The thesis is that a two-to-three point polling deficit is not a 68-32 race; the counter is that a late polling lead usually is worth about that much, unless Texas polling carries its historical understatement of Republican turnout. The flag here is not the structure, it is that the broader leg is the cheaper one and holds the smaller size. Friday's settlements have since booked: the INNKI contracts held since Oct 1 expired worthless, 25 of the JPUSD went with them, and the week came to −0.3% of net asset value.",
+      "score": 38.7,
       "writtenYield": 0.0,
       "earnedYield": 0.0,
       "components": [
@@ -3971,6 +3978,12 @@
           "pts": 6.0,
           "max": 10,
           "score": 60
+        },
+        {
+          "k": "Event sleeve",
+          "pts": 1.0,
+          "max": 5,
+          "score": 20
         }
       ],
       "wins": [],
@@ -4129,7 +4142,7 @@
     {
       "w": "Nov 20",
       "weekLabel": "Week of Nov 16 – Nov 20, 2026",
-      "grade": "F",
+      "grade": "D−",
       "weekRet": -10.17,
       "dials": [
         {
@@ -4152,9 +4165,9 @@
         }
       ],
       "note": "The second worst week in the record, and the account is now further from its high-water mark than it has ever been. The book lost 10.17%, finishing at 25,358 against 28,230 the Friday before, with 4.78% of the fall coming on Friday alone. Measured from the peak of October last year the drawdown is 30.2%, past the 28.7% set a fortnight ago. Over four weeks the account is down 19.6%, from 31,558 on Oct 23 to 25,358 now, and three of the four worst weeks in the record have happened inside that month. Nothing was spared. PLTR fell 11.9% and is 19.8% under its carry, the deepest hole any live position has been in since OWL. CRGY fell the same 11.9% and sits 17.9% under. PR lost 8.3%, BHF 7.0%, XOM 5.4%, SPCX 4.9%. SPCX is now the largest name at 32.9% with PLTR at 31.3%, which is 64.2% of the book in two positions that fell together — the weights barely moved because everything moved at once, and that is what concentration does in both directions. The book is now completely uncovered. The CRGY 16 and the PR 30 expired worthless on Friday, so their premium is kept in full, and there is no call written anywhere against the position book for the first time in months. The premium involved was pennies, which is the argument this card has been making for weeks, but the coverage is now zero rather than token. Those two expiries were the only fills of the week. No share was bought or sold, no call written, no event contract touched — a second consecutive quiet week. Last week that restraint was the right answer to a bounce; this week the same restraint meant riding the whole fall down. The difference between the two is not discipline, it is that there was nothing to act with: cash has sat at 0.2% of net asset value and has not moved a cent in three weeks, a ninth consecutive week outside the 2-20% band. A book with no reserve cannot trim into strength or buy into weakness; it can only hold on and report what happened to it. That is this card.",
-      "score": 34.7,
+      "score": 37.8,
       "writtenYield": 0.0,
-      "earnedYield": 0.0,
+      "earnedYield": 0.07,
       "components": [
         {
           "k": "Performance",
@@ -4164,9 +4177,9 @@
         },
         {
           "k": "Wheel execution",
-          "pts": 10.0,
+          "pts": 12.9,
           "max": 25,
-          "score": 40
+          "score": 52
         },
         {
           "k": "Risk craft",
@@ -4184,12 +4197,10 @@
       "wins": [],
       "watch": [
         "Book down 10.17% on the week.",
-        "The engine sat idle: no premium written all week.",
         "SPCX at 32.9% of net asset value, inside the 25-35% watch band.",
         "Cash at 0.2%, under the 2% floor - nothing to deploy."
       ],
       "next": [
-        "Write calls on the uncovered names - premium is the one line with a measured edge.",
         "Leave a little dry powder at the close; 2% is the floor, not a target."
       ]
     },
@@ -4399,9 +4410,8 @@
     {
       "w": "Dec 18",
       "weekLabel": "Week of Dec 14 – Dec 18, 2026",
-      "grade": "B",
+      "grade": "B+",
       "weekRet": 7.98,
-      "now": true,
       "dials": [
         {
           "key": "Dial 1 · Position size",
@@ -4422,10 +4432,10 @@
           "rule": "Graded on what the sleeve returned · no contracts bought and none open · a sixth straight week with no position at all"
         }
       ],
-      "note": "A week that finished up 7.98% against an S&P 500 that rose 3.13%, the book's best since Nov 27 and almost five points clear of its benchmark. For three days it went nowhere: up half a point at Wednesday's close. Then Thursday added 4.4% and Friday another 2.9%. Nothing was traded. No share was bought or sold, no call was written, nothing went into the sleeve, so the week is what six positions did by themselves. Mostly it is what one did. PLTR rose 13.6%, 6.5% of it on Thursday and 4.9% on Friday, and at the weight it carried into the week that is close to five of the eight points. SPCX added 6.4%, a little over two more. The energy block, which went down together last week, came back together and quietly: XOM up 1.2%, PR 1.9%, CRGY 5.4%. BHF rose 3.7% and is still 43% under its carry. The cost of a week like this is on the position dial. PLTR closed at 38.1% of net asset value, three points past the 35% line and a second straight week in breach. Not a share was added; the price did it. With SPCX at 33.9% the pair is 72.0% of the account, and neither carries a call. Last week's card said the market had moved PLTR over the line. This week it moved it further, and this time the book was paid for it, which is the part that makes a breach easy to leave alone. The two December calls expired on Friday well out of the money, CRGY at 9.84 against a 12.5 strike and PR at 19.68 against 25, so their small premium is kept. The broker has posted the expiries but not yet booked them, so the premium line on this card is incomplete; it will settle on a later week. Both wheel names go into next week with nothing written against them. Cash closed at 0.4%, a thirteenth straight week under the 2% floor. The sleeve stayed dark for a sixth week. The year is now down 9.81%, from 16.48% a week ago, and the book sits 18.8% below its high-water mark.",
-      "score": 72.3,
+      "note": "A week that finished up 7.98% against an S&P 500 that rose 3.13%, the book's best since Nov 27 and almost five points clear of its benchmark. For three days it went nowhere: up half a point at Wednesday's close. Then Thursday added 4.4% and Friday another 2.9%. Nothing was traded. No share was bought or sold, no call was written, nothing went into the sleeve, so the week is what six positions did by themselves. Mostly it is what one did. PLTR rose 13.6%, 6.5% of it on Thursday and 4.9% on Friday, and at the weight it carried into the week that is close to five of the eight points. SPCX added 6.4%, a little over two more. The energy block, which went down together last week, came back together and quietly: XOM up 1.2%, PR 1.9%, CRGY 5.4%. BHF rose 3.7% and is still 43% under its carry. The cost of a week like this is on the position dial. PLTR closed at 38.1% of net asset value, three points past the 35% line and a second straight week in breach. Not a share was added; the price did it. With SPCX at 33.9% the pair is 72.0% of the account, and neither carries a call. Last week's card said the market had moved PLTR over the line. This week it moved it further, and this time the book was paid for it, which is the part that makes a breach easy to leave alone. The two December calls expired on Friday well out of the money, CRGY at 9.84 against a 12.5 strike and PR at 19.68 against 25, so their small premium is kept. The expiries have since booked, and the earned line above carries them. Both wheel names go into next week with nothing written against them. Cash closed at 0.4%, a thirteenth straight week under the 2% floor. The sleeve stayed dark for a sixth week. The year is now down 9.81%, from 16.48% a week ago, and the book sits 18.8% below its high-water mark.",
+      "score": 75.2,
       "writtenYield": 0.0,
-      "earnedYield": 0.0,
+      "earnedYield": 0.04,
       "components": [
         {
           "k": "Performance",
@@ -4435,9 +4445,9 @@
         },
         {
           "k": "Wheel execution",
-          "pts": 10.0,
+          "pts": 12.7,
           "max": 25,
-          "score": 40
+          "score": 51
         },
         {
           "k": "Risk craft",
@@ -4456,12 +4466,79 @@
         "Book up 7.98% on the week."
       ],
       "watch": [
-        "The engine sat idle: no premium written all week.",
         "PLTR at 38.1% of net asset value, past the 35% line.",
         "Cash at 0.4%, under the 2% floor - nothing to deploy."
       ],
       "next": [
-        "Write calls on the uncovered names - premium is the one line with a measured edge.",
+        "Bring PLTR under 35% before adding anywhere else.",
+        "Leave a little dry powder at the close; 2% is the floor, not a target."
+      ]
+    },
+    {
+      "w": "Dec 24",
+      "weekLabel": "Week of Dec 21 – Dec 24, 2026",
+      "grade": "C+",
+      "weekRet": 1.96,
+      "now": true,
+      "dials": [
+        {
+          "key": "Dial 1 · Position size",
+          "state": "fail",
+          "value": "PLTR 38.1%",
+          "rule": "Past the 35% line · a third straight week in breach, level with last week · SPCX 33.5% alongside it, 71.6% in the pair, neither covered · both over the 30% trim line stated for them"
+        },
+        {
+          "key": "Dial 2 · Cash buffer",
+          "state": "warn",
+          "value": "0.5%",
+          "rule": "Under the 2% floor · a fourteenth straight week outside the band · off margin, stock at 99.6% of NAV"
+        },
+        {
+          "key": "Dial 3 · Event sleeve",
+          "state": "pass",
+          "value": "quiet · nothing bought",
+          "rule": "Graded on what the sleeve returned · no contracts bought and none open · a seventh straight week with no position at all"
+        }
+      ],
+      "note": "A four-session week that finished up 1.96% against an S&P 500 that rose 1.77%, so the book edged its benchmark by a fifth of a point. Friday was Christmas and the market was closed. The first two days went nowhere, up 0.4% on Monday and back to flat by Tuesday's close; Wednesday added 1.6% and Thursday another half a point. All six names finished higher for a second straight week, and this time PLTR was not most of it. It rose 1.9% and SPCX 0.8%. The energy block did about as much as the two of them together: PR up 5.1%, XOM 3.8%, CRGY 3.0%, close to a full point of the week from under a quarter of the book. BHF was down 6.8% by Tuesday, turned, and closed up 2.2%. It is still 41.8% under its carry, the worst mark on the page. The engine ran, and it ran properly. Three calls went out on Tuesday to the January 15 expiry, two CRGY 11s and one PR 22, all at 0.10 and all as limit orders. The last two PR writes went out at market and filled at a cent each. Naming the price got ten times that, on a strike closer to the money. It is 0.10% of net asset value, the most the book has written in a week since the one that began Sep 28. That is still small, and one thing about it needs watching. Both strikes sit under what the shares cost, PR by 6.1% and CRGY by 14.5%, so an assignment in January would book a loss on the shares that the premium does not come close to covering. The position dial has not moved. PLTR closed at 38.1% of net asset value, level with last week and past the 35% line for a third straight week. With SPCX at 33.5% the pair is 71.6% of the account and neither carries a call. The exit lines printed on The Book for both names say that anything over 30% is sold back to 30%, however it got there. Both have been over it on every card since that rule was posted, and no share of either has been sold. A size rule that is not acted on is a description. Cash closed at 0.5%, a fourteenth straight week outside the 2-20% band. The sleeve stayed dark for a seventh week, which makes this the week its ledger could be closed out: the last October settlements are finally booked, and from its reopening in August to the Senate loss in November it returned −0.45% of net asset value. Its year-end review is due on the next card. The year stands at −8.04% with four sessions left, and the book sits 17.2% below its high-water mark.",
+      "score": 63.1,
+      "writtenYield": 0.1,
+      "earnedYield": 0.0,
+      "components": [
+        {
+          "k": "Performance",
+          "pts": 26.3,
+          "max": 40,
+          "score": 66
+        },
+        {
+          "k": "Wheel execution",
+          "pts": 15.0,
+          "max": 25,
+          "score": 60
+        },
+        {
+          "k": "Risk craft",
+          "pts": 12.7,
+          "max": 20,
+          "score": 63
+        },
+        {
+          "k": "Liquidity",
+          "pts": 6.0,
+          "max": 10,
+          "score": 60
+        }
+      ],
+      "wins": [
+        "Book up 1.96% on the week.",
+        "Calls written or rolled on 3 contracts · CRGY, PR."
+      ],
+      "watch": [
+        "PLTR at 38.1% of net asset value, past the 35% line.",
+        "Cash at 0.5%, under the 2% floor - nothing to deploy."
+      ],
+      "next": [
         "Bring PLTR under 35% before adding anywhere else.",
         "Leave a little dry powder at the close; 2% is the floor, not a target."
       ]
@@ -4469,26 +4546,26 @@
   ],
   "career": {
     "sinceLabel": "Oct 2025",
-    "asOfLabel": "Dec 18, 2026",
+    "asOfLabel": "Dec 24, 2026",
     "headline": [
       {
         "k": "Closed trades",
-        "v": "2,213",
+        "v": "2,231",
         "m": "Engagements opened, closed & booked"
       },
       {
         "k": "Win rate",
         "v": "59.5%",
-        "m": "1,317 won · 896 lost"
+        "m": "1,327 won · 904 lost"
       },
       {
         "k": "Profit factor",
-        "v": "0.83",
+        "v": "0.81",
         "m": "Gross wins ÷ gross losses"
       },
       {
         "k": "Payoff ratio",
-        "v": "0.56",
+        "v": "0.55",
         "m": "Avg win ÷ avg loss"
       },
       {
@@ -4498,29 +4575,29 @@
       },
       {
         "k": "Profitable months",
-        "v": "7 / 13",
+        "v": "8 / 15",
         "m": "By realized P&L"
       },
       {
         "k": "Written yield",
-        "v": "103.4%",
-        "m": "Premium charged, 311 writes, each against that day's book"
+        "v": "103.5%",
+        "m": "Premium charged, 313 writes, each against that day's book"
       },
       {
         "k": "Earned yield",
-        "v": "+31.2%",
-        "m": "Premium kept once managed, 200 closes"
+        "v": "+31.3%",
+        "m": "Premium kept once managed, 204 closes"
       }
     ],
     "buckets": [
       {
         "name": "Covered-call premium",
         "tag": "wheel",
-        "win": 77.0,
-        "pf": 3.55,
-        "closes": 200,
+        "win": 77.5,
+        "pf": 3.56,
+        "closes": 204,
         "tone": "up",
-        "note": "The engine. Premium taken on shares already held — managed, rolled, and bought back cheap. The one line with a measured edge, and idle since Oct 6, when every short call was closed."
+        "note": "The engine. Premium taken on shares already held — managed, rolled, and bought back cheap. The one line with a measured edge, and since the Oct 6 liquidation written only in small size on two names."
       },
       {
         "name": "Share legs",
@@ -4534,17 +4611,17 @@
       {
         "name": "Event contracts",
         "tag": "forecast",
-        "win": 58.1,
-        "pf": 0.93,
-        "closes": 1959,
+        "win": 58.0,
+        "pf": 0.89,
+        "closes": 1973,
         "tone": "warn",
-        "note": "Reopened in August for a systematic build, graded on returns again from Sep 20 and reviewed at year end. Counted from booked settlements, which lag the trade by up to a week, so the most recent weeks are always incomplete here."
+        "note": "Reopened in August for a systematic build and quiet since the first week of November. Every contract is now settled and booked; it lost 0.45% of net asset value over the run and is reviewed at year end."
       }
     ],
     "insights": [
       "Loss asymmetry has been the leak in this record from the start, and the week of Oct 5 is what it costs to close it. The average loser now runs about 1.8× the average winner against a 59.5% hit rate, which is worse than it read a week ago — not because anything deteriorated, but because nine names were closed on Oct 6 and months of deferred losses landed on the books in one session. The ratio had been flattered by what was still being held. Selection was never the problem; holding the losers was, and the share-leg line below is where that shows.",
-      "The engine is real, and it has just been restarted at a size that barely counts. Covered-call premium takes 77% of its closes at a 3.6 profit factor across 200 closes — the one line in this book with a measured edge, and everything else is management around it. Every short call was bought back during the Oct 6 liquidation and nothing was written for a fortnight — the first stretch in this record with nothing covered. Writing resumed in the week of Oct 19 on two names for 0.06% of net asset value, the smallest non-zero written week on the books, and on the two smallest holdings rather than on the two that are 64.7% of it. A cent of premium on PR was marked at nineteen by Friday. Restarting the engine on what does not need covering is not the same act as running it. GRPN showed both faces of the trade in consecutive weeks before it went: it ran about fifteen per cent into its short 20 strike and was capped there, then fell about nine per cent back under it while the call gave up two thirds of its mark. Premium sells the upside and buys no protection. It narrows the range of outcomes and charges for doing so. Measured by yield rather than hit rate, the engine has charged out slightly more than the entire book across the life of the account — 103.3% of net asset value written, summed sale by sale against the book on the day of each — and earned 31.2% back on the option legs. The gap is mostly rolls rather than losses: 61.4 of those points went straight back out buying contracts in, because a call counts as newly written every time it is rewritten while only the net is ever earned. Assignment takes most of the rest and never shows as a loss, since a call that finishes in the money books zero on the option leg and the gain lands on the share leg instead.",
-      "The forecast sleeve reopened on Aug 24 to gather data for a systematic strategy under construction, and it has been graded on what it returns since Sep 20, back to the week it reopened. Scored on booked settlements it has been persistently positive and small: about +0.15% of net asset value in the week of Aug 24, +0.12% in the week of Aug 31, +0.18% in the week of Sep 7, +0.5% in the week of Sep 14, +0.1% in the week of Sep 21, +0.3% in the week of Sep 28 −0.2% in the week of Oct 5 — its first losing week since it went back on the card — and +0.1% in the week of Oct 12, with the week of Oct 19 not yet booked. That is +1.24% of net asset value across eight booked weeks, nearly all of it in JPUSD — a root the strategy bans, on 96 settled events at minus four cents a contract. Winning small on a banned root is the trap the ban exists for, and Oct 19 made it nine weeks running — JPUSD has been bought in every single week since the sleeve reopened. That count was published as “six” and was wrong: the Sep 18 card called itself a second consecutive week when it was a fourth, and every card after it inherited the error. All five have been corrected, and the claim is now derived from the trade record each week rather than carried forward. The sleeve has started to change shape, though. It opened 100 INNKI contracts running to Oct 30 rather than settling overnight, traded INNKI from both sides on Oct 8 for a small net gain, and from Oct 17 it opened two roots it had never touched — an XRP contract, and a Texas Senate election running to Nov 30. The second has become the sleeve's largest single commitment to one event: five hundred contracts through Oct 23 and seven hundred and fifty by the Saturday, held as both a Talarico put and a Paxton call, which is one view written twice rather than two positions. Neither root is banned. Neither is the engine either, and the year-end review has to decide which of those two facts matters more. Its minimum is 100 contracts an action and it is reviewed at year end on what it has actually produced.",
+      "The engine is real, and since October it has run at a size that barely counts. Covered-call premium takes 78% of its closes at a 3.6 profit factor across 204 closes — the one line in this book with a measured edge, and everything else is management around it. Every short call was bought back during the Oct 6 liquidation and nothing was written for a fortnight — the first stretch in this record with nothing covered. Writing resumed in the week of Oct 19 and has happened in three weeks since the liquidation, always on PR and CRGY, which are 13.6% of the book, and never on PLTR or SPCX, which are 71.6% of it. The first two rounds went out at market, and PR filled at a cent both times. The third, on Dec 22, went out at a limit and filled at ten. Running the engine on what does not need covering is still not the same act as running it. GRPN showed both faces of the trade in consecutive weeks before it went: it ran about fifteen per cent into its short 20 strike and was capped there, then fell about nine per cent back under it while the call gave up two thirds of its mark. Premium sells the upside and buys no protection. It narrows the range of outcomes and charges for doing so. Measured by yield rather than hit rate, the engine has charged out slightly more than the entire book across the life of the account — 103.5% of net asset value written, summed sale by sale against the book on the day of each — and earned 31.3% back on the option legs. The gap is mostly rolls rather than losses: 61.4 of those points went straight back out buying contracts in, because a call counts as newly written every time it is rewritten while only the net is ever earned. Assignment takes most of the rest and never shows as a loss, since a call that finishes in the money books zero on the option leg and the gain lands on the share leg instead.",
+      "The forecast sleeve reopened on Aug 24 to gather data for a systematic strategy under construction, and it was in the market for ten weeks. Every contract has now settled and booked, so its result is final: −0.45% of net asset value from reopening to Nov 6. Week by week that is +0.15% in the week of Aug 24, +0.12% in the week of Aug 31, +0.18% in the week of Sep 7, +0.47% in the week of Sep 14, +0.05% in the week of Sep 21, +0.34% in the week of Sep 28, −0.21% in the week of Oct 5, +0.13% in the week of Oct 12, −0.36% in the week of Oct 19, −0.32% in the week of Oct 26 and −1.02% in the week of Nov 2. Seven small gains and four losses, and the losses were larger. This page carried the sleeve at +1.24% until Dec 24, because the settlements from late October onward had not been brought into the ledger; the correction takes it from a gain to a loss. The worst of it was one event: a Texas Senate race held as both a Talarico put and a Paxton call, one view written twice, and both legs went to zero. JPUSD, a root the strategy bans, was bought in every one of the ten weeks. Nothing has been bought since. The sleeve is reviewed at year end on what it has actually produced, and that number is now on the page.",
       "Share legs run a 0.24 profit factor across 54 closes, and 18 of those 54 were booked in the two sessions of Oct 5 and Oct 6. That is the line this book exists to watch: the money is made on premium and given back on the shares underneath it. The per-name cap is scar tissue from exactly this, and it held for ten consecutive weeks through to Oct 9 — the longest clean run in the record — before the redeployment of Oct 15 and 16 took the top name from 21.9% to 32.9% of net asset value in five sessions and ended it.",
       "The ledger moves on the back office's schedule, not the market's. NU's August assignment reached the trade feed a week after the fact and NIQ's followed the same path, and KEEL's Sep 18 assignment took a week to carry its gain on the share leg. Event contracts are the sharpest case: a settled contract books its cost against the ticket that bought it and its payout as a separate settlement row, and those rows can lag by a week — not one of the 700 contracts settled in the week of Sep 14 had booked either leg when that card went out on Sep 20, and every one of them had booked by Sep 26. Written calls run the same lag, and the Sep 25 card was published saying so: its expiries on XNDU and SERV sat in the feed as processed rows with no P&L attached, and the card predicted they were worth roughly 0.16% of net asset value. They booked a week later, restamped Friday 20:20 UTC under new trade ids, worth 0.16%. The card's earned yield has been restated from −0.27% to −0.11% and its letter did not move, which is the whole reason it was safe to publish incomplete and say which part was incomplete. Read a fresh week as incomplete rather than as a loss. Two cards on this site were written the other way and have been corrected."
     ]
@@ -4553,43 +4630,43 @@
     {
       "t": "PLTR",
       "s": "dir",
-      "w": 38.08,
-      "r": 12.45
+      "w": 38.06,
+      "r": 14.6
     },
     {
       "t": "SPCX",
       "s": "dir",
-      "w": 33.93,
-      "r": 8.02
+      "w": 33.52,
+      "r": 8.83
     },
     {
       "t": "XOM",
       "s": "dir",
-      "w": 10.46,
-      "r": -12.79
+      "w": 10.65,
+      "r": -9.49
     },
     {
       "t": "PR",
       "s": "wheel",
-      "w": 6.67,
-      "r": -16.0
+      "w": 6.88,
+      "r": -11.69
     },
     {
       "t": "CRGY",
       "s": "wheel",
-      "w": 6.67,
-      "r": -23.56
+      "w": 6.73,
+      "r": -21.31
     },
     {
       "t": "BHF",
       "s": "dir",
-      "w": 3.77,
-      "r": -43.03
+      "w": 3.78,
+      "r": -41.81
     },
     {
       "t": "Cash",
       "s": "cash",
-      "w": 0.42,
+      "w": 0.46,
       "r": null
     }
   ],
@@ -4610,14 +4687,14 @@
       "eyebrow": "Book Summary",
       "h": "Current posture",
       "p": [
-        "Six names, two of them covered, and a forecast sleeve that has not held a position in four weeks. PLTR at 34.94% of net asset value is six hundredths of a point from the 35% line — the closest this book has come to a size breach, and it got there by rising rather than by buying. With SPCX at 30.9%, the pair is 65.9% of the account and neither name carries a call. A second concentration sits underneath the first: XOM, CRGY and PR are 27.4% across three names and all three are energy. Cash closed at 0.32%, an eleventh straight week outside the 2-20% band. The book is not borrowing."
+        "Six names, two of them covered, and a forecast sleeve that has not held a position in seven weeks. PLTR at 38.1% of net asset value is past the 35% line for a third straight week, and SPCX sits at 33.5%; the pair is 71.6% of the account, neither carries a call, and both are over the 30% size at which their own exit lines say they get sold back. XOM, PR and CRGY are 24.3% across three names and all three are energy. BHF, the smallest holding, is 41.8% under its carry. Cash closed at 0.5%, a fourteenth straight week outside the 2-20% band. The book is not borrowing."
       ]
     },
     {
       "eyebrow": "Concept of operations",
       "ul": [
-        "Covered-call premium on liquid small-cap momentum names — the engine, running on the two smallest holdings and nothing else.",
-        "Cash is materiel, not an idle balance — at 0.32%, there is none to deploy.",
+        "Covered-call premium on liquid small-cap momentum names — the engine, written this week on PR and CRGY at limit prices, and on nothing else.",
+        "Cash is materiel, not an idle balance — at 0.5%, there is none to deploy.",
         "Outright holds taken selectively, each carrying a thesis before sizing: entry, carry and the thing that would end it.",
         "A forecast-contract sleeve, graded on what it returns and reviewed at year end."
       ]
@@ -5015,7 +5092,11 @@
       -0.1676381,
       -0.1633009,
       -0.1266121,
-      -0.101091
+      -0.101091,
+      -0.0976681,
+      -0.101799,
+      -0.0875815,
+      -0.0834284
     ],
     "dates": [
       "20251016",
@@ -5323,7 +5404,11 @@
       "20261215",
       "20261216",
       "20261217",
-      "20261218"
+      "20261218",
+      "20261221",
+      "20261222",
+      "20261223",
+      "20261224"
     ],
     "bench": {
       "20251017": 664.39,
@@ -5387,7 +5472,8 @@
       "20261127": 728.32,
       "20261204": 728.08,
       "20261211": 705.29,
-      "20261218": 727.39
+      "20261218": 727.39,
+      "20261224": 740.23
     },
     "benchLabel": "SPY, weekly closes"
   },
@@ -5420,8 +5506,8 @@
       },
       {
         "k": "The engine",
-        "v": "3.55 pf",
-        "m": "Covered-call premium, 77% of 200 closes won"
+        "v": "3.56 pf",
+        "m": "Covered-call premium, 78% of 204 closes won"
       }
     ],
     "failures": [
@@ -5452,24 +5538,24 @@
       },
       {
         "k": "Still below the peak",
-        "v": "-18.79%",
+        "v": "-17.20%",
         "m": "Distance from the high-water mark"
       }
     ],
     "discipline": [
       {
         "k": "Weeks over the 20% cap",
-        "v": "34 / 61",
+        "v": "35 / 62",
         "m": "Single-name concentration"
       },
       {
         "k": "Weeks carrying margin",
-        "v": "22 / 61",
+        "v": "22 / 62",
         "m": "Stock value above net asset value"
       },
       {
         "k": "Weeks fully inside every limit",
-        "v": "3 / 61",
+        "v": "3 / 62",
         "m": "Cap held and reserve intact"
       }
     ],
@@ -5534,7 +5620,7 @@
         "t": "SERV",
         "d": "Oct 6, 2026",
         "s": "STK",
-        "v": "-2.51%"
+        "v": "-2.42%"
       }
     ],
     "names": [
@@ -5543,32 +5629,32 @@
         "closes": 111,
         "win": 77,
         "pf": 0.58,
-        "g": 21.8,
-        "l": 31.2
+        "g": 21.5,
+        "l": 30.5
       },
       {
         "t": "SRPT",
         "closes": 18,
         "win": 50,
         "pf": 0.97,
-        "g": 9.5,
-        "l": 8.1
+        "g": 9.4,
+        "l": 7.9
       },
       {
         "t": "GRPN",
         "closes": 11,
         "win": 73,
         "pf": 0.36,
-        "g": 3.0,
-        "l": 6.8
+        "g": 2.9,
+        "l": 6.6
       },
       {
         "t": "ASTS",
         "closes": 10,
         "win": 90,
         "pf": 1.03,
-        "g": 4.0,
-        "l": 3.2
+        "g": 3.9,
+        "l": 3.1
       },
       {
         "t": "SERV",
@@ -5576,7 +5662,7 @@
         "win": 57,
         "pf": 0.4,
         "g": 1.9,
-        "l": 3.9
+        "l": 3.8
       },
       {
         "t": "XNDU",
@@ -5584,14 +5670,14 @@
         "win": 55,
         "pf": 0.12,
         "g": 0.7,
-        "l": 4.7
+        "l": 4.5
       },
       {
         "t": "FITB",
         "closes": 2,
         "win": 100,
         "pf": null,
-        "g": 5.3,
+        "g": 5.2,
         "l": 0.0
       },
       {
@@ -5608,7 +5694,7 @@
         "win": 59,
         "pf": 0.47,
         "g": 0.8,
-        "l": 1.5
+        "l": 1.4
       },
       {
         "t": "NU",
@@ -5622,11 +5708,11 @@
     "events": [
       {
         "t": "JPUSD",
-        "closes": 483,
+        "closes": 493,
         "win": 53,
-        "pf": 0.95,
-        "g": 21.7,
-        "l": 18.8
+        "pf": 0.93,
+        "g": 22.2,
+        "l": 19.5
       },
       {
         "t": "CFBTC",
@@ -5634,7 +5720,7 @@
         "win": 46,
         "pf": 1.11,
         "g": 8.0,
-        "l": 6.0
+        "l": 5.8
       },
       {
         "t": "CBBTC",
@@ -5801,50 +5887,50 @@
       "PLTR": {
         "role": "Outright · software and defense",
         "case": "The book's largest position and its only real growth bet — held outright, no call written against it, because the upside is the reason it is owned.",
-        "carry": "3.9% under carry",
+        "carry": "14.6% over carry",
         "exit": "Trim on size, not on view: anything over 30% of net asset value gets sold back to 30%, whether it got there by buying or by rising."
       },
       "SPCX": {
         "role": "Outright · satellite communications",
         "case": "Held for the launch and orbital-communications build-out. Sized as a conviction hold and never collateralized.",
-        "carry": "8.3% under carry",
+        "carry": "8.8% over carry",
         "exit": "Same 30% size rule as PLTR. On thesis, a funding or launch-cadence break is the exit, not a drawdown."
       },
       "XOM": {
         "role": "Outright · integrated energy",
         "case": "The ballast. Pays a dividend, carries the lowest beta in the book, and is the one position held for income rather than appreciation.",
-        "carry": "8.3% under carry",
+        "carry": "9.5% under carry",
         "exit": "Held unless the dividend is cut. Not a trading line."
       },
       "PR": {
         "role": "Wheel · Permian oil and gas",
         "case": "A wheel name: owned to write calls against. The shares are collateral and the premium is the return.",
-        "carry": "7.6% under carry",
+        "carry": "11.7% under carry",
         "exit": "Called away at the strike and re-entered on the next cash-secured put, or sold outright if premium stops clearing the spread."
       },
       "CRGY": {
         "role": "Wheel · Eagle Ford oil and gas",
-        "case": "The second wheel name and the worst position in the book. Writing against it is the only way the carry gets repaired.",
-        "carry": "18.3% under carry",
+        "case": "The second wheel name, and the deeper under water of the two. Writing against it is the only way the carry gets repaired.",
+        "carry": "21.3% under carry",
         "exit": "Written against every cycle until assignment. If the premium will not cover the gap, the position is a cut, not a wheel."
       },
       "BHF": {
         "role": "Outright · life insurance and annuities",
         "case": "A credit-and-insurance holding from the stated target set. Small, uncovered, and the least liquid name on the book.",
-        "carry": "10.4% under carry",
+        "carry": "41.8% under carry",
         "exit": "Held on the book-value case. Exit on a reserve charge or a ratings action."
       }
     }
   },
   "rulecost": {
     "title": "What one habit has cost",
-    "writes": 311,
+    "writes": 313,
     "lede": "The weekly cards have named the same execution fault on five separate weeks: calls sent as market orders into wide spreads instead of limits at the midpoint. This is what it adds up to.",
     "tiles": [
       {
         "k": "Writes sent at market",
-        "v": "88%",
-        "m": "275 of 311 option writes since inception"
+        "v": "89%",
+        "m": "278 of 313 option writes since inception"
       },
       {
         "k": "Market fill vs limit, same name",
@@ -5853,21 +5939,21 @@
       },
       {
         "k": "Premium left on the table",
-        "v": "−33.6%",
+        "v": "−33.5%",
         "m": "Of all premium written, had those names filled at their own limit average"
       },
       {
         "k": "Fills at two cents or less",
         "v": "17",
-        "m": "16 of them market orders"
+        "m": "17 of them market orders"
       }
     ],
-    "caveat": "Measured within each name rather than across the book: ASTS, BBAI, OWL, PR, SRPT used both order types, and those names cover 306 of the 448 contracts ever written at market. Comparing pooled averages instead would put the gap near twice this, but that figure mostly reflects which names got a limit, not what the limit was worth. Strike, expiry and the volatility of the day still differ inside each name, so this is a well-founded estimate rather than a measurement."
+    "caveat": "Measured within each name rather than across the book: ASTS, BBAI, CRGY, OWL, PR, SRPT used both order types, and those names cover 311 of the 451 contracts ever written at market. Comparing pooled averages instead would put the gap near twice this, but that figure mostly reflects which names got a limit, not what the limit was worth. Strike, expiry and the volatility of the day still differ inside each name, so this is a well-founded estimate rather than a measurement."
   },
   "yieldctr": {
     "title": "What the engine has charged, and what it kept",
-    "written": 103.4,
-    "earned": 31.2,
+    "written": 103.5,
+    "earned": 31.3,
     "kept": 30.2,
     "note": "Each contract measured against net asset value on the day it was sold, then summed — the only way to add a year of premium into one figure without printing a dollar. The gap between charged and kept is management: mostly rolls, since a call counts as newly written every time it is rewritten while only the net is ever earned. A name called away hands its option leg back at zero here and books the gain on the shares instead, which is the wheel working, not the engine failing."
   }

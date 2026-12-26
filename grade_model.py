@@ -144,7 +144,7 @@ def premium_by_week(paths, ends):
         a = agg[wk]
         a["pnl"] += t.get("realized_pnl") or 0.0
         if t["side"] == "SELL" and t["price"] > 0:
-            a["written"] += 1
+            a["written"] += int(t["size"])      # contracts, not tickets
             a["sold"] += t["price"] * t["size"] * 100
             a["names"].add(t["symbol"])
     return agg
