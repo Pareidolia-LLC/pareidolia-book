@@ -18,7 +18,7 @@ A public-facing private trading book. One operator. The site is the ledger, the 
 
 Only those two. No fire, no gold, no heraldry. The reference for the face is Nagel's *Blue Sweater* and *Yellow Sweater*.
 
-- **Nagel:** white skin with no outline and almost no shading, cropped black hair with loose wisps, low brows, narrow eyes, one dark mouth, dusty flat colour. Cool, not flirty. **Tartakovsky:** extreme close-up against a tiny figure, hard cuts, one colour script per scene.
+- **Nagel:** white skin with no outline and almost no shading, a big soft pile of short black hair swept across the forehead with loose wisps, thin arched brows, cool eyes, one dark mouth, dusty flat colour. Keep the face short and the nose barely there: a long face with a hard nose line reads masculine. Cool, not flirty. **Tartakovsky:** extreme close-up against a tiny figure, hard cuts, one colour script per scene.
 - **One face, reused.** `masthead.FACE` is the only portrait; the other tabs crop into it (`masthead.cuts()`). It is an original drawing and must stay one: never trace a Nagel print or a real person.
 - **Every tab is a scene** with its own `--slab`, `--disc`, `--pop`, `--deep` and `--shade` in `style.css`: Book pale blue, Record dark red, Lab pale yellow, Story dusty pink, Dispatch cobalt.
 - **The masthead is data.** The black ridge is the book's curve, the yellow one SPY, on one scale; the walker stands on the last session. Keep the ridges honest.
