@@ -14,21 +14,21 @@ A public-facing private trading book. One operator. The site is the ledger, the 
 
 ## 2. Design system — what is actually there
 
-### 2.1 The furnace
+### 2.1 Nagel and Tartakovsky
 
-One low fire in a dark room. Three painters, each with one job.
+Only those two. No fire, no gold, no heraldry.
 
-- **Frazetta — the light.** Ground `#0C0706`, ember `#FF6B1A`, bone `#FFF1DC`, crimson shadow `#7A1408`. The masthead is a painted scene, not a banner.
-- **Tartakovsky — the shape.** One small figure against one enormous form. Everything slants the same way. Changing tab is a blade crossing the page, 460ms, no fades.
-- **Nagel — the cool plane.** Flat colour, no gradients on objects, and teal `#36CDB9` as the only cold thing in the room.
+- **Nagel:** skin with no outline, hair as one black mass, a red mouth, flat slabs of colour. **Tartakovsky:** an extreme close-up against a tiny figure, hard cuts, one colour script per scene.
+- **One face, reused.** `masthead.FACE` is the only portrait. The masthead shows it whole; the other tabs crop into it (`masthead.cuts()`). It is an invented face and must stay one: never a likeness of a real person or a copy of a Nagel print.
+- **Every tab is a scene** with its own `--slab`, `--disc`, `--pop` and `--deep` in `style.css`: Book rose, Record crimson, Lab teal, Story violet, Dispatch yellow.
+- **The masthead is data.** The black ridge is the book's curve, the violet one SPY, on one scale; the walker stands on the last session. Keep the ridges honest.
+- **The curve is two flat colours** that meet at zero: teal above, rose below, a bone line on top.
 
-**The masthead is data.** `masthead.py` draws the near ridge from the book's curve and the far ridge from SPY, on one scale. The figure stands on the last session and the cliff is today. The sun has a face in it, because that is what the name means. Keep the face faint and keep the ridges honest.
+**Colour means something** in figures: teal made money or passed, rose lost or breached, yellow is a watch, bone is a C. Scene colours are scenery and carry no verdict.
 
-**Colour means something.** Teal made money or passed. Red `#FF4D66` lost or breached. Amber `#FFB23E` is a watch. Ember is the accent and the letter C. Grades run teal, amber, ember, red. Colour never carries a fact alone: there is always a sign, a word, or a notch.
+**Type:** Impact for display, Bahnschrift or DIN for labels, Palatino or Iowan for reading. Nothing under 12px.
 
-**Type is whatever the reader already has.** Impact and its cousins for display, Bahnschrift/DIN for labels, Palatino/Iowan for reading, the system face for the rest. Nothing is set under 12px, and labels are in sentence case. No downloaded fonts.
-
-**Motion:** the tape (with a pause button), the blade, the stamped grade, the traced curve. Nothing hides content until a scroll. All of it stops under reduced motion.
+**Motion:** the tape (with a pause button), the stare (a tab change cuts to black, holds on her eyes for about a third of a second, then opens; 620ms in all), the stamped grade, the traced curve. Nothing hides content until a scroll. All of it stops under reduced motion.
 
 **Cut in this build, on purpose:** the fixed status bar (it said *live* on a page that updates weekly), the crawling concept keycaps (a moving target is not a button), scroll reveals, film grain, the four-week strip (every week is on one board now), and separate allocation, positions and thesis sections (one list now, each name opens to its case).
 

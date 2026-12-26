@@ -98,7 +98,7 @@ if _bench:
 
 css, js = part("style.css"), part("app.js")
 html = part("page.html")
-for key, val in (("__ART__", masthead.draw(data["curve"])), ("__LAB__", part("lab.html")), ("__CSS__", css),
+for key, val in (("__ART__", masthead.draw(data["curve"])), ("__FACE__", masthead.symbol()), ("__CUTS__", masthead.cuts()), ("__LAB__", part("lab.html")), ("__CSS__", css),
                  ("__DATA_JSON__", embed(data)), ("__DISPATCH_JSON__", embed(dispatch))):
     assert html.count(key) == 1, key
     html = html.replace(key, val)

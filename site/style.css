@@ -1,24 +1,31 @@
-/* PAREIDOLIA. One ember light, flat planes, hard cuts.
-   Frazetta: a low fire lights everything and the edges fall into the dark.
-   Nagel: flat colour, one cool plane (teal) against the heat.
-   Tartakovsky: a small figure, a big shape, a slanted cut.
+/* PAREIDOLIA. Nagel and Tartakovsky, nothing else.
+   Nagel: skin with no outline, hair as one black mass, a red mouth, flat slabs.
+   Tartakovsky: extreme close-up against tiny figure, hard cuts, one colour a scene.
+   Each tab is a scene: --slab is its colour, --disc sits against it, --pop is the
+   same colour made light enough to read on black, --deep is it after dark.
    System fonts only. No style attributes anywhere: the CSP would refuse them. */
 @font-face{font-family:Slab; src:local("Impact"),local("Haettenschweiler"),local("HelveticaNeue-CondensedBlack"),local("AvenirNextCondensed-Heavy"),local("Roboto Condensed Bold"),local("RobotoCondensed-Bold")}
 :root{
-  --bg:#0C0706; --panel:#180E0A; --panel-2:#24150E; --line:#4B2B1C;
-  --ink:#F8ECDD; --muted:#D8C2AD; --faint:#B0967F;
-  --accent:#FF6B1A; --bone:#FFF1DC; --shade:#7A1408; --dark:#0C0706;
-  --up:#36CDB9; --warn:#FFB23E; --down:#FF4D66; --compare:#E9D6BF; --grid:rgba(248,236,221,.10);
+  --bg:#0A0A0E; --panel:#17161E; --panel-2:#24222E; --line:#3E3B4C;
+  --ink:#F1EDF2; --muted:#CBC6D6; --faint:#A39DB2;
+  --accent:#F6F0E8; --bone:#F6F0E8; --dark:#0A0A0E; --lilac:#A99BEE;
+  --up:#2CCBBE; --warn:#F5C242; --down:#FF5478; --compare:#F6F0E8; --grid:rgba(246,240,232,.13);
+  --fill-up:#0E7F78; --fill-down:#B31F4C;
+  --slab:#F0386B; --disc:#12A79D; --pop:#FF6B90; --deep:#4B0E2A; --on:#0A0A0E; --shade:var(--slab);
   --display:Slab,Impact,"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;
   --label:Bahnschrift,"DIN Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   --read:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --pad:clamp(16px,3vw,48px); --cut:cubic-bezier(.76,0,.24,1);
   color-scheme:dark}
+body[data-tab=record]{--slab:#C8102E; --disc:#F5C242; --pop:#FF6A6A; --deep:#480A17; --on:#F6F0E8}
+body[data-tab=ideation]{--slab:#12A79D; --disc:#F0386B; --pop:#2CCBBE; --deep:#07403D}
+body[data-tab=story]{--slab:#8C7FD6; --disc:#F6F0E8; --pop:#B4A8F2; --deep:#2C2458}
+body[data-tab=dispatch]{--slab:#F5C242; --disc:#C8102E; --pop:#F5C242; --deep:#46340A}
 *{box-sizing:border-box}
 html{background:var(--bg); scroll-padding-top:64px; -webkit-text-size-adjust:100%}
-body{margin:0; color:var(--ink); font:400 16px/1.55 var(--body); overflow-x:hidden; min-height:100vh;
-  background:radial-gradient(110% 420px at 50% 100%,rgba(255,90,20,.20),transparent 75%) no-repeat,var(--bg)}
+body{--shade:var(--slab); margin:0; color:var(--ink); font:400 16px/1.55 var(--body); overflow-x:hidden; min-height:100vh;
+  background:var(--bg)}
 ::selection{background:var(--accent); color:var(--dark)}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--bone); outline-offset:2px}
@@ -30,21 +37,26 @@ a{color:var(--accent); text-underline-offset:3px}
 a:hover{color:var(--bone)}
 
 /* masthead */
-.mast{position:relative; overflow:hidden; height:clamp(290px,29vw,470px); background:#120908}
-.art{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-.mast-in{position:relative; padding:clamp(18px,2.6vw,40px) var(--pad) 0}
-.mark{margin:0; font:400 clamp(58px,10.6vw,178px)/.96 var(--display); text-transform:uppercase; color:var(--bone);
-  transform:skewX(-8deg); transform-origin:0 100%; text-shadow:.04em .04em 0 var(--shade); white-space:nowrap}
-.dot{color:var(--accent)}
-.strap{margin:.7em 0 0; font:600 clamp(15px,1.4vw,21px)/1.35 var(--label); color:var(--bone); max-width:30em}
-.dated{margin:.35em 0 0; font:400 15px/1.5 var(--label); color:var(--muted)}
+.defs{position:absolute; width:0; height:0}
+.f-skin{fill:#F6F0E8} .f-tone{fill:#D8A3BC} .f-lid{fill:#8C7FD6} .f-white{fill:#FFF} .f-iris{fill:#12A79D} .f-ink{fill:#0A0A0E}
+.f-lip{fill:#A90B28} .f-lip2{fill:#E3183F} .f-cut{fill:#3B3166} .f-ear{fill:#F5C242}
+.w-cape{fill:#F6F0E8} .w-cape2{fill:#B9B1D8}
+.s-slab{fill:var(--slab)} .s-disc{fill:var(--disc)} .s-far{fill:#5B4E9C} .s-edge{fill:#F6F0E8}
+.mast{position:relative; overflow:hidden; height:clamp(390px,43.75vw,800px); background:var(--slab)}
+.art,.cut{position:absolute; inset:0; width:100%; height:100%; overflow:visible} .cut{display:none; overflow:hidden}
+.mast-in{position:relative; padding:7.6vw var(--pad) 0}
+.mark{margin:0; font:400 clamp(58px,12.3vw,226px)/.94 var(--display); text-transform:uppercase; color:var(--bone); transform:skewX(-8deg); transform-origin:0 100%; white-space:nowrap}
+.dot{color:var(--slab)}
+.strap{margin:.55em 0 0; font:600 clamp(15px,1.6vw,26px)/1.3 var(--label); color:var(--bone)}
+.dated{margin:.25em 0 0; font:400 clamp(14px,1.2vw,19px)/1.4 var(--label); color:var(--muted)}
 .dated span{margin:0 .8em} .dated b{color:var(--bone); font-weight:600}
-.artnote{position:absolute; left:var(--pad); bottom:10px; margin:0; font:400 13px/1.4 var(--label); color:var(--faint); max-width:min(46em,58vw)}
-body:not([data-tab=book]) .mast{height:clamp(104px,10vw,150px)}
-body:not([data-tab=book]) .mark{font-size:clamp(40px,5vw,76px)}
-body:not([data-tab=book]) .art{top:auto; bottom:-34px; height:calc(100% + 34px); clip-path:polygon(46% 0,100% 0,100% 100%,40% 100%)}
-body:not([data-tab=book]) .mast-in{padding-top:clamp(14px,1.6vw,24px)}
-body:not([data-tab=book]) :is(.artnote,.strap){display:none}
+.artnote{position:absolute; left:var(--pad); bottom:10px; margin:0; font:400 13px/1.4 var(--label); color:var(--faint); max-width:min(62em,70vw)}
+body:not([data-tab=book]) .mast{height:clamp(120px,14.5vw,270px); background:var(--dark)}
+body:not([data-tab=book]) .mast-in{padding-top:clamp(16px,3.4vw,58px)}
+body:not([data-tab=book]) .mark{font-size:clamp(34px,5.4vw,96px)}
+body:not([data-tab=book]) :is(.art,.artnote,.strap){display:none}
+body[data-tab=record] .cut-record,body[data-tab=ideation] .cut-ideation,body[data-tab=story] .cut-story,body[data-tab=dispatch] .cut-dispatch{display:block; left:auto; width:66vw}
+body:not([data-tab=book]) .est{display:none} body:not([data-tab=book]) .dated b{margin-left:.8em}
 
 /* tape */
 .tape{display:flex; align-items:center; background:var(--dark); border-bottom:1px solid var(--line)}
@@ -58,28 +70,28 @@ body:not([data-tab=book]) :is(.artnote,.strap){display:none}
 @keyframes crawl{to{transform:translateX(-50%)}}
 
 /* tabs */
-.tabs{display:flex; position:sticky; top:0; z-index:9; background:var(--dark); border-bottom:4px solid var(--accent);
+.tabs{display:flex; position:sticky; top:0; z-index:9; background:var(--dark); border-bottom:6px solid var(--slab);
   padding:0 calc(var(--pad) - 14px); overflow-x:auto; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{position:relative; border:0; background:none; color:var(--muted); font:400 clamp(17px,1.6vw,22px)/1 var(--display); letter-spacing:.02em;
   text-transform:uppercase; white-space:nowrap; padding:16px 24px 13px; isolation:isolate}
-.tab::before{content:""; position:absolute; inset:0 3px; z-index:-1; background:var(--accent); transform:skewX(-14deg) scaleX(0); transform-origin:0 50%}
+.tab::before{content:""; position:absolute; inset:0 3px; z-index:-1; background:var(--slab); transform:skewX(-14deg) scaleX(0); transform-origin:0 50%}
 .tab:hover{color:var(--bone)}
-.tab[aria-selected=true]{color:var(--dark)}
+.tab[aria-selected=true]{color:var(--on)}
 .tab[aria-selected=true]::before{transform:skewX(-14deg)}
 .tab:focus-visible{outline-offset:-5px}
-.tab[aria-selected=true]:focus-visible{outline-color:var(--dark)}
+.tab[aria-selected=true]:focus-visible{outline-color:var(--on)}
 
 /* frame */
 main{padding:0 var(--pad) 40px}
 section{padding:clamp(30px,3.6vw,52px) 0; border-bottom:1px solid var(--line)}
 .panel>section:last-child,.panel>div:last-child>section:last-child{border-bottom:0}
-h2{margin:0 0 18px; font:400 clamp(30px,3.3vw,50px)/1.02 var(--display); text-transform:uppercase; color:var(--bone);
+h2{margin:0 0 18px; font:400 clamp(34px,4.3vw,70px)/1 var(--display); text-transform:uppercase; color:var(--bone);
   text-shadow:3px 3px 0 var(--shade); text-wrap:balance}
 h3{margin:0 0 10px; font:600 21px/1.2 var(--label); color:var(--bone)}
 h3.gap{margin-top:38px}
 .sub{margin:0 0 20px; color:var(--muted); max-width:78ch}
-.kick{margin:0 0 8px; font:600 16px/1.35 var(--label); color:var(--accent)}
+.kick{margin:0 0 8px; font:600 17px/1.35 var(--label); color:var(--pop)}
 .hrow{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; margin-bottom:16px}
 .hrow :is(h2,h3){margin:0}
 .pos{color:var(--up)} .neg{color:var(--down)}
@@ -98,6 +110,12 @@ h3.gap{margin-top:38px}
 .points li{margin-bottom:10px; break-inside:avoid} .points li::marker{color:var(--accent)} .points b{color:var(--bone)}
 .points.cols{max-width:none; columns:36em; column-gap:48px}
 
+/* a section on a slab: full bleed, cut on the slant */
+:is(#booksummary,#story-blocks,#doctrine,#discipline)>section:nth-child(odd),.scene{margin:0 calc(var(--pad)*-1); padding:clamp(54px,6.4vw,104px) var(--pad); background:var(--deep); border:0;
+  clip-path:polygon(0 0,100% clamp(18px,2.6vw,44px),100% 100%,0 calc(100% - clamp(18px,2.6vw,44px)))}
+:is(#booksummary,#story-blocks,#doctrine,#discipline)>section{border:0}
+:is(#booksummary,#story-blocks,#doctrine,#discipline)>section:nth-child(odd) :is(.prose,.points,.note){color:var(--bone)}
+
 /* scoreboard */
 .board{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr); gap:clamp(20px,3vw,48px); align-items:center}
 .lead{display:flex; align-items:center; gap:24px}
@@ -114,7 +132,7 @@ h3.gap{margin-top:38px}
 
 /* chart */
 .chart{position:relative}
-#curve{display:block; width:100%; height:clamp(260px,30vw,420px); touch-action:pan-y}
+#curve{display:block; width:100%; height:clamp(280px,36vw,560px); touch-action:pan-y}
 .ctip{position:absolute; left:0; top:0; display:none; pointer-events:none; white-space:nowrap; background:var(--dark); border:1px solid var(--accent); padding:6px 11px; font:600 15px/1.3 var(--label)}
 .ctip span{color:var(--muted); margin-right:9px}
 .marks,.legend{display:flex; flex-wrap:wrap; gap:8px 28px; margin:14px 0 0; font:400 16px/1.4 var(--label); color:var(--muted)}
@@ -129,8 +147,8 @@ h3.gap{margin-top:38px}
 .hold>summary{cursor:pointer; list-style:none} .hold>summary::-webkit-details-marker{display:none}
 .hold>summary:hover{background:var(--panel)}
 .hold .t{font:400 29px/1 var(--display); color:var(--bone)}
-.hold .bar{position:relative; height:26px; background:var(--panel-2); transform:skewX(-10deg)}
-.hold .bar i{position:absolute; left:0; top:0; bottom:0; width:var(--w); background:var(--accent)}
+.hold .bar{position:relative; height:34px; background:var(--panel-2); transform:skewX(-10deg)}
+.hold .bar i{position:absolute; left:0; top:0; bottom:0; width:var(--w); background:var(--lilac)}
 .hold .bar .o{background:var(--bone)} .hold .bar .c{background:var(--faint)}
 .hold .bar::before,.hold .bar::after{content:""; position:absolute; z-index:1; top:-5px; bottom:-5px; width:2px; left:50%; background:var(--warn)}
 .hold .bar::after{left:70%; background:var(--down)}
@@ -138,10 +156,10 @@ h3.gap{margin-top:38px}
 .hold .x{width:11px; height:11px; border-right:3px solid var(--accent); border-bottom:3px solid var(--accent); transform:rotate(45deg) translate(-3px,-3px)}
 .hold[open] .x{transform:rotate(-135deg) translate(-3px,-3px)}
 .hold .in{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 40px; padding:4px 0 24px 122px}
-.hold .in h3{font-size:16px; color:var(--accent); margin:0 0 4px}
+.hold .in h3{font-size:16px; color:var(--pop); margin:0 0 4px}
 .hold .in p{margin:0; color:var(--muted); line-height:1.6}
 .legend i{display:inline-block; width:16px; height:12px; margin-right:9px; transform:skewX(-10deg)}
-.k-dir{background:var(--bone)} .k-wheel{background:var(--accent)} .k-cash{background:var(--faint)}
+.k-dir{background:var(--bone)} .k-wheel{background:var(--lilac)} .k-cash{background:var(--faint)}
 .ways{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(22px,3vw,48px)}
 .ways h3{font:400 27px/1.1 var(--display); text-transform:uppercase}
 .ways p{margin:0; color:var(--muted); line-height:1.65}
@@ -179,7 +197,7 @@ h3.gap{margin-top:38px}
 .heat{display:grid; grid-template-columns:repeat(auto-fill,minmax(72px,1fr)); gap:5px}
 .heat button{position:relative; border:1px solid transparent; background:var(--h); color:var(--bone); padding:7px 4px 8px; font:400 14px/1.25 var(--label); text-align:center; font-variant-numeric:tabular-nums}
 .heat b{display:block; font:400 25px/1.05 var(--display); margin:1px 0}
-.heat .recon{border:1px dashed rgba(248,236,221,.42)}
+.heat .recon{border:1px dashed rgba(246,240,232,.42)}
 .heat .breach{clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
 .heat button:hover{border-color:var(--bone)}
 .heat button[aria-pressed=true]{background:var(--bone); color:var(--dark)}
@@ -201,7 +219,7 @@ h3.gap{margin-top:38px}
 .ledger .m{grid-column:1/-1; font-size:14.5px; color:var(--faint)}
 .tw{overflow-x:auto}
 table{width:100%; border-collapse:collapse; font:400 16.5px/1.35 var(--label); font-variant-numeric:tabular-nums}
-th{text-align:left; font-weight:600; color:var(--accent); padding:9px 14px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
+th{text-align:left; font-weight:600; color:var(--pop); padding:9px 14px 9px 0; border-bottom:2px solid var(--line); white-space:nowrap}
 td,tbody th{padding:9px 14px 9px 0; border-bottom:1px solid var(--line); color:var(--muted)}
 tbody th{color:var(--bone)} .r{text-align:right} td:last-child,th:last-child{padding-right:0}
 td.pos{color:var(--up)} td.neg{color:var(--down)}
@@ -214,7 +232,7 @@ td.pos{color:var(--up)} td.neg{color:var(--down)}
 article.read{padding:clamp(26px,3vw,44px) 0}
 .prose{font:400 18px/1.74 var(--read); color:var(--ink); margin:0 0 18px; max-width:68ch; overflow-wrap:break-word}
 .main>.prose:last-child{margin-bottom:0}
-.lab-body .prose:first-child::first-letter,.art-body .prose:first-child::first-letter{float:left; font:400 4.1em/.78 var(--display); color:var(--accent); padding:.08em .09em 0 0}
+.lab-body .prose:first-child::first-letter,.art-body .prose:first-child::first-letter{float:left; font:400 4.1em/.78 var(--display); color:var(--pop); padding:.08em .09em 0 0}
 .fs-kicker,.dek{font:italic 400 18px/1.6 var(--read); color:var(--muted); margin:14px 0} .fs-kicker b{color:var(--bone)}
 .lab-meta,.lab-verbatim,.by{font:400 15.5px/1.5 var(--label); color:var(--faint); margin:0 0 8px} .lab-meta span{display:block} .lab-meta b{color:var(--muted)}
 .lab-badge{color:var(--warn)!important; font-weight:600}
@@ -229,31 +247,33 @@ article.read{padding:clamp(26px,3vw,44px) 0}
 .cover:hover{transform:translateY(-6px)} .cover svg{display:block; width:100%; height:auto}
 .cover span{display:block; padding:12px 13px 15px; font:400 19px/1.1 var(--display); text-transform:uppercase; color:var(--bone)}
 .cover small{display:block; margin-bottom:6px; font:600 14.5px/1.2 var(--label); text-transform:none; color:var(--muted)}
-.cover[aria-pressed=true]{background:var(--accent)} .cover[aria-pressed=true] :is(span,small){color:var(--dark)}
-.disclose{background:var(--panel-2); margin:26px 0 0; padding:clamp(22px,2.6vw,36px)!important; border:0} .disclose h2{color:var(--warn)}
+.cover[aria-pressed=true]{background:var(--bone)} .cover[aria-pressed=true] :is(span,small){color:var(--dark)}
+.disclose{background:var(--deep); margin:26px 0 0; padding:clamp(22px,2.6vw,36px)!important; border:0} .disclose h2{color:var(--bone)}
 .stories{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px}
 .twocol{columns:30em; column-gap:48px} .twocol .prose{break-inside:avoid}
 .stories button{display:flex; flex-direction:column; justify-content:flex-start; border:0; border-top:5px solid var(--line); background:var(--panel); padding:16px 18px 20px; text-align:left; font:400 23px/1.1 var(--display); text-transform:uppercase; color:var(--bone)}
 .stories small{display:block; margin-top:9px; font:400 15px/1.35 var(--label); text-transform:none; color:var(--muted)}
 .stories button:hover{border-color:var(--bone)} .stories button[aria-pressed=true]{border-color:var(--accent); background:var(--panel-2)}
 
-footer{padding:26px var(--pad) 40px; border-top:4px solid var(--accent); background:var(--dark); color:var(--muted); font-size:15px} footer p{margin:0 0 9px; max-width:90ch}
+footer{padding:26px var(--pad) 40px; border-top:6px solid var(--slab); background:var(--dark); color:var(--muted); font-size:15px} footer p{margin:0 0 9px; max-width:90ch}
 .legal,.keys{font:400 14px/1.6 var(--label); color:var(--faint)}
 .stalebar{position:fixed; inset:auto 0 0; z-index:40; display:flex; gap:16px; justify-content:center; align-items:center; background:var(--accent); color:var(--dark); font:600 16px/1.3 var(--label); padding:10px}
 .stalebar button{background:var(--dark); color:var(--bone); border:0; padding:9px 16px}
 .nojs{padding:24px 0}
 
 /* motion: everything lands on a cut, nothing fades, nothing hides content to wait for a scroll */
-.blade{position:fixed; inset:0; z-index:8; pointer-events:none; display:none}
+.blade{position:fixed; inset:0; z-index:20; pointer-events:none; display:none; overflow:hidden}
+.blade svg{position:absolute; left:0; top:36vh; width:100%; height:28vh; background:var(--slab)}
+.blade::before,.blade::after{content:""; position:absolute; left:0; right:0; height:36.2vh; background:var(--dark)} .blade::before{top:0; border-bottom:5px solid var(--slab)} .blade::after{bottom:0; border-top:5px solid var(--slab)}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
   .tab::before{transition:transform .26s var(--cut)}
-  .panel.enter{animation:slash .46s var(--cut)}
-  .blade.go{display:block; background:linear-gradient(90deg,var(--accent) 0 72%,var(--bone) 72% 100%); clip-path:polygon(9% 0,16% 0,7% 100%,0 100%); animation:blade .46s var(--cut) both}
+  .blade.go{display:block} .blade.go svg{animation:stare .62s linear both} .blade.go::before{animation:lidup .62s linear both} .blade.go::after{animation:liddown .62s linear both}
   .grade.hit{animation:stamp .3s steps(4)}
   .tapetrack{will-change:transform}
-  @keyframes slash{from{clip-path:polygon(0 0,0 0,-9% 100%,-9% 100%)}to{clip-path:polygon(0 0,110% 0,101% 100%,0 100%)}}
-  @keyframes blade{from{transform:translateX(-18%)}to{transform:translateX(112%)}}
+  @keyframes stare{0%{transform:translateX(3%)}52%{transform:none; animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{transform:translateX(-104%) skewX(-14deg)}}
+  @keyframes lidup{0%,46%{transform:none; animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{transform:translateY(-103%)}}
+  @keyframes liddown{0%,46%{transform:none; animation-timing-function:cubic-bezier(.7,0,.2,1)}100%{transform:translateY(103%)}}
   @keyframes stamp{from{transform:scale(1.7) rotate(-5deg)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){.tapetrack{animation:none} .tape button{display:none} .tapeclip{overflow-x:auto}}
@@ -264,10 +284,14 @@ footer{padding:26px var(--pad) 40px; border-top:4px solid var(--accent); backgro
   .tiles,.tiles.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hold .in{grid-template-columns:1fr; padding-left:0}
 }
+@media (max-width:900px){
+  .mast{height:610px} .mast-in{padding-top:18px} .mark{font-size:min(17.4vw,112px)} .dot{color:var(--dark)}
+  .strap,.dated{display:table; margin:0; padding:3px 9px; background:var(--dark)} .strap{margin-top:9px} .dated span{display:none} .dated b{margin-left:.7em}
+  .art{inset:auto; left:calc(50% - 736px); bottom:50px; width:1006px; height:440px} .artnote{left:0; right:0; bottom:0; max-width:none; height:52px; padding:8px var(--pad); background:var(--dark)}
+  body:not([data-tab=book]) .mast{height:176px} body:not([data-tab=book]) .mast-in{padding-top:12px} body:not([data-tab=book]) .mark{font-size:40px} body:not([data-tab=book]) .dated{display:none} body:not([data-tab=book]) .dot{color:var(--slab)}
+  body:not([data-tab=book]) .mast .cut{top:auto; bottom:0; width:100%; height:112px}
+}
 @media (max-width:560px){
-  .mast{height:424px} .mark{font-size:17.2vw} .dated span{display:none} .dated b{margin-left:.8em}
-  body[data-tab=book] .art{top:auto; bottom:52px; height:235px} .artnote{left:0; right:0; bottom:0; max-width:none; height:52px; padding:8px var(--pad); background:var(--dark)}
-  body:not([data-tab=book]) .dated{display:none} body:not([data-tab=book]) .mast{height:92px} body:not([data-tab=book]) .mark{font-size:38px} body:not([data-tab=book]) .art{clip-path:polygon(62% 0,100% 0,100% 100%,54% 100%)}
   .tab{padding:15px 15px 12px; font-size:17px}
   .lead{gap:16px} .grade{font-size:64px; padding:8px 24px 6px}
   .heads{gap:10px} .heads .v{font-size:8.5vw} .heads .k{font-size:15px} .heads .m{display:none}

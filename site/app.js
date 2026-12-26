@@ -127,7 +127,7 @@ function openWeek(i,stay){
   WEEKS.forEach((r,i)=>{
     const a=(.10+.5*Math.min(1,Math.abs(r.weekRet)/max)).toFixed(3), breach=r.dials.some(d=>d.state==="fail");
     const b=vars(on(button((r.recon?"recon ":"")+(breach?"breach":""),r.w,el("b",null,r.grade),(r.weekRet>=0?"+":MINUS)+Math.abs(r.weekRet).toFixed(1)+"%"),()=>openWeek(i)),
-      {"--h":r.weekRet>=0?"rgba(54,205,185,"+a+")":"rgba(255,77,102,"+a+")"});
+      {"--h":r.weekRet>=0?"rgba(24,176,163,"+a+")":"rgba(255,77,102,"+a+")"});
     b.setAttribute("aria-label",r.weekLabel+", grade "+r.grade.replace(MINUS," minus").replace("+"," plus")+", return "+pct(r.weekRet)+(breach?", limit breached":"")+(r.recon?", rebuilt":""));
     $("heat").append(b);
   });
@@ -200,11 +200,11 @@ blocks("booksummary",DATA.book); blocks("story-blocks",DATA.pages.story); blocks
 })();
 
 /* ---- the lab: six covers on a rack ---- */
-const O="#FF6B1A",K="#0C0706",B="#FFF1DC",T="#36CDB9",R="#C21E2C",M="#7A1408";
+const O="#F0386B",K="#0A0A0E",B="#F6F0E8",T="#12A79D",R="#C8102E",M="#7A6BC8";
 const PAPERS=[
   ["riskmgmt","Investment Risk","Nov 2022",M,[[O,"M0 150L60 40L92 96L128 20L200 150Z"],[K,"M0 150L70 84L104 128L140 70L200 130V150Z"],[B,"M126 0L136 0L108 118L100 112Z"]]],
   ["riskfinal","Risk Management Final","Dec 2022",O,[[R,"M100 6L150 150H50Z"],[M,"M100 6L112 150H50Z"],[K,"M0 150L14 118L28 150L42 122L56 150L144 150L158 120L172 150L186 116L200 150Z"]]],
-  ["starbucks","The Coffee Float","Dec 2022","#0B5D55",[[T,"M0 100L200 60V150H0Z"],[B,"M62 52H142L132 134H72Z"],[K,"M62 52H142L140 66H64Z"],[O,"M67 84H138L135 108H69Z"]]],
+  ["starbucks","The Coffee Float","Dec 2022","#F5C242",[[T,"M0 100L200 60V150H0Z"],[B,"M62 52H142L132 134H72Z"],[K,"M62 52H142L140 66H64Z"],[O,"M67 84H138L135 108H69Z"]]],
   ["analytics","Data Analytics","Apr 2023",K,[[M,"M0 0H200L0 110Z"],[O,"M12 78L100 26L188 78L100 128Z"],[B,"M34 78L100 42L166 78L100 112Z"],[T,"M76 78L100 52L124 78L100 104Z"],[K,"M90 78L100 66L110 78L100 90Z"]]],
   ["insops","Insurance Operations","May 2023",R,[[M,"M0 0L200 150H0Z"],[B,"M22 82Q100 -26 178 82Z"],[K,"M74 82Q100 -26 126 82Z"],[B,"M97 82H103V136H97Z"]]],
   ["market","Market Overview","Aug 2023",B,[[O,"M0 0H200V74L0 112Z"],[R,"M0 112L200 74V96L0 134Z"],[K,"M0 150V104H24V74H52V96H70V34H98V90H118V58H146V84H164V48H186V100H200V150Z"]]]];
@@ -263,7 +263,9 @@ function paint(p){
   }
   let edge=-1e9;
   V.ticks.forEach(t=>{ const w=ctx.measureText(t.label).width, x=Math.min(X(t.i),W-P.r-w); if(x>=edge+14){ ctx.fillText(t.label,x,H-9); edge=x+w; } });
-  ctx.beginPath(); ctx.moveTo(X(0),zero); for(let i=0;i<n;i++) ctx.lineTo(X(i),Y(V.v[i])); ctx.lineTo(X(n-1),zero); ctx.closePath(); ctx.globalAlpha=.20; ctx.fillStyle=acc; ctx.fill(); ctx.globalAlpha=1;
+  ctx.beginPath(); ctx.moveTo(X(0),zero); for(let i=0;i<n;i++) ctx.lineTo(X(i),Y(V.v[i])); ctx.lineTo(X(n-1),zero); ctx.closePath();
+  /* two flat colours that meet at zero: made money above, lost it below */
+  [["--fill-up",0,zero],["--fill-down",zero,H-zero]].forEach(([c,y,h])=>{ ctx.save(); const area=new Path2D(); area.rect(0,y,W,h); ctx.clip(area); ctx.fillStyle=css(c); ctx.fill(); ctx.restore(); });
   if(V.spy){ ctx.setLineDash([6,5]); ctx.strokeStyle=css("--compare"); ctx.lineWidth=1.75; ctx.beginPath(); let s=false; V.spy.slice(0,n).forEach((v,i)=>{ if(v==null) return; s?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)); s=true; }); ctx.stroke(); ctx.setLineDash([]); }
   ctx.beginPath(); for(let i=0;i<n;i++) i?ctx.lineTo(X(i),Y(V.v[i])):ctx.moveTo(X(i),Y(V.v[i])); ctx.strokeStyle=acc; ctx.lineWidth=3; ctx.lineJoin="miter"; ctx.stroke();
   const at=hover>=0?hover:p>=1?V.n-1:-1;
@@ -311,14 +313,14 @@ function view(o){
 
 /* ---- navigation: tabs, addresses, back button, digits ---- */
 const TABS=[...document.querySelectorAll(".tab")], IDS=TABS.map(t=>t.dataset.panel);
-const blade=el("div","blade"); document.body.append(blade);
+const blade=$("blade");
 let current="book";
 function show(id,sub,first){
   const changed=id!==current; current=id; document.body.dataset.tab=id;
   TABS.forEach(t=>{ const me=t.dataset.panel===id; t.setAttribute("aria-selected",me); t.tabIndex=me?0:-1; $("panel-"+t.dataset.panel).hidden=!me; if(me&&t.scrollIntoView&&!first) t.parentNode.scrollLeft=t.offsetLeft-60; });
   if(changed){
     scrollTo({top:Math.min(scrollY,document.querySelector(".mast").offsetHeight+$("tape").offsetHeight),behavior:"instant"});
-    if(!still&&!first){ const p=$("panel-"+id); [p,blade].forEach((e,i)=>{ const c=i?"go":"enter"; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); }); setTimeout(()=>{ p.classList.remove("enter"); blade.classList.remove("go"); },560); }
+    if(!still&&!first){ const p=$("panel-"+id); [p,blade].forEach((e,i)=>{ const c=i?"go":"enter"; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); }); setTimeout(()=>{ p.classList.remove("enter"); blade.classList.remove("go"); },680); }
   }
   if(id==="book") trace();
   if(id==="record") showWeek(sub?Math.max(0,WEEKS.findIndex(r=>r.slug===sub)):LATEST);
